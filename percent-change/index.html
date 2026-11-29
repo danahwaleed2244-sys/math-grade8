@@ -262,7 +262,7 @@ input,select,textarea{font:16px Tajawal,sans-serif;padding:10px 12px;border-radi
 
 <section>
 <span class="ribbon n">مختبر التغير المئوي</span>
-<p class="note">غيّر القيمتين وشاهد الخطوات الثلاث تُحسب أمامك. جرّب الأرقام من الأمثلة.</p>
+<p class="note">غيّر القيمتين وشاهد الحل بالقاعدة: (مقدار التغير ÷ الكمية الأصلية) × 100. جرّب الأرقام من الأمثلة.</p>
 <div class="lab">
 <div>
 <label class="fld">الكمية الأصلية<input id="l1o" inputmode="decimal" value="174" dir="ltr"></label>
@@ -535,7 +535,7 @@ const d=Math.abs(n-o),r=d/o,p=Math.round(r*1000)/10,dec=n<o;
 bars($('l1b1'),$('l1b2'),$('l1s1'),$('l1s2'),o,n,dec);
 const kind=d===0?'لا يوجد تغير':dec?'نقصان مئوي':'زيادة مئوية';
 big.innerHTML=`${p}% <small>${kind}</small>`;
-st.innerHTML=`<p><b>الخطوة 1:</b> مقدار التغير = ${r2(Math.max(o,n))} − ${r2(Math.min(o,n))} = ${r2(d)}</p><p><b>الخطوة 2:</b> ${F(r2(d),r2(o))} ≈ ${Math.round(r*10000)/10000}</p><p><b>الخطوة 3:</b> ≈ ${p}% ${d?'← '+kind:''}</p>`;ar(big);ar(st)}
+st.innerHTML=`<p><b>التغير المئوي</b> = ${F(r2(Math.max(o,n))+' − '+r2(Math.min(o,n)),r2(o))} × 100 = ${F(r2(d),r2(o))} × 100 ${Number.isInteger(p)?'=':'≈'} <b>${p}%</b></p><p>${d?'الكمية الجديدة '+(dec?'أصغر':'أكبر')+' من الأصلية ← '+kind:kind}</p>`;ar(big);ar(st)}
 let mode='p';
 function lab2(){const p=num($('l2p').value),r=num($('l2r').value),big=$('l2big'),st=$('l2steps');
 if(!(p>0)||isNaN(r)||r<0||(mode==='d'&&r>100)){big.innerHTML='<small>أدخل ثمنًا ونسبة صحيحين.</small>';st.innerHTML='';return}
