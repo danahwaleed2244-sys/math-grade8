@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" style="color-scheme:light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر الزوايا والمستقيمات</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500..800&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+/* VOICE: a friendly, clear math notebook for middle-school girls
+   IDEA: the ruled exercise sheet from the lesson's activity, turned into a live lab bench
+   PICTURE: two lines and a transversal you can move, with angle pairs lighting up
+   COLOUR and TYPE: paper white, ink navy, line blue, transversal red; Cairo headings, Tajawal text
+   LAYOUT: title, then the lab as the first screen; vocab, second lab, practice below */
+:root{color-scheme:light;
+--bg:#FBF8F3;--paper:#FFFFFF;--soft:#EEF4FB;
+--ink:#1E2B45;--muted:#5A6780;--rule:rgba(47,125,184,.10);
+--line:#3A86C4;--trans:#E2574C;--ok:#1E7A5A;--okbg:#E4F5EC;
+--bad:#B5392E;--badbg:#FDECEA}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'Tajawal',Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Cairo',Tahoma,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,48px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,34px);font-weight:800;margin-bottom:6px}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header.band{padding-bottom:12px}
+.who{margin-top:8px;font-weight:700;color:var(--line);font-size:17px}
+.idea{color:var(--muted);max-width:62ch;margin-top:10px}
+.idea b{color:var(--ink)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+nav a{color:var(--ink);text-decoration:none;background:var(--soft);padding:10px 16px;border-radius:999px;font-weight:700;font-size:15px}
+nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--trans);outline-offset:2px}
+.sheet{background:var(--paper);border-radius:22px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 12px 30px -18px rgba(20,30,60,.35);
+background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px)}
+.lab{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;overflow:hidden}
+.stage{padding:12px;border-inline-end:2px dashed var(--rule)}
+.stage svg{width:100%;height:auto;display:block}
+.panel{padding:22px;display:flex;flex-direction:column;gap:16px;background:color-mix(in srgb,var(--paper) 88%,transparent)}
+.ctl label{display:flex;justify-content:space-between;font-weight:700}
+.ctl output{font-family:'Cairo',sans-serif;color:var(--trans);font-weight:800}
+input[type=range]{width:100%;height:44px;accent-color:var(--trans)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+button{font:700 16px 'Tajawal',Tahoma,sans-serif;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--soft);background:var(--paper);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:#DCEBF8;color:#1E2B45;border-color:var(--line)}
+button.main{background:var(--trans);border-color:var(--trans);color:#fff}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.chip{background:var(--soft);border-radius:10px;padding:6px 4px;text-align:center;font-family:'Cairo',sans-serif;font-weight:700;font-size:15px;white-space:nowrap;border:2px solid transparent}
+.read{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.read li{display:flex;gap:10px;align-items:center;font-size:16px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.note{background:var(--soft);border-radius:14px;padding:12px 14px;font-weight:500}
+.note.ok{background:var(--okbg);color:var(--ok)}.note.bad{background:var(--badbg);color:var(--bad)}
+.tasks{margin:18px 0 0;padding-inline-start:22px;color:var(--muted)}
+.tasks li{margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:16px}
+.flip{text-align:start;display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:16px;background:var(--paper);border:2px solid var(--soft);min-height:120px}
+.flip .t{font-family:'Cairo',sans-serif;font-size:18px}
+.flip .d{font-weight:400;color:var(--muted);display:none}
+.flip .h{font-weight:400;color:var(--trans);font-size:14px}
+.flip[aria-expanded=true]{border-color:var(--line)}
+.flip[aria-expanded=true] .d{display:block}.flip[aria-expanded=true] .h{display:none}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:16px}
+.card{padding:20px;display:flex;flex-direction:column;gap:14px}
+.card svg{width:100%;height:auto;max-height:300px}
+.eq{font-family:'Cairo',sans-serif;font-size:clamp(24px,3.4vw,32px);font-weight:800;text-align:center}
+.q{font-size:19px;font-weight:500}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text]{font:700 18px 'Cairo',sans-serif;width:120px;min-height:44px;border-radius:12px;border:2px solid var(--soft);padding:6px 12px;background:var(--paper);color:var(--ink);text-align:center}
+.score{font-family:'Cairo',sans-serif;font-weight:800;background:#FFE7D6;color:#9A3F12;border-radius:999px;padding:6px 16px;display:inline-block}
+footer{color:var(--muted);font-size:14px}
+.ln{stroke:var(--line);stroke-width:5;stroke-linecap:round}
+.tr{stroke:var(--trans);stroke-width:5;stroke-linecap:round}
+.lb{fill:var(--ink);font:800 26px 'Cairo',Tahoma,sans-serif}
+.sm{fill:var(--ink);font:700 22px 'Cairo',Tahoma,sans-serif}
+@media(max-width:900px){.lab{grid-template-columns:1fr}.stage{border-inline-end:0;border-bottom:2px dashed var(--rule)}}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.flip,.chip,button{transition:background .2s,border-color .2s}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>مختبر الزوايا والمستقيمات</h1>
+<p class="who">المعلمة: لطفيه الطلحي · متوسطة السيل الصغير · الصف الثاني المتوسط</p>
+<p class="idea"><b>فكرة الدرس:</b> أحدّد العلاقات بين الزوايا الناتجة عن قطع مستقيمٍ لمستقيمين متوازيين. حرّكي المؤشرات، وراقبي ما يحدث للزوايا الثماني.</p>
+<nav aria-label="أقسام الصفحة"><a href="#lab">المختبر</a><a href="#vocab">المفردات</a><a href="#lab2">متتامتان ومتكاملتان</a><a href="#practice">تدرّبي</a></nav>
+</div></header>
+
+<section class="band" id="lab" style="padding-top:12px"><div class="wrap">
+<div class="sheet lab">
+<div class="stage"><svg id="labSvg" viewBox="0 0 600 430" role="img" aria-label="مستقيمان يقطعهما قاطع وتتكوّن ثماني زوايا مرقّمة"></svg></div>
+<div class="panel">
+<div class="ctl"><label for="th">زاوية القاطع <output id="thO"></output></label><input type="range" id="th" min="40" max="140" value="115"></div>
+<div class="ctl"><label for="tt">ميل المستقيم السفلي <output id="ttO"></output></label><input type="range" id="tt" min="-15" max="15" value="0"></div>
+<button id="reset" class="main" type="button">أعيدي المستقيمين متوازيين</button>
+<div><h3 style="margin-bottom:8px">اختاري زوجًا من الزوايا</h3><div class="seg" id="modes"></div></div>
+<div class="chips" id="chips"></div>
+<ul class="read" id="read"></ul>
+<p class="note" id="concl"></p>
+</div>
+</div>
+<ol class="tasks">
+<li>اختاري «متناظرتان» وحرّكي زاوية القاطع: هل تبقى الزاويتان متطابقتين؟</li>
+<li>أميلي المستقيم السفلي قليلًا: ماذا حدث للمتناظرتين والمتبادلتين؟ وماذا عن المتقابلتين بالرأس؟</li>
+<li>اختاري «داخليتان في جهة واحدة»: ما مجموعهما دائمًا عندما يتوازى المستقيمان؟</li>
+</ol>
+</div></section>
+
+<section class="band" id="vocab"><div class="wrap">
+<h2>المفردات</h2>
+<p class="idea">خمّني معنى كل مصطلح، ثم اضغطي على البطاقة للتحقق.</p>
+<div class="grid" id="vgrid"></div>
+</div></section>
+
+<section class="band" id="lab2"><div class="wrap">
+<h2>مختبر: متتامتان أم متكاملتان؟</h2>
+<div class="two">
+<div class="sheet card"><svg id="l2" viewBox="0 0 400 260" role="img" aria-label="زاويتان متجاورتان يتغير قياساهما"></svg></div>
+<div class="sheet card">
+<div class="seg"><button type="button" id="mTam" aria-pressed="true">متتامتان (٩٠°)</button><button type="button" id="mKam" aria-pressed="false">متكاملتان (١٨٠°)</button></div>
+<div class="ctl"><label for="a2">قياس الزاوية الأولى <output id="a2O"></output></label><input type="range" id="a2" min="5" max="85" value="35"></div>
+<p class="eq" id="eq2"></p>
+<p class="note">مهما حرّكتِ الشعاع، يبقى المجموع ثابتًا. لذلك نطرح القياس المعلوم من المجموع لإيجاد المجهول.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="practice"><div class="wrap">
+<h2>تدرّبي <span class="score" id="score">نقاطكِ: ٠ من ٠</span></h2>
+<div class="two">
+<div class="sheet card">
+<h3>صنّفي الزوجين الملوّنين</h3>
+<svg id="cSvg" viewBox="0 0 600 430" role="img" aria-label="شكل التصنيف"></svg>
+<p class="q" id="cQ"></p>
+<div class="seg" id="cBtns"></div>
+<p class="note" id="cFb" hidden></p>
+<button type="button" id="cNext">شكل جديد</button>
+</div>
+<div class="sheet card">
+<h3>أوجدي قيمة س</h3>
+<p class="q" id="xQ"></p>
+<form class="row" id="xForm"><label for="xIn">س =</label><input type="text" id="xIn" inputmode="numeric" autocomplete="off"><button class="main" type="submit">تحقّقي</button><button type="button" id="xShow">أظهري الحل</button></form>
+<p class="note" id="xFb" hidden></p>
+<button type="button" id="xNext">سؤال جديد</button>
+</div>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">الدرس ٥-١ · الفصل ٥: الهندسة والاستدلال المكاني · رياضيات الصف الثاني المتوسط<br>إعداد المعلمة: لطفيه الطلحي · متوسطة السيل الصغير</div></footer>
+
+<script>
+{
+const AR=n=>String(n).replace(/-/g,'−').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const EN=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[−–]/g,'-').trim();
+const R=Math.PI/180, $=id=>document.getElementById(id);
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[rnd(0,a.length-1)];
+const COLORS=['#E07A2F','#2A9D8F','#8E6CCF','#D4A017'];
+const MODES={
+ corr:{n:'متناظرتان',p:[[1,5],[2,6],[3,7],[4,8]],r:'eq',par:true},
+ ai:{n:'متبادلتان داخليًا',p:[[3,6],[4,5]],r:'eq',par:true},
+ ae:{n:'متبادلتان خارجيًا',p:[[1,8],[2,7]],r:'eq',par:true},
+ ss:{n:'داخليتان في جهة واحدة',p:[[3,5],[4,6]],r:'sum',par:true},
+ vert:{n:'متقابلتان بالرأس',p:[[1,4],[2,3],[5,8],[6,7]],r:'eq',par:false},
+ lin:{n:'متجاورتان على مستقيم',p:[[1,2],[3,4],[5,6],[7,8]],r:'sum',par:false}
+};
+function geo(th,t){
+ const C={x:300,y:215},d={x:Math.cos(th*R),y:-Math.sin(th*R)};
+ const P1={x:C.x+(125-C.y)/d.y*d.x,y:125};
+ const Q={x:300,y:305},e={x:Math.cos(t*R),y:-Math.sin(t*R)};
+ const cr=(a,b)=>a.x*b.y-a.y*b.x,s2=cr({x:Q.x-C.x,y:Q.y-C.y},e)/cr(d,e);
+ const P2={x:C.x+s2*d.x,y:C.y+s2*d.y};
+ const m={1:180-th,2:th,3:th,4:180-th,5:180-th+t,6:th-t,7:th-t,8:180-th+t};
+ const sp={1:[P1,th,180],2:[P1,0,th],3:[P1,180,180+th],4:[P1,180+th,360],5:[P2,th,180+t],6:[P2,t,th],7:[P2,180+t,180+th],8:[P2,180+th,360+t]};
+ return {P1,P2,Q,d,e,m,sp};
+}
+const pt=(p,a,r)=>[p.x+r*Math.cos(a*R),p.y-r*Math.sin(a*R)];
+const f=n=>n.toFixed(1);
+function sector(p,a0,a1,r,c,op){const[x0,y0]=pt(p,a0,r),[x1,y1]=pt(p,a1,r);return `<path d="M${f(p.x)} ${f(p.y)}L${f(x0)} ${f(y0)}A${r} ${r} 0 ${a1-a0>180?1:0} 0 ${f(x1)} ${f(y1)}Z" fill="${c}" fill-opacity="${op}"/>`}
+function drawLab(svg,th,t,hi){
+ const g=geo(th,t);let h='';
+ for(const k in hi){const[p,a0,a1]=g.sp[k];h+=sector(p,a0,a1,44,hi[k],.6)}
+ const E=300,U=pt(g.P1,th,95),L=pt(g.P2,th+180,95);
+ h+=`<line class="ln" x1="15" y1="125" x2="585" y2="125"/>`;
+ h+=`<line class="ln" x1="${f(g.Q.x-E*g.e.x)}" y1="${f(g.Q.y-E*g.e.y)}" x2="${f(g.Q.x+E*g.e.x)}" y2="${f(g.Q.y+E*g.e.y)}"/>`;
+ h+=`<line class="tr" x1="${f(U[0])}" y1="${f(U[1])}" x2="${f(L[0])}" y2="${f(L[1])}"/>`;
+ if(t===0)h+=`<path d="M536 115l12 10-12 10M536 295l12 10-12 10" fill="none" stroke="#D6127E" stroke-width="4"/>`;
+ for(let k=1;k<=8;k++){const[p,a0,a1]=g.sp[k],r=a1-a0<55?74:58,[x,y]=pt(p,(a0+a1)/2,r);h+=`<text class="lb" x="${f(x)}" y="${f(y+9)}" text-anchor="middle">${AR(k)}</text>`}
+ svg.innerHTML=h;return g;
+}
+/* main lab */
+let mode='corr';
+$('modes').innerHTML=Object.entries(MODES).map(([k,v])=>`<button type="button" data-m="${k}" aria-pressed="${k===mode}">${v.n}</button>`).join('');
+function lab(){
+ const th=+$('th').value,t=+$('tt').value,M=MODES[mode],hi={};
+ M.p.forEach((pr,i)=>pr.forEach(a=>hi[a]=COLORS[i]));
+ const g=drawLab($('labSvg'),th,t,hi);
+ $('thO').textContent=AR(th)+'°';
+ $('ttO').textContent=t===0?'متوازيان':'غير متوازيين';
+ $('chips').innerHTML=[1,2,3,4,5,6,7,8].map(k=>`<div class="chip" style="${hi[k]?`border-color:${hi[k]}`:''}">∠${AR(k)} = ${AR(g.m[k])}°</div>`).join('');
+ let allOk=true;
+ $('read').innerHTML=M.p.map(([a,b],i)=>{let rel;
+  if(M.r==='eq'){const ok=g.m[a]===g.m[b];allOk=allOk&&ok;rel=ok?'متطابقتان':'غير متطابقتين'}
+  else{const s=g.m[a]+g.m[b],ok=s===180;allOk=allOk&&ok;rel=ok?'مجموعهما ١٨٠°':'مجموعهما '+AR(s)+'°'}
+  return `<li><span class="dot" style="background:${COLORS[i]}"></span>∠${AR(a)} و ∠${AR(b)}: ${rel}</li>`}).join('');
+ const c=$('concl');
+ if(!M.par){c.className='note ok';c.textContent='الزاويتان '+M.n+' '+(M.r==='eq'?'متطابقتان':'متكاملتان')+' دائمًا، حتى لو لم يكن المستقيمان متوازيين.'}
+ else if(t===0){c.className='note ok';c.textContent='المستقيمان متوازيان، لذا فالزاويتان '+M.n+' '+(M.r==='eq'?'متطابقتان':'متكاملتان')+' مهما كانت زاوية القاطع.'}
+ else{c.className='note bad';c.textContent='المستقيمان غير متوازيين، فلم تعد العلاقة صحيحة. التوازي شرط أساسي لهذه العلاقة.'}
+}
+$('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;for(const x of $('modes').children)x.setAttribute('aria-pressed',x===b);lab()});
+$('th').addEventListener('input',lab);$('tt').addEventListener('input',lab);
+$('reset').addEventListener('click',()=>{$('tt').value=0;lab()});
+lab();
+/* vocab */
+const V=[['الزاويتان المتقابلتان بالرأس','زاويتان في جهتين مختلفتين من مستقيمين متقاطعين، وهما متطابقتان.'],
+['الزاويتان المتتامتان','زاويتان مجموع قياسيهما ٩٠°.'],['الزاويتان المتكاملتان','زاويتان مجموع قياسيهما ١٨٠°.'],
+['المستقيمان المتعامدان','مستقيمان يتقاطعان بزاوية قائمة، ونكتب م ⊥ ن.'],['المستقيمان المتوازيان','مستقيمان في المستوى نفسه لا يتقاطعان أبدًا، ونكتب ف ∥ ل.'],
+['القاطع','مستقيم يقطع مستقيمين أو أكثر، فتتكوّن ثماني زوايا.'],['الزوايا الداخلية','الزوايا الأربع الواقعة بين المستقيمين (∠٣، ∠٤، ∠٥، ∠٦ في المختبر).'],
+['الزوايا الخارجية','الزوايا الأربع الواقعة خارج المستقيمين (∠١، ∠٢، ∠٧، ∠٨ في المختبر).'],
+['الزاويتان المتبادلتان داخليًا','داخليتان، في جهتين مختلفتين من القاطع، وغير متجاورتين.'],
+['الزاويتان المتبادلتان خارجيًا','خارجيتان، في جهتين مختلفتين من القاطع، وغير متجاورتين.'],
+['الزاويتان المتناظرتان','في جهة واحدة من القاطع، إحداهما داخلية والأخرى خارجية، وغير متجاورتين.']];
+$('vgrid').innerHTML=V.map(([t,d])=>`<button type="button" class="flip" aria-expanded="false"><span class="t">${t}</span><span class="h">اضغطي لإظهار المعنى</span><span class="d">${d}</span></button>`).join('');
+$('vgrid').addEventListener('click',e=>{const b=e.target.closest('.flip');if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
+/* lab 2 */
+let m2='tam';
+function l2(){
+ const a=+$('a2').value,T=m2==='tam'?90:180;let h='';
+ if(m2==='tam'){const V={x:80,y:230},[x,y]=pt(V,a,230),[lx1,ly1]=pt(V,a/2,105),[lx2,ly2]=pt(V,(a+90)/2,105);
+  h=sector(V,0,a,62,COLORS[0],.6)+sector(V,a,90,62,COLORS[1],.6)+`<line class="ln" x1="80" y1="230" x2="380" y2="230"/><line class="ln" x1="80" y1="230" x2="80" y2="15"/><line class="tr" x1="80" y1="230" x2="${f(x)}" y2="${f(y)}"/><path d="M80 206H104V230" fill="none" stroke="currentColor" stroke-width="2"/><text class="sm" x="${f(lx1)}" y="${f(ly1+8)}" text-anchor="middle">${AR(a)}°</text><text class="sm" x="${f(lx2)}" y="${f(ly2+8)}" text-anchor="middle">${AR(90-a)}°</text>`}
+ else{const V={x:200,y:220},[x,y]=pt(V,a,180),[lx1,ly1]=pt(V,a/2,95),[lx2,ly2]=pt(V,(a+180)/2,95);
+  h=sector(V,0,a,58,COLORS[0],.6)+sector(V,a,180,58,COLORS[1],.6)+`<line class="ln" x1="15" y1="220" x2="385" y2="220"/><line class="tr" x1="200" y1="220" x2="${f(x)}" y2="${f(y)}"/><text class="sm" x="${f(lx1)}" y="${f(ly1+8)}" text-anchor="middle">${AR(a)}°</text><text class="sm" x="${f(lx2)}" y="${f(ly2+8)}" text-anchor="middle">${AR(180-a)}°</text>`}
+ $('l2').style.color='var(--ink)';$('l2').innerHTML=h;
+ $('a2O').textContent=AR(a)+'°';
+ $('eq2').textContent=`${AR(a)}° + ${AR(T-a)}° = ${AR(T)}°`;
+}
+function setM2(m){m2=m;$('mTam').setAttribute('aria-pressed',m==='tam');$('mKam').setAttribute('aria-pressed',m==='kam');
+ const r=$('a2');r.max=m==='tam'?85:175;if(+r.value>+r.max)r.value=r.max;l2()}
+$('mTam').addEventListener('click',()=>setM2('tam'));$('mKam').addEventListener('click',()=>setM2('kam'));
+$('a2').addEventListener('input',l2);l2();
+/* score */
+let ok=0,tried=0;const sc=()=>$('score').textContent=`نقاطكِ: ${AR(ok)} من ${AR(tried)}`;
+/* classify */
+const CK=['corr','ai','ae','vert'];let cq=null;
+$('cBtns').innerHTML=CK.map(k=>`<button type="button" data-k="${k}">${MODES[k].n}</button>`).join('');
+function newC(){
+ const k=pick(CK),pr=pick(MODES[k].p);let th=rnd(55,125);if(th>80&&th<100)th+=20;
+ drawLab($('cSvg'),th,0,{[pr[0]]:COLORS[0],[pr[1]]:COLORS[0]});
+ cq={k,pr,done:false};$('cQ').textContent=`المستقيمان متوازيان. ما نوع الزاويتين ∠${AR(pr[0])} و ∠${AR(pr[1])}؟`;$('cFb').hidden=true;
+}
+$('cBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cq)return;const fb=$('cFb');fb.hidden=false;
+ const right=b.dataset.k===cq.k;if(!cq.done){tried++;if(right)ok++;cq.done=true;sc()}
+ fb.className='note '+(right?'ok':'bad');fb.textContent=right?'أحسنتِ! إجابة صحيحة.':`ليست صحيحة. الإجابة: ${MODES[cq.k].n}.`});
+$('cNext').addEventListener('click',newC);newC();
+/* find x */
+const GEN=[
+ ()=>{const a=rnd(12,78);return{q:`زاويتان متتامتان، قياس إحداهما ${AR(a)}°، وقياس الأخرى س°.`,a:90-a,w:`س = ٩٠ − ${AR(a)} = ${AR(90-a)}`}},
+ ()=>{const a=rnd(25,160);return{q:`زاويتان متجاورتان على مستقيم، قياس إحداهما ${AR(a)}°، وقياس الأخرى س°.`,a:180-a,w:`متكاملتان: س = ١٨٠ − ${AR(a)} = ${AR(180-a)}`}},
+ ()=>{const a=rnd(40,150),b=rnd(5,a-10);return{q:`زاويتان متقابلتان بالرأس، قياساهما ${AR(a)}° و (س + ${AR(b)})°.`,a:a-b,w:`متطابقتان: س + ${AR(b)} = ${AR(a)}، إذن س = ${AR(a-b)}`}},
+ ()=>{const a=rnd(35,140),b=rnd(5,30);return{q:`المستقيمان متوازيان، و∠١ و∠٥ متناظرتان. ق∠١ = ${AR(a)}°، ق∠٥ = (س + ${AR(b)})°.`,a:a-b,w:`المتناظرتان متطابقتان: س + ${AR(b)} = ${AR(a)}، إذن س = ${AR(a-b)}`}},
+ ()=>{const a=2*rnd(20,70);return{q:`المستقيمان متوازيان، و∠٣ و∠٦ متبادلتان داخليًا. ق∠٣ = ٢س°، ق∠٦ = ${AR(a)}°.`,a:a/2,w:`المتبادلتان داخليًا متطابقتان: ٢س = ${AR(a)}، إذن س = ${AR(a/2)}`}},
+ ()=>{const a=rnd(40,140);return{q:`المستقيمان متوازيان، و∠٣ و∠٥ داخليتان في جهة واحدة من القاطع. ق∠٣ = ${AR(a)}°، ق∠٥ = س°.`,a:180-a,w:`متكاملتان: س = ١٨٠ − ${AR(a)} = ${AR(180-a)}`}}
+];
+let xq=null;
+function newX(){xq={...pick(GEN)(),done:false};$('xQ').textContent=xq.q+' أوجدي قيمة س.';$('xIn').value='';$('xFb').hidden=true}
+$('xForm').addEventListener('submit',e=>{e.preventDefault();const v=EN($('xIn').value);if(v==='')return;const right=Number(v)===xq.a,fb=$('xFb');fb.hidden=false;
+ if(!xq.done){tried++;if(right)ok++;xq.done=true;sc()}
+ fb.className='note '+(right?'ok':'bad');fb.textContent=right?'أحسنتِ! '+xq.w:'حاولي مرة أخرى، أو اضغطي «أظهري الحل».'});
+$('xShow').addEventListener('click',()=>{const fb=$('xFb');fb.hidden=false;fb.className='note';fb.textContent=xq.w;if(!xq.done){tried++;xq.done=true;sc()}});
+$('xNext').addEventListener('click',newX);newX();
+}
+</script>
+</body>
+</html>
