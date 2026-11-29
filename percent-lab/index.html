@@ -60,11 +60,11 @@ input{direction:ltr;text-align:center}
 <main>
 <h1>مختبر التغير المئوي</h1>
 <p class="sub">جرّبي بنفسك، ثم تدرّبي على أسئلة جديدة في كل مرة.</p>
-<div class="rule">التغير المئوي = <span class="fr"><b>مقدار التغير</b><b>الكمية الأصلية</b></span> ← إذا كانت الكمية الجديدة <b>أكبر</b> فهو <b>زيادة مئوية</b>، وإذا كانت <b>أصغر</b> فهو <b>نقصان مئوي</b>.</div>
+<div class="rule">التغير المئوي = <span class="fr"><b>مقدار التغير</b><b>الكمية الأصلية</b></span> × 100<br>إذا كانت الكمية الجديدة <b>أكبر</b> فهو <b>زيادة مئوية</b>، وإذا كانت <b>أصغر</b> فهو <b>نقصان مئوي</b>.</div>
 
 <section>
 <span class="ribbon">١) استكشفي</span>
-<p>اكتبي الكمية الأصلية والكمية الجديدة، وشاهدي الخطوات الثلاث تُحسب أمامك.</p>
+<p>اكتبي الكمية الأصلية والكمية الجديدة، وشاهدي الحل بالقاعدة مباشرة.</p>
 <div class="lab">
 <div>
 <label class="fld">الكمية الأصلية<input id="o" inputmode="decimal" value="20"></label>
@@ -117,7 +117,7 @@ $('b1').style.width=Math.max(18,o/m*100)+'%';$('b2').style.width=Math.max(18,n/m
 $('s1').textContent=A(r2(o));$('s2').textContent=A(r2(n));
 const kind=d===0?'لا يوجد تغير':dec?'نقصان مئوي':'زيادة مئوية';
 big.innerHTML=`${p}% <small>${kind}</small>`;
-st.innerHTML=`<p><b>الخطوة 1:</b> مقدار التغير = ${r2(m)} − ${r2(Math.min(o,n))} = ${r2(d)}</p><p><b>الخطوة 2:</b> ${F(r2(d),r2(o))} ≈ ${Math.round(r*10000)/10000}</p><p><b>الخطوة 3:</b> ≈ ${p}% ${d?'← '+kind:''}</p>`;
+st.innerHTML=`<p><b>التغير المئوي</b> = ${F(r2(m)+' − '+r2(Math.min(o,n)),r2(o))} × 100 = ${F(r2(d),r2(o))} × 100 ${Number.isInteger(p)?'=':'≈'} <b>${p}%</b></p><p>${d?'الكمية الجديدة '+(dec?'أصغر':'أكبر')+' من الأصلية ← '+kind:kind}</p>`;
 ar(big);ar(st)}
 $('o').addEventListener('input',lab);$('n').addEventListener('input',lab);
 
@@ -137,9 +137,8 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 function newQ(f){const inc=Math.random()<.5,p=pick(inc?PI:PD),o=20*(1+Math.floor(Math.random()*20)),ch=o*p/100,n=inc?o+ch:o-ch;
 Q={o,n,p,inc,ch};hn=0;done=false;$('qt').textContent=A(pick(T)(o,n));$('ans').value='';$('dir').value='';
 $('fb').textContent='';$('fb').className='fb';$('hints').innerHTML='';$('prac').className='prac';if(f===true)$('ans').focus({preventScroll:true})}
-function hint(){if(!Q)return;const H=[`<b>الخطوة 1:</b> اطرحي الأصغر من الأكبر لتجدي مقدار التغير.`,
-`<b>الخطوة 2:</b> مقدار التغير = ${Math.max(Q.o,Q.n)} − ${Math.min(Q.o,Q.n)} = ${Q.ch} ، ثم اقسميه على الكمية الأصلية: ${F(Q.ch,Q.o)}`,
-`<b>الخطوة 3:</b> ${F(Q.ch,Q.o)} = ${Q.p/100} ، اضربي في 100 لتكتبيه نسبة مئوية.`];
+function hint(){if(!Q)return;const H=[`<b>القاعدة:</b> التغير المئوي = ${F('مقدار التغير','الكمية الأصلية')} × 100`,
+`<b>عوّضي:</b> ${F(Math.max(Q.o,Q.n)+' − '+Math.min(Q.o,Q.n),Q.o)} × 100 = ${F(Q.ch,Q.o)} × 100`];
 if(hn<H.length){const p=document.createElement('p');p.innerHTML=H[hn++];ar(p);$('hints').appendChild(p)}}
 function check(){if(!Q||done)return;const v=num($('ans').value),d=$('dir').value,fb=$('fb');
 if(isNaN(v)){fb.className='fb no';fb.textContent='اكتبي النسبة أولًا.';return}
