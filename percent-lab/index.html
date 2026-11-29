@@ -53,6 +53,17 @@ input{direction:ltr;text-align:center}
 .fb.ok{color:#0f9e70}.fb.no{color:#e0334f}
 .hints p{background:#fff;border-radius:12px;padding:8px 14px;border:1px dashed var(--nav);margin-top:8px}
 .stars{font-size:22px;color:var(--org);letter-spacing:2px}
+.pbar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:12px}.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--org));transition:width .4s}
+.cert{margin-top:16px;text-align:center;background:#fff;border-radius:26px;padding:28px 20px;border:6px double var(--org);box-shadow:0 10px 30px rgba(255,165,59,.25);background-image:radial-gradient(circle at 10% 10%,#fff4b8 0,transparent 30%),radial-gradient(circle at 90% 90%,#edf6ff 0,transparent 35%)}
+.ct{font-family:Cairo;font-weight:800;font-size:clamp(30px,6vw,44px);color:var(--red)}
+.cs{font-weight:700;color:var(--nav);font-size:19px}
+.cn{font-family:Cairo;font-weight:800;font-size:clamp(24px,5vw,34px);margin:14px 0 6px;color:var(--ink)}
+.cstars{font-size:clamp(40px,10vw,60px);color:#ffb703;letter-spacing:4px;line-height:1.2}.cstars span{color:#e3ecf7}
+.cscore{font-family:Cairo;font-weight:800;font-size:24px;color:#0f9e70}
+.cmsg{font-size:18px;font-weight:700;margin:4px 0 12px}
+.cres{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:12px}.cres span{border-radius:999px;padding:2px 10px;font-weight:700;font-size:14px}.cres .y{background:var(--grnbg);color:#0f9e70}.cres .x{background:var(--redbg);color:#e0334f}
+.cdt{color:var(--mute);font-size:15px}.csch{color:var(--mute);font-size:14px;margin:4px 0 12px}
+.cnote{display:inline-block;background:var(--yel);border-radius:999px;padding:6px 18px;font-weight:800;margin-bottom:14px}
 @media(max-width:700px){.lab{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.bars i{transition:none}}
 </style>
@@ -83,8 +94,15 @@ input{direction:ltr;text-align:center}
 
 <section>
 <span class="ribbon r">٢) تدرّبي</span>
-<div class="prac" id="prac">
-<div class="score"><span id="sc">الإجابات الصحيحة: 0 من 0</span><span class="stars" id="stars"></span></div>
+<p>تدريب من <b>10 أسئلة</b>. في النهاية تظهر لكِ شهادة فيها نجومك، صوّريها وأرسليها للمعلمة.</p>
+<div class="prac" id="start">
+<label class="fld">اكتبي اسمك الثلاثي<input id="nm" dir="rtl" style="text-align:right" placeholder="مثال: سارة محمد العتيبي"></label>
+<button class="btn r" id="go">ابدئي التدريب</button>
+<div class="fb no" id="nmfb"></div>
+</div>
+<div class="prac" id="prac" hidden>
+<div class="score"><span id="prog"></span><span id="sc"></span></div>
+<div class="pbar"><i id="pb"></i></div>
 <div class="qtxt" id="qt"></div>
 <p class="ask">أوجدي التغير المئوي، وبيّني هل هو زيادة أم نقصان.</p>
 <div class="row">
@@ -92,11 +110,12 @@ input{direction:ltr;text-align:center}
 <select id="dir" aria-label="نوع التغير"><option value="">زيادة أم نقصان؟</option><option value="inc">زيادة</option><option value="dec">نقصان</option></select>
 <button class="btn g" id="chk">تحقق</button>
 <button class="btn l" id="hint">تلميح</button>
-<button class="btn r" id="nxt">سؤال جديد</button>
+<button class="btn r" id="nxt" hidden>السؤال التالي</button>
 </div>
 <div class="fb" id="fb"></div>
 <div class="hints" id="hints"></div>
 </div>
+<div class="cert" id="cert" hidden></div>
 </section>
 </main>
 <script>
@@ -134,25 +153,45 @@ const T=[
 (o,n)=>`باعت مكتبة ${o} قلمًا في شهر، و ${n} قلمًا في الشهر الذي يليه.`,
 (o,n)=>`كان عدد متابعي حساب المدرسة ${o} متابعًا، وأصبح ${n} متابعًا.`];
 const PI=[5,10,15,20,25,30,40,50,60,75,100],PD=[5,10,15,20,25,30,40,50,60,75];
-let Q=null,c=0,t=0,streak=0,hn=0,done=false;
+const N=10;let Q=null,qi=0,c=0,hn=0,tried=false,done=false,res=[],who='';
 const pick=a=>a[Math.floor(Math.random()*a.length)];
+function upd(){$('prog').textContent=A(`السؤال ${Math.min(qi+1,N)} من ${N}`);$('sc').textContent=A(`الصحيحة: ${c}`);$('pb').style.width=(qi/N*100)+'%'}
 function newQ(f){const inc=Math.random()<.5,p=pick(inc?PI:PD),o=20*(1+Math.floor(Math.random()*20)),ch=o*p/100,n=inc?o+ch:o-ch;
-Q={o,n,p,inc,ch};hn=0;done=false;$('qt').textContent=A(pick(T)(o,n));$('ans').value='';$('dir').value='';
-$('fb').textContent='';$('fb').className='fb';$('hints').innerHTML='';$('prac').className='prac';if(f===true)$('ans').focus({preventScroll:true})}
+Q={o,n,p,inc,ch};hn=0;tried=false;done=false;$('qt').textContent=A(pick(T)(o,n));$('ans').value='';$('dir').value='';
+$('fb').textContent='';$('fb').className='fb';$('hints').innerHTML='';$('prac').className='prac';$('nxt').hidden=true;$('chk').hidden=false;upd();if(f===true)$('ans').focus({preventScroll:true})}
 function hint(){if(!Q)return;const H=[`<b>القاعدة:</b> التغير المئوي = ${F('مقدار التغير','الكمية الأصلية')} × 100`,
 `<b>عوّضي:</b> ${F(Math.max(Q.o,Q.n)+' − '+Math.min(Q.o,Q.n),Q.o)} × 100 = ${F(Q.ch,Q.o)} × 100`];
 if(hn<H.length){const p=document.createElement('p');p.innerHTML=H[hn++];ar(p);$('hints').appendChild(p)}}
 function check(){if(!Q||done)return;const v=num($('ans').value),d=$('dir').value,fb=$('fb');
 if(isNaN(v)){fb.className='fb no';fb.textContent='اكتبي النسبة أولًا.';return}
 if(!d){fb.className='fb no';fb.textContent='اختاري: زيادة أم نقصان؟';return}
-const okP=Math.abs(v-Q.p)<=0.06,okD=(d==='inc')===Q.inc;t++;
-if(okP&&okD){c++;streak++;done=true;$('prac').className='prac ok';fb.className='fb ok';fb.textContent=pick(['ممتازة!','أحسنتِ!','إجابة صحيحة، رائعة!','بطلة!'])+` التغير ${Q.p}% ${Q.inc?'زيادة':'نقصان'}.`}
-else{streak=0;$('prac').className='prac no';fb.className='fb no';
-fb.textContent=okP?'النسبة صحيحة، لكن راجعي: هل الكمية الجديدة أكبر أم أصغر؟':!okD?'راجعي النسبة ونوع التغير. استعيني بالتلميح.':'نوع التغير صحيح، راجعي النسبة. تذكّري أن تقسمي على الكمية الأصلية.'}
-ar(fb);$('sc').textContent=A(`الإجابات الصحيحة: ${c} من ${t}`);$('stars').textContent='★'.repeat(Math.min(streak,10))}
-$('chk').addEventListener('click',check);$('hint').addEventListener('click',hint);$('nxt').addEventListener('click',()=>newQ(true));
+const ok=Math.abs(v-Q.p)<=0.06&&(d==='inc')===Q.inc,okP=Math.abs(v-Q.p)<=0.06;
+if(!tried){tried=true;res.push(ok);if(ok)c++}
+if(ok){done=true;$('prac').className='prac ok';fb.className='fb ok';fb.textContent=pick(['ممتازة!','أحسنتِ!','إجابة صحيحة، رائعة!','بطلة!'])+` التغير ${Q.p}% ${Q.inc?'زيادة':'نقصان'}.`;$('chk').hidden=true}
+else{$('prac').className='prac no';fb.className='fb no';
+fb.textContent=(okP?'النسبة صحيحة، لكن راجعي: هل الكمية الجديدة أكبر أم أصغر؟':'راجعي النسبة، وتذكّري أن تقسمي على الكمية الأصلية ثم تضربي في 100.')+' حاولي مرة ثانية، أو انتقلي للسؤال التالي.'}
+$('nxt').hidden=false;$('nxt').textContent=qi+1>=N?'اعرضي النتيجة':'السؤال التالي';ar(fb);upd()}
+function next(){qi++;if(qi>=N){cert();return}newQ(true)}
+function cert(){$('prac').hidden=true;const k=c>=10?5:c>=8?4:c>=6?3:c>=4?2:1,msg=['استمري في التدريب، ستتحسنين!','بداية جيدة، تدرّبي أكثر.','جيد، أنتِ في الطريق الصحيح.','ممتاز، أداء رائع!','مثالي! أنتِ بطلة التغير المئوي.'][k-1];
+const now=new Date();let dt='';try{dt=now.toLocaleDateString('ar-SA',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' — '+now.toLocaleTimeString('ar-SA',{hour:'numeric',minute:'2-digit'})}catch(_){dt=now.toString()}
+const el=$('cert');el.hidden=false;
+el.innerHTML=`<div class="ct">شهادة إنجاز</div><div class="cs">مختبر التغير المئوي</div>
+<div class="cn"></div>
+<div class="cstars" aria-label="${k} نجوم من 5">${'★'.repeat(k)}<span>${'★'.repeat(5-k)}</span></div>
+<div class="cscore">${c} من ${N} إجابات صحيحة</div>
+<div class="cmsg">${msg}</div>
+<div class="cres">${res.map((r,i)=>`<span class="${r?'y':'x'}">${i+1} ${r?'✓':'✗'}</span>`).join('')}</div>
+<div class="cdt">${dt}</div>
+<div class="csch">المعلمة: أ. لطفيه الطلحي · الصف الثاني المتوسط · متوسطة السيل الصغير</div>
+<div class="cnote">📸 صوّري هذه الشاشة وأرسليها للمعلمة</div>
+<button class="btn l" id="again">جولة جديدة</button>`;
+el.querySelector('.cn').textContent=who;ar(el);el.querySelector('.cdt').textContent=dt;
+$('again').addEventListener('click',start);el.scrollIntoView({behavior:'smooth',block:'start'})}
+function start(){qi=0;c=0;res=[];$('cert').hidden=true;$('start').hidden=true;$('prac').hidden=false;newQ(true)}
+$('go').addEventListener('click',()=>{who=$('nm').value.trim();if(who.split(/\s+/).length<2){$('nmfb').textContent='اكتبي اسمك الثلاثي أولًا.';return}$('nmfb').textContent='';start()});
+$('chk').addEventListener('click',check);$('hint').addEventListener('click',hint);$('nxt').addEventListener('click',next);
 $('ans').addEventListener('keydown',e=>{if(e.key==='Enter')check()});
-ar(document.querySelector('main'));lab();newQ();window.scrollTo(0,0);
+ar(document.querySelector('main'));lab();window.scrollTo(0,0);
 }
 </script>
 </body>
