@@ -112,6 +112,12 @@ dialog::backdrop{background:rgba(20,30,60,.35)}
 .keys button{font:800 22px 'Cairo',sans-serif;min-height:56px}
 .keys .op{background:#DCEBF8;border-color:#DCEBF8}.keys .eqk{background:var(--trans);border-color:var(--trans);color:#fff}
 .keys .clr{background:#FFE7D6;border-color:#FFE7D6;color:#9A3F12}
+#calc{position:fixed;margin:0;inset:auto;width:300px;max-width:92vw;z-index:30;border:2px solid #DCE7F3}
+#calc .dlg{padding:12px;gap:8px}
+#calc header{cursor:move;touch-action:none;user-select:none;background:var(--soft);border-radius:12px;padding:4px 4px 4px 10px}
+#calc header h3::after{content:'  · اسحبيها لأي مكان';font:500 13px 'Tajawal',sans-serif;color:var(--muted)}
+#calc .keys{gap:6px}#calc .keys button{min-height:46px;font-size:20px}
+#calc .screen{min-height:70px}#calc .rs{font-size:28px}
 .wheelBox{position:relative;width:100%;max-width:340px;margin:0 auto}
 .wheelBox svg{width:100%;height:auto;display:block}
 #wheelG{transition:transform 4.2s cubic-bezier(.17,.67,.12,1);transform-origin:150px 150px}
@@ -621,7 +627,16 @@ $('cNext').addEventListener('click',newC);newC();
 /* tools: calculator */
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
-$('openCalc').addEventListener('click',()=>$('calc').showModal());
+const CD=$('calc');
+function placeCalc(x,y){const w=CD.offsetWidth||300,h=CD.offsetHeight||420;x=Math.min(Math.max(4,x),innerWidth-w-4);y=Math.min(Math.max(4,y),innerHeight-h-4);CD.style.left=x+'px';CD.style.top=y+'px';return[x,y]}
+$('openCalc').addEventListener('click',()=>{if(CD.open){CD.close();return}CD.show();let pos=null;try{pos=JSON.parse(localStorage.getItem('angles-calc-pos')||'null')}catch(e){}
+ if(pos)placeCalc(pos[0],pos[1]);else placeCalc(16,innerHeight-CD.offsetHeight-80)});
+{const hd=CD.querySelector('header');let sx,sy,ox,oy,drag=false;
+ hd.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag=true;hd.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;ox=CD.offsetLeft;oy=CD.offsetTop});
+ hd.addEventListener('pointermove',e=>{if(drag)placeCalc(ox+e.clientX-sx,oy+e.clientY-sy)});
+ const end=()=>{if(!drag)return;drag=false;try{localStorage.setItem('angles-calc-pos',JSON.stringify([CD.offsetLeft,CD.offsetTop]))}catch(e){}};
+ hd.addEventListener('pointerup',end);hd.addEventListener('pointercancel',end);
+ addEventListener('resize',()=>{if(CD.open)placeCalc(CD.offsetLeft,CD.offsetTop)})}
 let cx='',justEq=false;
 const SY={'*':'×','/':'÷','-':'−'};
 const show=t=>t.split('').map(ch=>SY[ch]||ch).join('');
