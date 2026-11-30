@@ -97,7 +97,7 @@ footer{color:var(--muted);font-size:14px}
 .st .e{font:800 20px 'Cairo',sans-serif}.st .w{color:var(--line);font-size:15px}
 .exbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
 [id^="f"]>svg,#actFig>svg{width:100%;height:auto;max-width:440px;display:block;margin-inline:auto;background:#FAFCFF;border-radius:12px}
-.dock{position:fixed;bottom:16px;inset-inline-start:16px;display:flex;gap:8px;z-index:20}
+.dock{position:fixed;bottom:12px;inset-inline-start:12px;inset-inline-end:12px;display:flex;flex-wrap:wrap;gap:6px;z-index:20;pointer-events:none}.dock button{pointer-events:auto}
 .dock button{background:var(--ink);color:#fff;border-color:var(--ink);border-radius:999px;box-shadow:0 8px 20px -8px rgba(20,30,60,.5);padding:10px 18px}
 dialog{border:0;border-radius:22px;padding:0;max-width:min(94vw,460px);width:100%;box-shadow:0 30px 60px -20px rgba(20,30,60,.5);color:var(--ink);background:var(--paper)}
 dialog::backdrop{background:rgba(20,30,60,.35)}
@@ -118,6 +118,29 @@ dialog::backdrop{background:rgba(20,30,60,.35)}
 #calc header h3::after{content:'  · اسحبيها لأي مكان';font:500 13px 'Tajawal',sans-serif;color:var(--muted)}
 #calc .keys{gap:6px}#calc .keys button{min-height:46px;font-size:20px}
 #calc .screen{min-height:70px}#calc .rs{font-size:28px}
+#chal,#join{max-width:min(96vw,920px)}
+.pinBig{font:800 clamp(40px,7vw,64px) 'Cairo',sans-serif;letter-spacing:.08em;color:var(--trans);direction:ltr;text-align:center;line-height:1}
+.chHead{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:var(--soft);border-radius:16px;padding:12px 16px}
+.chHead small{color:var(--muted)}
+.chQ{font:800 clamp(20px,3vw,28px)/1.4 'Cairo',sans-serif}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(90px,30%) 1fr 64px;gap:10px;align-items:center}
+.bar .lbl{font:700 18px 'Cairo',sans-serif}
+.bar .trk{background:#EEF2F7;border-radius:10px;height:34px;overflow:hidden}
+.bar .fill{height:100%;background:#9CC6EA;border-radius:10px;transition:width .4s}
+.bar.ok .fill{background:#5FC79A}.bar.ok .lbl{color:var(--ok)}
+.bar .num{font:800 18px 'Cairo',sans-serif;text-align:center}
+.wh{font-size:14px;color:var(--muted);grid-column:1/-1;margin-top:-4px}
+.chips2{display:flex;flex-wrap:wrap;gap:6px}
+.chips2 span{background:var(--soft);border-radius:999px;padding:3px 10px;font-size:14px}
+.chips2 span.ans{background:#DDF3E7;color:var(--ok)}
+.bank{display:flex;flex-wrap:wrap;gap:6px}
+.bank button{font-size:14px;min-height:38px;text-align:start}
+.optIn{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center}
+.optIn input[type=text]{width:100%;text-align:start;font-size:16px}
+.ansBtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.ansBtns button{font:800 20px 'Cairo',sans-serif;min-height:64px}
+select{font:16px 'Tajawal',sans-serif;min-height:44px;border-radius:12px;border:2px solid #DCE7F3;padding:4px 10px;background:#fff;width:100%}
 .wheelBox{position:relative;width:100%;max-width:340px;margin:0 auto}
 .wheelBox svg{width:100%;height:auto;display:block}
 #wheelG{transition:transform 4.2s cubic-bezier(.17,.67,.12,1);transform-origin:150px 150px}
@@ -316,7 +339,7 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
 </div></section>
 </main>
 
-<div class="dock"><button type="button" id="openCalc">الحاسبة</button><button type="button" id="openWheel">عجلة الأسماء</button></div>
+<div class="dock"><button type="button" id="openChal">تحدي الصف</button><button type="button" id="openJoin">انضمي للتحدي</button><button type="button" id="openCalc">الحاسبة</button><button type="button" id="openWheel">عجلة الأسماء</button></div>
 <dialog id="calc"><div class="dlg">
 <header><h3>الحاسبة</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
 <div class="screen" aria-live="polite"><p class="cxl" id="cEx"></p><div class="rs" id="cRs">٠</div></div>
@@ -333,6 +356,40 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
 <p class="winner" id="winner" aria-live="polite"></p>
 <div class="row" style="justify-content:center"><button type="button" class="main" id="spin">لفّي العجلة</button><label class="row" style="gap:6px;font-size:15px"><input type="checkbox" id="rmPick"> احذفي الاسم بعد اختياره</label></div>
 <details id="namesBox"><summary>أسماء الطالبات</summary><p class="idea" style="margin:4px 0 6px">أسماء الفصل محفوظة في الصفحة. يمكنكِ التعديل هنا، والتعديل يبقى على هذا الجهاز فقط.</p><textarea id="names" placeholder="سارة&#10;نورة&#10;ريم"></textarea><div class="row" style="margin-top:8px"><button type="button" id="saveNames">حفظ الأسماء</button><button type="button" id="resetNames">استرجاع أسماء الفصل كاملة</button></div></details>
+</div></dialog>
+<dialog id="chal"><div class="dlg">
+<header><h3>تحدي الصف · شاشة المعلمة</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
+<div id="chAuth" hidden><p class="note">سجّلي الدخول بحساب Google نفسه الذي تستعملينه في السبورة التفاعلية.</p><button type="button" class="main" id="chLogin">الدخول بحساب Google</button></div>
+<div id="chMain" hidden>
+<div class="chHead"><div><small>رمز التحدي</small><div class="pinBig" id="chPin">----</div></div>
+<div><p>تفتح الطالبات رابط الدرس، ثم يضغطن «انضمي للتحدي» ويكتبن الرمز.</p><p style="direction:ltr;text-align:right;font-weight:700;word-break:break-all" id="chLink"></p><p><b id="chJoined">٠</b> طالبة في التحدي</p></div></div>
+<div id="chEdit">
+<h3>اكتبي السؤال أو اختاري من أسئلة الدرس</h3>
+<details><summary>أسئلة جاهزة من الدرس</summary><div class="bank" id="chBank"></div></details>
+<div class="seg" style="margin:8px 0"><button type="button" data-ty="tf" aria-pressed="true">صح أو خطأ</button><button type="button" data-ty="mc" aria-pressed="false">اختيار من متعدد</button></div>
+<textarea id="chText" placeholder="اكتبي نص السؤال" style="min-height:70px"></textarea>
+<div id="chOpts" class="bars" style="margin-top:8px"></div>
+<p class="idea" id="chKeyHint">اضغطي على الدائرة بجانب الإجابة الصحيحة.</p>
+<div class="row"><button type="button" class="main" id="chSend">أرسلي السؤال للطالبات</button></div>
+</div>
+<div id="chLive" hidden>
+<p class="chQ" id="chQ"></p>
+<p class="note" id="chCount"></p>
+<div class="bars" id="chBars"></div>
+<div class="chips2" id="chWho"></div>
+<div class="row"><button type="button" id="chShow">أظهري الإجابات</button><button type="button" id="chNames">أظهري الأسماء</button><button type="button" class="main" id="chReveal">أظهري الإجابة الصحيحة</button><button type="button" id="chNext">سؤال جديد</button></div>
+</div>
+<div class="row" style="justify-content:space-between"><button type="button" id="chNewPin">رمز جديد</button><button type="button" id="chOut">تسجيل الخروج</button></div>
+</div>
+<p class="note bad" id="chErr" hidden></p>
+</div></dialog>
+<dialog id="join"><div class="dlg">
+<header><h3>تحدي الصف</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
+<div id="jStep1"><label for="jPin"><b>رمز التحدي الظاهر على شاشة المعلمة</b></label><input type="text" id="jPin" inputmode="numeric" maxlength="4" style="width:100%;font-size:28px;letter-spacing:.2em" autocomplete="off">
+<label for="jName" style="margin-top:10px;display:block"><b>اسمكِ</b></label><select id="jName"></select>
+<button type="button" class="main" id="jGo" style="margin-top:12px;width:100%">ادخلي التحدي</button></div>
+<div id="jStep2" hidden><p class="idea" id="jHello"></p><p class="chQ" id="jQ">انتظري سؤال المعلمة…</p><div class="ansBtns" id="jAns"></div><p class="note" id="jFb" hidden></p><button type="button" id="jLeave" style="margin-top:8px">تغيير الرمز أو الاسم</button></div>
+<p class="note bad" id="jErr" hidden></p>
 </div></dialog>
 <footer class="band"><div class="wrap">الدرس ٥-١ · الفصل ٥: الهندسة والاستدلال المكاني · رياضيات الصف الثاني المتوسط<br>إعداد المعلمة: لطفيه الطلحي · متوسطة السيل الصغير</div></footer>
 <script>
@@ -684,6 +741,88 @@ $('spin').addEventListener('click',()=>{if(spinning)return;if(!names.length){$('
   $('winner').textContent=w;
   if($('rmPick').checked){setTimeout(()=>{names.splice(i,1);try{localStorage.setItem('angles-wheel-names',JSON.stringify(names))}catch(e){}$('names').value=names.join('\n');drawWheel()},1400)}};
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;setTimeout(done,reduce?50:4300)});
+
+/* ===== تحدي الصف (نفس قاعدة بيانات السبورة التفاعلية) ===== */
+const FBCFG={apiKey:"AIzaSyB1n24itZDfecT1iM4_YpQ8xfJxReoZg3k",authDomain:"math-board-55cd2.firebaseapp.com",projectId:"math-board-55cd2",storageBucket:"math-board-55cd2.firebasestorage.app",messagingSenderId:"80293329573",appId:"1:80293329573:web:ce4253f4563514e1096b4c"};
+const FBV='https://www.gstatic.com/firebasejs/10.12.2/';
+let F=null,FS=null,FA=null;
+async function loadFB(){if(F)return F;const [a,au,fs]=await Promise.all([import(FBV+'firebase-app.js'),import(FBV+'firebase-auth.js'),import(FBV+'firebase-firestore.js')]);
+ const app=a.initializeApp(FBCFG);FA=au.getAuth(app);FS=fs.getFirestore(app);F=Object.assign({},au,fs);return F}
+const clean=(v,n)=>String(v==null?'':v).replace(/[\u0000-\u001f​-‏‪-‮⁠-⁤﻿]/g,'').trim().slice(0,n);
+const newG=()=>Math.random().toString(36).slice(2,8),randPin=()=>String(Math.floor(1000+Math.random()*9000));
+const st=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LINK=location.origin+location.pathname;
+const fbFail=box=>{const e=$(box);e.hidden=false;e.textContent=location.hostname.endsWith('github.io')?'تعذّر الاتصال بالخادم. تحققي من الإنترنت ثم حاولي مرة أخرى.':'تحدي الصف يعمل من رابط الدرس على GitHub: '+'https://danahwaleed2244-sys.github.io/math-grade8/angles-lab/'};
+const BANK=[
+ {t:'الزاويتان المتتامتان مجموع قياسيهما ١٨٠°.',ty:'tf',k:1},
+ {t:'الزاويتان المتقابلتان بالرأس متطابقتان.',ty:'tf',k:0},
+ {t:'زاويتان متكاملتان قياس إحداهما ١٢٩°، فما قياس الأخرى؟',ty:'mc',o:['٥١°','٦١°','١٢٩°','٢٣١°'],k:0},
+ {t:'زاويتان متتامتان قياس إحداهما ٦٥°، فما قياس الأخرى؟',ty:'mc',o:['١١٥°','٢٥°','٣٥°','٦٥°'],k:1},
+ {t:'المستقيمان المتوازيان يتقاطعان في نقطة واحدة.',ty:'tf',k:1},
+ {t:'إذا قطع قاطع مستقيمين متوازيين فإن الزاويتين المتناظرتين متطابقتان.',ty:'tf',k:0},
+ {t:'الزاويتان الداخليتان الواقعتان في جهتين مختلفتين من القاطع وغير متجاورتين هما:',ty:'mc',o:['متبادلتان داخليًا','متبادلتان خارجيًا','متناظرتان','متقابلتان بالرأس'],k:0},
+ {t:'∠١ و∠٥ متناظرتان، ق∠١ = ٤٥° و ق∠٥ = (س + ٢٥)°. ما قيمة س؟',ty:'mc',o:['٧٠','٢٠','٤٥','٢٥'],k:1}];
+/* teacher */
+const TC={pin:st('al_pin')||randPin(),g:'',s:'lobby',ty:'tf',opts:['صح','خطأ'],k:-1,text:'',rv:false,show:false,names:false,players:[],unsub:null,user:null};
+function drawEditor(){document.querySelectorAll('[data-ty]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ty===TC.ty));
+ const o=TC.ty==='tf'?['صح','خطأ']:TC.opts.length===4&&TC.ty==='mc'?TC.opts:['','','',''];if(TC.ty==='tf')TC.opts=o;else if(TC.opts.length!==4||TC.opts[0]==='صح')TC.opts=['','','',''];
+ $('chOpts').innerHTML=TC.opts.map((v,i)=>`<div class="optIn"><input type="radio" name="chK" value="${i}" ${TC.k===i?'checked':''} aria-label="الإجابة الصحيحة"><input type="text" data-o="${i}" value="${esc(v)}" maxlength="30" ${TC.ty==='tf'?'readonly':''} placeholder="الخيار ${AR(i+1)}"></div>`).join('')}
+$('chBank').innerHTML=BANK.map((b,i)=>`<button type="button" data-b="${i}">${esc(b.t)}</button>`).join('');
+$('chBank').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const q=BANK[+b.dataset.b];TC.ty=q.ty;TC.opts=q.ty==='tf'?['صح','خطأ']:q.o.slice();TC.k=q.k;$('chText').value=q.t;drawEditor()});
+document.querySelectorAll('[data-ty]').forEach(b=>b.addEventListener('click',()=>{TC.ty=b.dataset.ty;TC.k=-1;TC.opts=TC.ty==='tf'?['صح','خطأ']:['','','',''];drawEditor()}));
+$('chOpts').addEventListener('input',e=>{const i=e.target.dataset.o;if(i!=null)TC.opts[+i]=e.target.value});
+$('chOpts').addEventListener('change',e=>{if(e.target.name==='chK')TC.k=+e.target.value});
+async function pushRoom(){if(!TC.user)return;const d={tn:'لطفيه الطلحي',sn:'',r:'h',g:TC.g||'w'+TC.pin,pin:TC.pin,s:TC.s,ti:clean(TC.text,200),b:[],bg:'coord',sc:1,tf:TC.ty==='tf'?1:0,qa:1,sol:TC.rv?1:0,
+ mc:TC.opts.map(o=>clean(o,30)),hn:TC.rv?String(TC.k):'',bon:'',okL:0,te:0,o:[],oc:0,owner:TC.user.uid,t:Date.now()};
+ try{await F.setDoc(F.doc(FS,'rooms/'+TC.pin),d)}catch(e){console.warn(e);if(/permission/.test(e&&e.code||'')){TC.pin=randPin();st('al_pin',TC.pin);listenPlayers();return pushRoom()}const x=$('chErr');x.hidden=false;x.textContent='تعذّر الحفظ: '+(e&&e.code||'')}}
+function listenPlayers(){if(TC.unsub)TC.unsub();$('chPin').textContent=AR(TC.pin);$('chLink').textContent=LINK;
+ TC.unsub=F.onSnapshot(F.collection(FS,'rooms/'+TC.pin+'/players'),q=>{const now=Date.now();TC.players=q.docs.map(d=>Object.assign({id:d.id},d.data())).filter(p=>p.r==='p'&&now-(p.t||0)<3*3600e3);renderLive()},e=>console.warn(e))}
+function renderLive(){const names=new Set(TC.players.map(p=>p.n));$('chJoined').textContent=AR(names.size);
+ if(!TC.g)return;const ans=TC.players.filter(p=>p.g===TC.g&&p.st==='sent'&&p.ans!=='');const per=TC.opts.map(()=>[]);ans.forEach(p=>{const i=+p.ans;if(per[i])per[i].push(p.n)});
+ $('chCount').textContent=`أجابت ${AR(ans.length)} من ${AR(names.size)} طالبة`;
+ const mx=Math.max(1,ans.length);
+ $('chBars').innerHTML=TC.opts.map((o,i)=>`<div class="bar ${TC.rv&&i===TC.k?'ok':''}"><span class="lbl">${esc(o)}${TC.rv&&i===TC.k?' ✓':''}</span><div class="trk"><div class="fill" style="width:${TC.show?per[i].length/mx*100:0}%"></div></div><span class="num">${TC.show?AR(per[i].length):'؟'}</span>${TC.show&&TC.names&&per[i].length?`<p class="wh">${per[i].map(esc).join('، ')}</p>`:''}</div>`).join('');
+ const answered=new Set(ans.map(p=>p.n));$('chWho').innerHTML=[...names].sort((a,b)=>a.localeCompare(b,'ar')).map(n=>`<span class="${answered.has(n)?'ans':''}">${esc(n)}</span>`).join('');
+ $('chShow').textContent=TC.show?'أخفي الإجابات':'أظهري الإجابات';$('chNames').textContent=TC.names?'أخفي الأسماء':'أظهري الأسماء'}
+function chView(){$('chEdit').hidden=TC.s==='live';$('chLive').hidden=TC.s!=='live';if(TC.s==='live'){$('chQ').textContent=TC.text;renderLive()}else drawEditor()}
+async function chStart(user){TC.user=user;$('chAuth').hidden=true;$('chMain').hidden=false;st('al_pin',TC.pin);listenPlayers();const sv=st('al_ch');if(sv&&sv.pin===TC.pin&&Date.now()-sv.t<3*3600e3)Object.assign(TC,sv.q);await pushRoom();chView()}
+const saveCh=()=>st('al_ch',{pin:TC.pin,t:Date.now(),q:{g:TC.g,s:TC.s,ty:TC.ty,opts:TC.opts,k:TC.k,text:TC.text,rv:TC.rv}});
+$('openChal').addEventListener('click',async()=>{$('chal').showModal();$('chErr').hidden=true;try{await loadFB()}catch(e){fbFail('chErr');return}
+ const u=FA.currentUser;if(u&&!u.isAnonymous){if(!TC.user)chStart(u);return}$('chAuth').hidden=false;$('chMain').hidden=true});
+$('chLogin').addEventListener('click',async()=>{try{const r=await F.signInWithPopup(FA,new F.GoogleAuthProvider());chStart(r.user)}catch(e){const x=$('chErr');x.hidden=false;x.textContent=e&&e.code==='auth/unauthorized-domain'?'هذا الرابط غير مضاف في إعدادات Firebase (Authorized domains).':'تعذّر تسجيل الدخول، حاولي مرة أخرى.'}});
+$('chSend').addEventListener('click',async()=>{TC.text=$('chText').value.trim();const x=$('chErr');
+ if(!TC.text||TC.opts.some(o=>!o.trim())||TC.k<0){x.hidden=false;x.textContent='اكتبي السؤال والخيارات، وحدّدي الإجابة الصحيحة.';return}x.hidden=true;
+ TC.g=newG();TC.s='live';TC.rv=false;TC.show=false;TC.names=false;saveCh();await pushRoom();chView()});
+$('chShow').addEventListener('click',()=>{TC.show=!TC.show;renderLive()});
+$('chNames').addEventListener('click',()=>{TC.names=!TC.names;if(TC.names)TC.show=true;renderLive()});
+$('chReveal').addEventListener('click',async()=>{TC.rv=true;TC.show=true;saveCh();await pushRoom();renderLive()});
+$('chNext').addEventListener('click',async()=>{TC.s='lobby';TC.rv=false;TC.text='';$('chText').value='';TC.k=-1;saveCh();await pushRoom();chView()});
+$('chNewPin').addEventListener('click',async()=>{const old=TC.pin;try{await F.setDoc(F.doc(FS,'rooms/'+old),{r:'h',pin:old,g:TC.g||'x',s:'closed',owner:TC.user.uid,t:Date.now()})}catch(e){}TC.pin=randPin();st('al_pin',TC.pin);TC.s='lobby';TC.g='';listenPlayers();await pushRoom();chView()});
+$('chOut').addEventListener('click',async()=>{try{await F.signOut(FA)}catch(e){}TC.user=null;if(TC.unsub)TC.unsub();$('chMain').hidden=true;$('chAuth').hidden=false});
+/* student */
+const SJ=Object.assign({pin:'',n:'',g:'',ans:''},st('al_join')||{});let jUser=null,jUnsub=null,jHost=null;
+$('jName').innerHTML='<option value="">اختاري اسمك</option>'+CLASS.map(n=>`<option>${esc(n)}</option>`).join('');
+async function jPush(stt){if(!jUser||!SJ.pin)return;try{await F.setDoc(F.doc(FS,'rooms/'+SJ.pin+'/players/'+jUser.uid),{r:'p',g:SJ.g||'',n:SJ.n,a:0,st:stt,d:[],ov:1,ans:SJ.ans,sol:'',hn:0,bd:[],bst:'',t:Date.now()})}catch(e){console.warn(e);const x=$('jErr');x.hidden=false;x.textContent='تعذّر إرسال الإجابة، حاولي مرة أخرى.'}}
+function jRender(){const h=jHost,A=$('jAns'),Q=$('jQ'),fb=$('jFb');$('jHello').textContent='مرحبًا '+SJ.n+' · رمز التحدي '+AR(SJ.pin);
+ if(!h||h.s==='closed'){Q.textContent=h?'انتهى هذا التحدي. اكتبي الرمز الجديد الظاهر على شاشة المعلمة.':'لا يوجد تحدٍّ بهذا الرمز بعد. تأكّدي من الرمز.';A.innerHTML='';fb.hidden=true;return}
+ if(h.s!=='live'){Q.textContent='انتظري سؤال المعلمة…';A.innerHTML='';fb.hidden=true;return}
+ if(h.g!==SJ.g){SJ.g=h.g;SJ.ans='';st('al_join',SJ);jPush('draw')}
+ Q.textContent=h.ti;const opts=Array.isArray(h.mc)?h.mc:[];const k=h.sol?+h.hn:-1;
+ A.innerHTML=opts.map((o,i)=>`<button type="button" data-a="${i}" aria-pressed="${SJ.ans===String(i)}" ${SJ.ans!==''?'disabled':''} style="${k===i?'background:#DDF3E7;border-color:#5FC79A':''}">${esc(o)}</button>`).join('');
+ fb.hidden=SJ.ans==='';if(SJ.ans!==''){if(k<0){fb.className='note';fb.textContent='وصلت إجابتكِ ✓ انتظري حتى تُظهر المعلمة الإجابة الصحيحة.'}else{const r=+SJ.ans===k;fb.className='note '+(r?'ok':'bad');fb.textContent=r?'أحسنتِ! إجابتكِ صحيحة.':'الإجابة الصحيحة: '+(opts[k]||'')}}
+ else if(k>=0){fb.hidden=false;fb.className='note';fb.textContent='الإجابة الصحيحة: '+(opts[k]||'')}}
+$('jAns').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||SJ.ans!=='')return;SJ.ans=b.dataset.a;st('al_join',SJ);jPush('sent');jRender()});
+async function jConnect(){try{await loadFB()}catch(e){fbFail('jErr');return false}
+ try{jUser=FA.currentUser&&FA.currentUser.isAnonymous?FA.currentUser:(await F.signInAnonymously(FA)).user}catch(e){fbFail('jErr');return false}
+ if(jUnsub)jUnsub();jUnsub=F.onSnapshot(F.doc(FS,'rooms/'+SJ.pin),sn=>{jHost=sn.exists()?sn.data():null;jRender()},e=>{console.warn(e);jHost=null;jRender()});return true}
+function jShow(n){$('jStep1').hidden=n!==1;$('jStep2').hidden=n!==2}
+$('openJoin').addEventListener('click',async()=>{$('join').showModal();$('jErr').hidden=true;if(SJ.pin&&SJ.n){jShow(2);if(!jUnsub)await jConnect();jPush(SJ.ans!==''?'sent':'draw')}else{jShow(1);$('jPin').value=SJ.pin?AR(SJ.pin):'';$('jName').value=SJ.n}});
+$('jGo').addEventListener('click',async()=>{const p=EN($('jPin').value),n=$('jName').value,x=$('jErr');
+ if(!/^\d{4}$/.test(p)){x.hidden=false;x.textContent='اكتبي رمز التحدي (٤ أرقام).';return}if(!n){x.hidden=false;x.textContent='اختاري اسمك.';return}x.hidden=true;
+ if(SJ.pin!==p){SJ.g='';SJ.ans=''}SJ.pin=p;SJ.n=n;st('al_join',SJ);jShow(2);if(await jConnect())jPush('draw')});
+$('jLeave').addEventListener('click',()=>{if(jUnsub)jUnsub();jUnsub=null;jShow(1);$('jPin').value=AR(SJ.pin);$('jName').value=SJ.n});
+if(location.hash==='#join')setTimeout(()=>$('openJoin').click(),300);
 
 }
 </script>
