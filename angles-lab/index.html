@@ -362,9 +362,9 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
 <header><h3>تحدي الصف · شاشة المعلمة</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
 <div class="chHead"><div><small>رمز التحدي</small><div class="pinBig" id="chPin">----</div></div>
 <div><p>تفتح الطالبات رابط الدرس، ثم يضغطن «انضمي للتحدي» ويكتبن الرمز.</p><p style="direction:ltr;text-align:right;font-weight:700;word-break:break-all" id="chLink"></p><p><b id="chJoined">٠</b> طالبة في التحدي · <span id="chConn">جارٍ الاتصال…</span></p></div></div>
-<div id="chReady"><h3>تحدٍّ جاهز</h3><p class="idea" style="margin:2px 0 8px">اختاري التحدي، ثم اضغطي «السؤال التالي» بعد كل سؤال.</p>
-<div class="row"><button type="button" class="main" data-set="p1">تحدي الحصة الأولى · ١٠ أسئلة</button><button type="button" class="main" data-set="p2">تحدي الحصة الثانية · ١٠ أسئلة</button></div></div>
-<div id="chEnd" hidden><p class="chQ">انتهى التحدي 🎉</p><ol class="read" id="chPodium" style="font-size:22px"></ol><div class="row"><button type="button" id="chAgain">رجوع</button></div></div>
+<div id="chReady"><h3>بطاقة الخروج</h3><p class="idea" style="margin:2px 0 8px">سؤال واحد تختمين به الحصة. بعد أن تُجيب الطالبات اضغطي «إنهاء وعرض الترتيب».</p>
+<div class="row"><button type="button" class="main" data-set="p1">بطاقة خروج الحصة الأولى</button><button type="button" class="main" data-set="p2">بطاقة خروج الحصة الثانية</button></div></div>
+<div id="chEnd" hidden><p class="chQ">ترتيب الإجابات الصحيحة 🎉</p><ol class="read" id="chPodium" style="font-size:22px"></ol><div class="row"><button type="button" id="chAgain">رجوع</button></div></div>
 <div id="chEdit">
 <details id="chOwn"><summary>أو اكتبي سؤالًا بنفسكِ</summary>
 <details><summary>أسئلة جاهزة من الدرس</summary><div class="bank" id="chBank"></div></details>
@@ -791,26 +791,8 @@ const QF={
  b58:f58,b1821:f1821,b2628:f2628,
  b32:fig([['L',120,100,90],['L',200,100,90],['L',160,100,20,1],['W',120,114.6,20,90,'٧٠°',40],['W',200,85.4,270,380,'س°',36],['T',134,20,'أ'],['T',214,20,'ب']])};
 const SETS={
- p1:[{t:'الزاويتان المتقابلتان بالرأس متطابقتان.',ty:'tf',k:0},
-  {t:'الزاويتان المتتامتان مجموع قياسيهما ١٨٠°.',ty:'tf',k:1},
-  {t:'ما قيمة س في الشكل؟',f:'a1',ty:'mc',o:['١٥٣','٢٧','٣٧','٦٣'],k:1},
-  {t:'ما قيمة س في الشكل؟',f:'a2',ty:'mc',o:['٨٦','٤٧','٩٤','١٨٦'],k:2},
-  {t:'زاويتان متتامتان قياس إحداهما ٦٥°، فما قياس الأخرى؟',ty:'mc',o:['٢٥°','١١٥°','٣٥°','٦٥°'],k:0},
-  {t:'ما قيمة س في الشكل؟',f:'a14',ty:'mc',o:['١٤٤','٥٤','٤٦','٣٦'],k:3},
-  {t:'الزاويتان المتجاورتان على مستقيم متكاملتان.',ty:'tf',k:0},
-  {t:'ما قيمة س في الشكل؟',f:'a4',ty:'mc',o:['٦٢','١٤٨','٩٤','٢٣٤'],k:0},
-  {t:'ما قيمة س في الشكل؟',f:'a16',ty:'mc',o:['٦٤','٦١','١٢٥','١٨٩'],k:1},
-  {t:'زاوية قياسها ٤٠°، فما قياس الزاوية المكمّلة لها؟',ty:'mc',o:['٥٠°','٤٠°','١٤٠°','٣٢٠°'],k:2}],
- p2:[{t:'المستقيمان المتوازيان لا يتقاطعان أبدًا.',ty:'tf',k:0},
-  {t:'المستقيمان المتعامدان يتقاطعان بزاوية قياسها ٤٥°.',ty:'tf',k:1},
-  {t:'في الشكل، ما نوع الزاويتين ∠٤ و ∠٨؟',f:'b58',ty:'mc',o:CH3T,k:1},
-  {t:'في الشكل، ما نوع الزاويتين ∠٣ و ∠٧؟',f:'b58',ty:'mc',o:CH3T,k:0},
-  {t:'المستقيمان المائلان متوازيان. ما نوع الزاويتين ∠٢ و ∠٤؟',f:'b1821',ty:'mc',o:CH3T,k:2},
-  {t:'المستقيمان أ و ب متوازيان، و ق∠٥ = ٤٣°. فما ق∠٤؟',f:'b2628',ty:'mc',o:['٤٧°','٤٣°','١٣٧°','٨٦°'],k:1},
-  {t:'المستقيمان أ و ب متوازيان، و ق∠٣ = ١٣٥°. فما ق∠١؟',f:'b2628',ty:'mc',o:['٤٥°','٩٠°','١٣٥°','٢٢٥°'],k:2},
-  {t:'المستقيمان متوازيان، ∠١ و∠٥ متناظرتان، ق∠١ = ٤٥° و ق∠٥ = (س + ٢٥)°. ما قيمة س؟',ty:'mc',o:['٧٠','٢٠','٤٥','٢٥'],k:1},
-  {t:'∠٣ و∠٤ متبادلتان داخليًا، ق∠٣ = ٢س° و ق∠٤ = ٨٠°. ما قيمة س؟',ty:'mc',o:['٤٠','٨٠','١٦٠','١٠٠'],k:0},
-  {t:'المستقيمان أ و ب متوازيان. ما قيمة س؟',f:'b32',ty:'mc',o:['٧٠','٨٠','١٠٠','١١٠'],k:3}]};
+ p1:[{t:'بطاقة خروج: ما قيمة س في الشكل؟',f:'a4',ty:'mc',o:['٦٢','١٤٨','٩٤','٢٣٤'],k:0}],
+ p2:[{t:'بطاقة خروج: المستقيمان أ و ب متوازيان. ما قيمة س؟',f:'b32',ty:'mc',o:['٧٠','٨٠','١٠٠','١١٠'],k:3}]};
 
 /* teacher */
 const TC=Object.assign({pin:randPin(),g:'',s:'lobby',ty:'tf',opts:['صح','خطأ'],k:-1,text:'',f:'',set:'',idx:-1,rv:false,pts:{},done:[]},st('al_tc')||{});
@@ -826,7 +808,7 @@ document.querySelectorAll('[data-ty]').forEach(b=>b.addEventListener('click',()=
 $('chOpts').addEventListener('input',e=>{const i=e.target.dataset.o;if(i!=null)TC.opts[+i]=e.target.value});
 $('chOpts').addEventListener('change',e=>{if(e.target.name==='chK')TC.k=+e.target.value});
 function hostMsg(){const top=TC.rv?ranked().filter(p=>+p.ans===TC.k).slice(0,3).map(p=>p.n):[];
- return {s:TC.s,g:TC.g,q:clean(TC.text,240),f:TC.f||'',ty:TC.ty,o:TC.opts.map(o=>clean(o,40)),k:TC.rv?TC.k:-1,top,lb:TC.s==='end'?board().slice(0,5):[],pr:TC.set?[TC.idx+1,SETS[TC.set].length]:0,t:Date.now()}}
+ return {s:TC.s,g:TC.g,q:clean(TC.text,240),f:TC.f||'',ty:TC.ty,o:TC.opts.map(o=>clean(o,40)),k:TC.rv?TC.k:-1,top,lb:TC.s==='end'?board().slice(0,40):[],pr:TC.set&&SETS[TC.set].length>1?[TC.idx+1,SETS[TC.set].length]:0,t:Date.now()}}
 const pushHost=()=>pub(NS+'/'+TC.pin+'/host',hostMsg());
 function ranked(){const a=TC.arr[TC.g]||{};return Object.values(TC.pl).filter(p=>p.g===TC.g&&p.ans!==''&&p.ans!=null).map(p=>Object.assign({},p,{tr:a[p.id]||Infinity})).sort((x,y)=>x.tr-y.tr)}
 function tcSubscribe(){sub(NS+'/'+TC.pin+'/p/+');$('chPin').textContent=AR(TC.pin);$('chLink').textContent=LINK}
@@ -843,9 +825,9 @@ function renderLive(){const now=Date.now(),act=Object.values(TC.pl).filter(p=>no
  $('chShow').textContent=TC.show?'أخفي الإجابات':'أظهري الإجابات';$('chNames').textContent=TC.names?'أخفي الأسماء':'أظهري الأسماء'}
 function renderBoard(){const L=Object.entries(TC.pts).sort((a,b)=>b[1]-a[1]);$('chBoard').innerHTML=L.map(([n,v],i)=>`<li><b style="min-width:2em">${AR(i+1)}.</b> ${esc(n)} <span style="margin-inline-start:auto;font-weight:800">${AR(v)}</span></li>`).join('')||'<li class="idea">تظهر النقاط بعد إظهار الإجابة الصحيحة.</li>'}
 function chView(){const live=TC.s==='live',end=TC.s==='end';$('chEdit').hidden=live||end;$('chReady').hidden=live||end;$('chLive').hidden=!live;$('chEnd').hidden=!end;
- if(live){$('chQ').textContent=TC.text;$('chFig').innerHTML=TC.f&&QF[TC.f]||'';$('chProg').textContent=TC.set?`السؤال ${AR(TC.idx+1)} من ${AR(SETS[TC.set].length)}`:'';
-  $('chNextQ').hidden=!TC.set;$('chNextQ').textContent=TC.set&&TC.idx+1>=SETS[TC.set].length?'إنهاء التحدي وعرض الفائزات':'السؤال التالي';$('chNext').hidden=!!TC.set;renderLive()}
- else if(end){$('chPodium').innerHTML=board().slice(0,5).map(([n,v],i)=>`<li><b style="min-width:3.5em">${i<3?ORD[i]:AR(i+1)}</b> ${esc(n)} <span style="margin-inline-start:auto;font-weight:800">${AR(v)} نقطة</span></li>`).join('')||'<li class="idea">لا توجد نقاط.</li>';renderBoard()}
+ if(live){$('chQ').textContent=TC.text;$('chFig').innerHTML=TC.f&&QF[TC.f]||'';$('chProg').textContent=TC.set&&SETS[TC.set].length>1?`السؤال ${AR(TC.idx+1)} من ${AR(SETS[TC.set].length)}`:'';
+  $('chNextQ').hidden=!TC.set;$('chNextQ').textContent=TC.set&&TC.idx+1>=SETS[TC.set].length?'إنهاء وعرض الترتيب':'السؤال التالي';$('chNext').hidden=!!TC.set;renderLive()}
+ else if(end){$('chPodium').innerHTML=board().slice(0,40).map(([n,v],i)=>`<li><b style="min-width:3.5em">${i<3?ORD[i]:AR(i+1)}</b> ${esc(n)} <span style="margin-inline-start:auto;font-weight:800">${AR(v)} نقطة</span></li>`).join('')||'<li class="idea">لا توجد نقاط.</li>';renderBoard()}
  else{drawEditor();renderBoard()}}
 function sendQ(q){TC.text=q.t;TC.ty=q.ty;TC.opts=q.ty==='tf'?['صح','خطأ']:q.o.slice();TC.k=q.k;TC.f=q.f||'';TC.g=newG();TC.s='live';TC.rv=false;TC.show=false;TC.names=false;TC.arr={[TC.g]:{}};saveTC();pushHost();chView()}
 document.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{const x=$('chErr');if(!NET.up){x.hidden=false;x.textContent='لم يتم الاتصال بعد. انتظري ثواني ثم أعيدي المحاولة.';return}x.hidden=true;
@@ -874,7 +856,7 @@ function jMsg(){if(!jOn)return;const x=$('jErr');if(NET.failed){x.hidden=false;x
 function jRender(){const h=jHost,A=$('jAns'),Q=$('jQ'),fb=$('jFb');$('jHello').textContent='مرحبًا '+SJ.n+' · رمز التحدي '+AR(SJ.pin)+(h&&h.s==='live'&&Array.isArray(h.pr)?' · السؤال '+AR(h.pr[0])+' من '+AR(h.pr[1]):'');
  $('jFig').innerHTML=h&&h.s==='live'&&h.f&&QF[h.f]||'';
  if(h&&h.s==='end'){const lb=Array.isArray(h.lb)?h.lb:[];const me=lb.findIndex(x=>x[0]===SJ.n);Q.textContent='انتهى التحدي 🎉';A.innerHTML='';fb.hidden=false;fb.className='note '+(me>=0&&me<3?'ok':'');
-  fb.textContent=lb.slice(0,3).map((x,i)=>ORD[i]+': '+x[0]).join(' · ')+(me>=0&&me<3?' — مبروك يا '+SJ.n+'!':'');return}
+  fb.textContent=lb.slice(0,3).map((x,i)=>ORD[i]+': '+x[0]).join(' · ')+(me>=0&&me<3?' — مبروك يا '+SJ.n+'!':me>=0?' — ترتيبكِ '+AR(me+1)+'، أحسنتِ!':'');return}
  if(!NET.up){Q.textContent='جارٍ الاتصال…';A.innerHTML='';fb.hidden=true;return}
  if(!h||h.s==='closed'){Q.textContent=h?'انتهى هذا التحدي. اكتبي الرمز الجديد الظاهر على شاشة المعلمة.':'لا يوجد تحدٍّ بهذا الرمز. تأكّدي من الرمز.';A.innerHTML='';fb.hidden=true;return}
  if(h.s!=='live'){Q.textContent='انتظري سؤال المعلمة…';A.innerHTML='';fb.hidden=true;return}
