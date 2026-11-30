@@ -134,6 +134,7 @@ dialog::backdrop{background:rgba(20,30,60,.35)}
 .chips2{display:flex;flex-wrap:wrap;gap:6px}
 .chips2 span{background:var(--soft);border-radius:999px;padding:3px 10px;font-size:14px}
 .chips2 span.ans{background:#DDF3E7;color:var(--ok)}
+.qfig svg{width:100%;max-width:380px;height:auto;display:block;margin:0 auto;background:#FAFCFF;border-radius:12px}
 .bank{display:flex;flex-wrap:wrap;gap:6px}
 .bank button{font-size:14px;min-height:38px;text-align:start}
 .optIn{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center}
@@ -361,23 +362,27 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
 <header><h3>تحدي الصف · شاشة المعلمة</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
 <div class="chHead"><div><small>رمز التحدي</small><div class="pinBig" id="chPin">----</div></div>
 <div><p>تفتح الطالبات رابط الدرس، ثم يضغطن «انضمي للتحدي» ويكتبن الرمز.</p><p style="direction:ltr;text-align:right;font-weight:700;word-break:break-all" id="chLink"></p><p><b id="chJoined">٠</b> طالبة في التحدي · <span id="chConn">جارٍ الاتصال…</span></p></div></div>
+<div id="chReady"><h3>تحدٍّ جاهز</h3><p class="idea" style="margin:2px 0 8px">اختاري التحدي، ثم اضغطي «السؤال التالي» بعد كل سؤال.</p>
+<div class="row"><button type="button" class="main" data-set="p1">تحدي الحصة الأولى · ١٠ أسئلة</button><button type="button" class="main" data-set="p2">تحدي الحصة الثانية · ١٠ أسئلة</button></div></div>
+<div id="chEnd" hidden><p class="chQ">انتهى التحدي 🎉</p><ol class="read" id="chPodium" style="font-size:22px"></ol><div class="row"><button type="button" id="chAgain">رجوع</button></div></div>
 <div id="chEdit">
-<h3>اكتبي السؤال أو اختاري من أسئلة الدرس</h3>
+<details id="chOwn"><summary>أو اكتبي سؤالًا بنفسكِ</summary>
 <details><summary>أسئلة جاهزة من الدرس</summary><div class="bank" id="chBank"></div></details>
 <div class="seg" style="margin:8px 0"><button type="button" data-ty="tf" aria-pressed="true">صح أو خطأ</button><button type="button" data-ty="mc" aria-pressed="false">اختيار من متعدد</button></div>
 <textarea id="chText" placeholder="اكتبي نص السؤال" style="min-height:70px"></textarea>
 <div id="chOpts" class="bars" style="margin-top:8px"></div>
 <p class="idea">اضغطي على الدائرة بجانب الإجابة الصحيحة.</p>
 <div class="row"><button type="button" class="main" id="chSend">أرسلي السؤال للطالبات</button></div>
+</details>
 </div>
 <div id="chLive" hidden>
-<p class="chQ" id="chQ"></p>
+<p class="idea" id="chProg"></p><div id="chFig" class="qfig"></div><p class="chQ" id="chQ"></p>
 <p class="note" id="chCount"></p>
 <div class="bars" id="chBars"></div>
 <h3 style="margin-top:6px">ترتيب وصول الإجابات</h3>
 <ol class="read" id="chOrder" style="list-style:none"></ol>
 <div class="chips2" id="chWho"></div>
-<div class="row"><button type="button" id="chShow">أظهري الإجابات</button><button type="button" id="chNames">أظهري الأسماء</button><button type="button" class="main" id="chReveal">أظهري الإجابة الصحيحة</button><button type="button" id="chNext">سؤال جديد</button></div>
+<div class="row"><button type="button" id="chShow">أظهري الإجابات</button><button type="button" id="chNames">أظهري الأسماء</button><button type="button" class="main" id="chReveal">أظهري الإجابة الصحيحة</button><button type="button" id="chNext">سؤال جديد</button><button type="button" class="main" id="chNextQ" hidden>السؤال التالي</button></div>
 </div>
 <details id="chBoardBox"><summary>لوحة النقاط</summary><p class="idea" style="margin:4px 0">الإجابة الصحيحة ١٠ نقاط، والأسرع: الأولى +٥، والثانية +٣، والثالثة +٢.</p><ol class="read" id="chBoard"></ol><button type="button" id="chResetPts" style="margin-top:6px">تصفير النقاط</button></details>
 <div class="row" style="justify-content:space-between"><button type="button" id="chNewPin">رمز جديد</button></div>
@@ -388,7 +393,7 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
 <div id="jStep1"><label for="jPin"><b>رمز التحدي الظاهر على شاشة المعلمة</b></label><input type="text" id="jPin" inputmode="numeric" maxlength="4" style="width:100%;font-size:28px;letter-spacing:.2em" autocomplete="off">
 <label for="jName" style="margin-top:10px;display:block"><b>اسمكِ</b></label><select id="jName"></select>
 <button type="button" class="main" id="jGo" style="margin-top:12px;width:100%">ادخلي التحدي</button></div>
-<div id="jStep2" hidden><p class="idea" id="jHello"></p><p class="chQ" id="jQ">انتظري سؤال المعلمة…</p><div class="ansBtns" id="jAns"></div><p class="note" id="jFb" hidden></p><button type="button" id="jLeave" style="margin-top:8px">تغيير الرمز أو الاسم</button></div>
+<div id="jStep2" hidden><p class="idea" id="jHello"></p><div id="jFig" class="qfig"></div><p class="chQ" id="jQ">انتظري سؤال المعلمة…</p><div class="ansBtns" id="jAns"></div><p class="note" id="jFb" hidden></p><button type="button" id="jLeave" style="margin-top:8px">تغيير الرمز أو الاسم</button></div>
 <p class="note bad" id="jErr" hidden></p>
 </div></dialog>
 <footer class="band"><div class="wrap">الدرس ٥-١ · الفصل ٥: الهندسة والاستدلال المكاني · رياضيات الصف الثاني المتوسط<br>إعداد المعلمة: لطفيه الطلحي · متوسطة السيل الصغير</div></footer>
@@ -762,6 +767,7 @@ async function netStart(){if(NET.started)return;NET.started=true;setConn('wait')
   c.on('offline',()=>{if(once){NET.up=false;setConn('wait')}});c.on('reconnect',()=>{if(once)setConn('wait')});
   c.on('message',(topic,buf)=>{const txt=String(buf||'');let d=null;if(txt){if(txt.length>20000)return;try{d=JSON.parse(txt)}catch(e){return}}NET.handlers.forEach(f=>{try{f(topic,d)}catch(e){console.error(e)}})})};
  tryB()}
+const NS_subs=()=>new Set(NET.subs);
 const sub=t=>{if(NET.subs.has(t))return;NET.subs.add(t);if(NET.client&&NET.up)NET.client.subscribe(t,{qos:1})};
 const unsub=t=>{if(!NET.subs.delete(t))return;if(NET.client)NET.client.unsubscribe(t)};
 const pub=(t,o)=>{if(NET.client)NET.client.publish(t,o==null?'':JSON.stringify(o),{qos:1,retain:true})};
@@ -775,10 +781,42 @@ const BANK=[
  {t:'الزاويتان الداخليتان الواقعتان في جهتين مختلفتين من القاطع وغير متجاورتين هما:',ty:'mc',o:['متبادلتان داخليًا','متبادلتان خارجيًا','متناظرتان','متقابلتان بالرأس'],k:0},
  {t:'∠١ و∠٥ متناظرتان، ق∠١ = ٤٥° و ق∠٥ = (س + ٢٥)°. ما قيمة س؟',ty:'mc',o:['٧٠','٢٠','٤٥','٢٥'],k:1}];
 const ORD=['الأولى','الثانية','الثالثة'],BONUS=[5,3,2];
+const CH3T=['متبادلتان داخليًا','متبادلتان خارجيًا','متناظرتان'];
+const QF={
+ a1:fig([['L',160,100,0],['L',160,100,153],['W',160,100,0,153,'١٥٣°'],['W',160,100,153,180,'س°',70]]),
+ a2:fig([['L',160,100,43],['L',160,100,137],['W',160,100,43,137,'٩٤°'],['W',160,100,223,317,'س°']]),
+ a4:fig([['L',160,100,16],['L',160,100,164],['R',160,100,78],['W',160,100,16,78,'س°',48],['W',160,100,78,164,'٨٦°',48],['W',160,100,196,344,'١٤٨°',40]]),
+ a14:fig([['L',160,150,0],['R',160,150,144],['W',160,150,0,144,'١٤٤°',40],['W',160,150,144,180,'س°',60]]),
+ a16:fig([['L',160,100,20],['L',160,100,145],['R',160,100,264],['W',160,100,20,145,'١٢٥°',40],['W',160,100,200,264,'٦٤°',48],['W',160,100,264,325,'س°',48]]),
+ b58:f58,b1821:f1821,b2628:f2628,
+ b32:fig([['L',120,100,90],['L',200,100,90],['L',160,100,20,1],['W',120,114.6,20,90,'٧٠°',40],['W',200,85.4,270,380,'س°',36],['T',134,20,'أ'],['T',214,20,'ب']])};
+const SETS={
+ p1:[{t:'الزاويتان المتقابلتان بالرأس متطابقتان.',ty:'tf',k:0},
+  {t:'الزاويتان المتتامتان مجموع قياسيهما ١٨٠°.',ty:'tf',k:1},
+  {t:'ما قيمة س في الشكل؟',f:'a1',ty:'mc',o:['١٥٣','٢٧','٣٧','٦٣'],k:1},
+  {t:'ما قيمة س في الشكل؟',f:'a2',ty:'mc',o:['٨٦','٤٧','٩٤','١٨٦'],k:2},
+  {t:'زاويتان متتامتان قياس إحداهما ٦٥°، فما قياس الأخرى؟',ty:'mc',o:['٢٥°','١١٥°','٣٥°','٦٥°'],k:0},
+  {t:'ما قيمة س في الشكل؟',f:'a14',ty:'mc',o:['١٤٤','٥٤','٤٦','٣٦'],k:3},
+  {t:'الزاويتان المتجاورتان على مستقيم متكاملتان.',ty:'tf',k:0},
+  {t:'ما قيمة س في الشكل؟',f:'a4',ty:'mc',o:['٦٢','١٤٨','٩٤','٢٣٤'],k:0},
+  {t:'ما قيمة س في الشكل؟',f:'a16',ty:'mc',o:['٦٤','٦١','١٢٥','١٨٩'],k:1},
+  {t:'زاوية قياسها ٤٠°، فما قياس الزاوية المكمّلة لها؟',ty:'mc',o:['٥٠°','٤٠°','١٤٠°','٣٢٠°'],k:2}],
+ p2:[{t:'المستقيمان المتوازيان لا يتقاطعان أبدًا.',ty:'tf',k:0},
+  {t:'المستقيمان المتعامدان يتقاطعان بزاوية قياسها ٤٥°.',ty:'tf',k:1},
+  {t:'في الشكل، ما نوع الزاويتين ∠٤ و ∠٨؟',f:'b58',ty:'mc',o:CH3T,k:1},
+  {t:'في الشكل، ما نوع الزاويتين ∠٣ و ∠٧؟',f:'b58',ty:'mc',o:CH3T,k:0},
+  {t:'المستقيمان المائلان متوازيان. ما نوع الزاويتين ∠٢ و ∠٤؟',f:'b1821',ty:'mc',o:CH3T,k:2},
+  {t:'المستقيمان أ و ب متوازيان، و ق∠٥ = ٤٣°. فما ق∠٤؟',f:'b2628',ty:'mc',o:['٤٧°','٤٣°','١٣٧°','٨٦°'],k:1},
+  {t:'المستقيمان أ و ب متوازيان، و ق∠٣ = ١٣٥°. فما ق∠١؟',f:'b2628',ty:'mc',o:['٤٥°','٩٠°','١٣٥°','٢٢٥°'],k:2},
+  {t:'المستقيمان متوازيان، ∠١ و∠٥ متناظرتان، ق∠١ = ٤٥° و ق∠٥ = (س + ٢٥)°. ما قيمة س؟',ty:'mc',o:['٧٠','٢٠','٤٥','٢٥'],k:1},
+  {t:'∠٣ و∠٤ متبادلتان داخليًا، ق∠٣ = ٢س° و ق∠٤ = ٨٠°. ما قيمة س؟',ty:'mc',o:['٤٠','٨٠','١٦٠','١٠٠'],k:0},
+  {t:'المستقيمان أ و ب متوازيان. ما قيمة س؟',f:'b32',ty:'mc',o:['٧٠','٨٠','١٠٠','١١٠'],k:3}]};
+
 /* teacher */
-const TC=Object.assign({pin:randPin(),g:'',s:'lobby',ty:'tf',opts:['صح','خطأ'],k:-1,text:'',rv:false,pts:{},done:[]},st('al_tc')||{});
+const TC=Object.assign({pin:randPin(),g:'',s:'lobby',ty:'tf',opts:['صح','خطأ'],k:-1,text:'',f:'',set:'',idx:-1,rv:false,pts:{},done:[]},st('al_tc')||{});
 TC.show=false;TC.names=false;TC.pl={};TC.arr={};let tcOn=false;
-const saveTC=()=>st('al_tc',{pin:TC.pin,g:TC.g,s:TC.s,ty:TC.ty,opts:TC.opts,k:TC.k,text:TC.text,rv:TC.rv,pts:TC.pts,done:TC.done,arr:TC.arr});
+const saveTC=()=>st('al_tc',{pin:TC.pin,g:TC.g,s:TC.s,ty:TC.ty,opts:TC.opts,k:TC.k,text:TC.text,f:TC.f,set:TC.set,idx:TC.idx,rv:TC.rv,pts:TC.pts,done:TC.done,arr:TC.arr});
+const board=()=>Object.entries(TC.pts).sort((a,b)=>b[1]-a[1]);
 function drawEditor(){document.querySelectorAll('[data-ty]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ty===TC.ty));
  if(TC.ty==='tf')TC.opts=['صح','خطأ'];else if(TC.opts.length!==4)TC.opts=['','','',''];
  $('chOpts').innerHTML=TC.opts.map((v,i)=>`<div class="optIn"><input type="radio" name="chK" value="${i}" ${TC.k===i?'checked':''} aria-label="الإجابة الصحيحة"><input type="text" data-o="${i}" value="${esc(v)}" maxlength="40" ${TC.ty==='tf'?'readonly':''} placeholder="الخيار ${AR(i+1)}"></div>`).join('')}
@@ -788,7 +826,7 @@ document.querySelectorAll('[data-ty]').forEach(b=>b.addEventListener('click',()=
 $('chOpts').addEventListener('input',e=>{const i=e.target.dataset.o;if(i!=null)TC.opts[+i]=e.target.value});
 $('chOpts').addEventListener('change',e=>{if(e.target.name==='chK')TC.k=+e.target.value});
 function hostMsg(){const top=TC.rv?ranked().filter(p=>+p.ans===TC.k).slice(0,3).map(p=>p.n):[];
- return {s:TC.s,g:TC.g,q:clean(TC.text,240),ty:TC.ty,o:TC.opts.map(o=>clean(o,40)),k:TC.rv?TC.k:-1,top,t:Date.now()}}
+ return {s:TC.s,g:TC.g,q:clean(TC.text,240),f:TC.f||'',ty:TC.ty,o:TC.opts.map(o=>clean(o,40)),k:TC.rv?TC.k:-1,top,lb:TC.s==='end'?board().slice(0,5):[],pr:TC.set?[TC.idx+1,SETS[TC.set].length]:0,t:Date.now()}}
 const pushHost=()=>pub(NS+'/'+TC.pin+'/host',hostMsg());
 function ranked(){const a=TC.arr[TC.g]||{};return Object.values(TC.pl).filter(p=>p.g===TC.g&&p.ans!==''&&p.ans!=null).map(p=>Object.assign({},p,{tr:a[p.id]||Infinity})).sort((x,y)=>x.tr-y.tr)}
 function tcSubscribe(){sub(NS+'/'+TC.pin+'/p/+');$('chPin').textContent=AR(TC.pin);$('chLink').textContent=LINK}
@@ -804,18 +842,27 @@ function renderLive(){const now=Date.now(),act=Object.values(TC.pl).filter(p=>no
  const answered=new Set(ans.map(p=>p.n));$('chWho').innerHTML=[...names].sort((a,b)=>a.localeCompare(b,'ar')).map(n=>`<span class="${answered.has(n)?'ans':''}">${esc(n)}</span>`).join('');
  $('chShow').textContent=TC.show?'أخفي الإجابات':'أظهري الإجابات';$('chNames').textContent=TC.names?'أخفي الأسماء':'أظهري الأسماء'}
 function renderBoard(){const L=Object.entries(TC.pts).sort((a,b)=>b[1]-a[1]);$('chBoard').innerHTML=L.map(([n,v],i)=>`<li><b style="min-width:2em">${AR(i+1)}.</b> ${esc(n)} <span style="margin-inline-start:auto;font-weight:800">${AR(v)}</span></li>`).join('')||'<li class="idea">تظهر النقاط بعد إظهار الإجابة الصحيحة.</li>'}
-function chView(){$('chEdit').hidden=TC.s==='live';$('chLive').hidden=TC.s!=='live';if(TC.s==='live'){$('chQ').textContent=TC.text;renderLive()}else{drawEditor();renderBoard()}}
+function chView(){const live=TC.s==='live',end=TC.s==='end';$('chEdit').hidden=live||end;$('chReady').hidden=live||end;$('chLive').hidden=!live;$('chEnd').hidden=!end;
+ if(live){$('chQ').textContent=TC.text;$('chFig').innerHTML=TC.f&&QF[TC.f]||'';$('chProg').textContent=TC.set?`السؤال ${AR(TC.idx+1)} من ${AR(SETS[TC.set].length)}`:'';
+  $('chNextQ').hidden=!TC.set;$('chNextQ').textContent=TC.set&&TC.idx+1>=SETS[TC.set].length?'إنهاء التحدي وعرض الفائزات':'السؤال التالي';$('chNext').hidden=!!TC.set;renderLive()}
+ else if(end){$('chPodium').innerHTML=board().slice(0,5).map(([n,v],i)=>`<li><b style="min-width:3.5em">${i<3?ORD[i]:AR(i+1)}</b> ${esc(n)} <span style="margin-inline-start:auto;font-weight:800">${AR(v)} نقطة</span></li>`).join('')||'<li class="idea">لا توجد نقاط.</li>';renderBoard()}
+ else{drawEditor();renderBoard()}}
+function sendQ(q){TC.text=q.t;TC.ty=q.ty;TC.opts=q.ty==='tf'?['صح','خطأ']:q.o.slice();TC.k=q.k;TC.f=q.f||'';TC.g=newG();TC.s='live';TC.rv=false;TC.show=false;TC.names=false;TC.arr={[TC.g]:{}};saveTC();pushHost();chView()}
+document.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{const x=$('chErr');if(!NET.up){x.hidden=false;x.textContent='لم يتم الاتصال بعد. انتظري ثواني ثم أعيدي المحاولة.';return}x.hidden=true;
+ TC.set=b.dataset.set;TC.idx=0;TC.pts={};TC.done=[];sendQ(SETS[TC.set][0])}));
+$('chNextQ').addEventListener('click',()=>{if(!TC.rv)$('chReveal').click();const L=SETS[TC.set];if(TC.idx+1>=L.length){TC.s='end';saveTC();pushHost();chView();return}TC.idx++;sendQ(L[TC.idx])});
+$('chAgain').addEventListener('click',()=>{TC.set='';TC.idx=-1;TC.s='lobby';TC.f='';saveTC();pushHost();chView()});
 $('openChal').addEventListener('click',()=>{$('chal').showModal();$('chErr').hidden=true;if(!tcOn){tcOn=true;tcSubscribe();NET.onUp.push(pushHost);netStart();if(NET.up)pushHost()}chView()});
 $('chSend').addEventListener('click',()=>{TC.text=$('chText').value.trim();const x=$('chErr');
  if(!TC.text||TC.opts.some(o=>!o.trim())||TC.k<0){x.hidden=false;x.textContent='اكتبي السؤال والخيارات، وحدّدي الإجابة الصحيحة.';return}
  if(!NET.up){x.hidden=false;x.textContent='لم يتم الاتصال بعد. انتظري ثواني ثم أعيدي المحاولة.';return}x.hidden=true;
- TC.g=newG();TC.s='live';TC.rv=false;TC.show=false;TC.names=false;TC.arr={[TC.g]:{}};saveTC();pushHost();chView()});
+ TC.set='';TC.idx=-1;TC.f='';TC.g=newG();TC.s='live';TC.rv=false;TC.show=false;TC.names=false;TC.arr={[TC.g]:{}};saveTC();pushHost();chView()});
 $('chShow').addEventListener('click',()=>{TC.show=!TC.show;renderLive()});
 $('chNames').addEventListener('click',()=>{TC.names=!TC.names;if(TC.names)TC.show=true;renderLive()});
 $('chReveal').addEventListener('click',()=>{TC.rv=true;TC.show=true;
  if(!TC.done.includes(TC.g)){TC.done.push(TC.g);ranked().filter(p=>+p.ans===TC.k).forEach((p,i)=>{TC.pts[p.n]=(TC.pts[p.n]||0)+10+(BONUS[i]||0)})}
  saveTC();pushHost();renderLive()});
-$('chNext').addEventListener('click',()=>{TC.s='lobby';TC.rv=false;TC.text='';$('chText').value='';TC.k=-1;saveTC();pushHost();chView()});
+$('chNext').addEventListener('click',()=>{TC.s='lobby';TC.f='';TC.rv=false;TC.text='';$('chText').value='';TC.k=-1;saveTC();pushHost();chView()});
 $('chResetPts').addEventListener('click',()=>{TC.pts={};TC.done=[];saveTC();renderBoard()});
 $('chNewPin').addEventListener('click',()=>{const old=TC.pin;pub(NS+'/'+old+'/host',{s:'closed',t:Date.now()});unsub(NS+'/'+old+'/p/+');TC.pin=randPin();TC.pl={};TC.s='lobby';TC.g='';saveTC();tcSubscribe();pushHost();chView()});
 /* student */
@@ -824,7 +871,10 @@ $('jName').innerHTML='<option value="">اختاري اسمك</option>'+CLASS.map
 const jPush=()=>{if(SJ.pin&&SJ.n)pub(NS+'/'+SJ.pin+'/p/'+SJ.id,{n:SJ.n,g:SJ.g,ans:SJ.ans,t:Date.now()})};
 NET.handlers.push((topic,d)=>{if(topic!==NS+'/'+SJ.pin+'/host')return;jHost=d;jRender()});
 function jMsg(){if(!jOn)return;const x=$('jErr');if(NET.failed){x.hidden=false;x.textContent='تعذّر الاتصال. تحققي من الإنترنت ثم أغلقي النافذة وافتحيها.'}else x.hidden=true;if(NET.up)jRender()}
-function jRender(){const h=jHost,A=$('jAns'),Q=$('jQ'),fb=$('jFb');$('jHello').textContent='مرحبًا '+SJ.n+' · رمز التحدي '+AR(SJ.pin);
+function jRender(){const h=jHost,A=$('jAns'),Q=$('jQ'),fb=$('jFb');$('jHello').textContent='مرحبًا '+SJ.n+' · رمز التحدي '+AR(SJ.pin)+(h&&h.s==='live'&&Array.isArray(h.pr)?' · السؤال '+AR(h.pr[0])+' من '+AR(h.pr[1]):'');
+ $('jFig').innerHTML=h&&h.s==='live'&&h.f&&QF[h.f]||'';
+ if(h&&h.s==='end'){const lb=Array.isArray(h.lb)?h.lb:[];const me=lb.findIndex(x=>x[0]===SJ.n);Q.textContent='انتهى التحدي 🎉';A.innerHTML='';fb.hidden=false;fb.className='note '+(me>=0&&me<3?'ok':'');
+  fb.textContent=lb.slice(0,3).map((x,i)=>ORD[i]+': '+x[0]).join(' · ')+(me>=0&&me<3?' — مبروك يا '+SJ.n+'!':'');return}
  if(!NET.up){Q.textContent='جارٍ الاتصال…';A.innerHTML='';fb.hidden=true;return}
  if(!h||h.s==='closed'){Q.textContent=h?'انتهى هذا التحدي. اكتبي الرمز الجديد الظاهر على شاشة المعلمة.':'لا يوجد تحدٍّ بهذا الرمز. تأكّدي من الرمز.';A.innerHTML='';fb.hidden=true;return}
  if(h.s!=='live'){Q.textContent='انتظري سؤال المعلمة…';A.innerHTML='';fb.hidden=true;return}
@@ -836,7 +886,7 @@ function jRender(){const h=jHost,A=$('jAns'),Q=$('jQ'),fb=$('jFb');$('jHello').t
  else if(k<0){fb.className='note';fb.textContent='وصلت إجابتكِ ✓ انتظري حتى تُظهر المعلمة الإجابة الصحيحة.'}
  else{const r=+SJ.ans===k;fb.className='note '+(r?'ok':'bad');fb.textContent=r?'أحسنتِ! إجابتكِ صحيحة'+(pos>=0?' وأنتِ '+ORD[pos]+'!':'.'):'الإجابة الصحيحة: '+(opts[k]||'')}}
 $('jAns').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||SJ.ans!=='')return;SJ.ans=b.dataset.a;st('al_join',SJ);jPush();jRender()});
-function jConnect(){jOn=true;NET.subs.forEach(t=>{if(t.endsWith('/host')&&t!==NS+'/'+SJ.pin+'/host')unsub(t)});jHost=null;sub(NS+'/'+SJ.pin+'/host');if(!NET.onUp.includes(jPush))NET.onUp.push(jPush);netStart();if(NET.up)jPush();jRender()}
+function jConnect(){jOn=true;const ht=NS+'/'+SJ.pin+'/host';[...NS_subs()].forEach(t=>{if(t.endsWith('/host')&&t!==ht)unsub(t)});if(!NET.subs.has(ht)){jHost=null;sub(ht)}if(!NET.onUp.includes(jPush))NET.onUp.push(jPush);netStart();if(NET.up)jPush();jRender()}
 function jShow(n){$('jStep1').hidden=n!==1;$('jStep2').hidden=n!==2}
 $('openJoin').addEventListener('click',()=>{$('join').showModal();$('jErr').hidden=true;if(SJ.pin&&SJ.n){jShow(2);jConnect()}else{jShow(1);$('jPin').value=SJ.pin?AR(SJ.pin):'';$('jName').value=SJ.n}});
 $('jGo').addEventListener('click',()=>{const p=EN($('jPin').value),n=$('jName').value,x=$('jErr');
