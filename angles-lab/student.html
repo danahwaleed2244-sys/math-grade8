@@ -243,7 +243,7 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
 <h2>واجب الحصة الأولى: تأكّد وتدرّب</h2>
 <p class="tOnly" style="margin:6px 0 10px"><button type="button" class="main" id="hwOpenRes">نتائج الطالبات وأخطاؤهن</button></p>
 <div class="box key" id="hwStart"><p><b>١٢ سؤالًا</b> من تأكّد (١–٤) وتدرّب (١٠–١٧). أوجدي قيمة س في كل شكل، ثم اضغطي «سلّمي الواجب» في الأسفل لتظهر نتيجتكِ وشهادتكِ.</p>
-<div class="row" style="margin-top:10px"><label for="hwName"><b>اسمكِ:</b></label><select id="hwName" style="max-width:260px"></select></div></div>
+<div class="row" style="margin-top:10px"><label for="hwName"><b>اسمكِ:</b></label><select id="hwName" style="max-width:260px"></select><input type="text" id="hwOther" maxlength="30" placeholder="اكتبي اسمكِ" hidden style="width:220px;text-align:start"></div></div>
 <div class="ex" id="hw1"></div>
 <div class="box" id="hwFoot" style="text-align:center"><p class="idea" id="hwLeft" style="margin:0 auto 10px"></p><button type="button" class="main" id="hwSubmit" style="font-size:20px;padding:12px 28px">سلّمي الواجب</button><p class="note bad" id="hwErr" hidden style="margin-top:10px"></p></div>
 <div id="hwResult" hidden></div>
@@ -435,7 +435,7 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
 <dialog id="join"><div class="dlg">
 <header><h3>تحدي الصف</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
 <div id="jStep1"><label for="jPin"><b>رمز التحدي الظاهر على شاشة المعلمة</b></label><input type="text" id="jPin" inputmode="numeric" maxlength="4" style="width:100%;font-size:28px;letter-spacing:.2em" autocomplete="off">
-<label for="jName" style="margin-top:10px;display:block"><b>اسمكِ</b></label><select id="jName"></select>
+<label for="jName" style="margin-top:10px;display:block"><b>اسمكِ</b></label><select id="jName"></select><input type="text" id="jOther" maxlength="30" placeholder="اكتبي اسمكِ" hidden style="width:100%;text-align:start;margin-top:6px">
 <button type="button" class="main" id="jGo" style="margin-top:12px;width:100%">ادخلي التحدي</button></div>
 <div id="jStep2" hidden><p class="idea" id="jHello"></p><div id="jFig" class="qfig"></div><p class="chQ" id="jQ">انتظري سؤال المعلمة…</p><div class="ansBtns" id="jAns"></div><p class="note" id="jFb" hidden></p><button type="button" id="jLeave" style="margin-top:8px">تغيير الرمز أو الاسم</button></div>
 <p class="note bad" id="jErr" hidden></p>
@@ -448,6 +448,11 @@ const EN=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/
 const R=Math.PI/180,$=id=>document.getElementById(id);
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rnd(0,a.length-1)];
 const CLASS=['تالا ع','تالا م','تالين','جمانه','جوانا','حور','ديم','ديما','ربا','ربى','رغد','ريفال','رينا','علياء','عليشا','غدير','غنى ف','غنى م','فيروز','لمى','وضحى'];
+const OTHER='__other';
+const nameOpts=()=>'<option value="">اختاري اسمكِ</option>'+CLASS.map(n=>`<option>${n}</option>`).join('')+'<option value="__other">اسم آخر (من خارج الفصل)…</option>';
+function bindName(sel,inp){$(sel).innerHTML=nameOpts();$(sel).addEventListener('change',()=>{$(inp).hidden=$(sel).value!==OTHER;if(!$(inp).hidden)$(inp).focus()})}
+const getName=(sel,inp)=>$(sel).value===OTHER?$(inp).value.replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g,'').trim().slice(0,30):$(sel).value;
+function setName(sel,inp,n){if(!n){$(sel).value='';$(inp).hidden=true;return}if(CLASS.includes(n)){$(sel).value=n;$(inp).hidden=true}else{$(sel).value=OTHER;$(inp).hidden=false;$(inp).value=n}}
 const COLORS=['#E07A2F','#2A9D8F','#8E6CCF','#D4A017'];
 const f=n=>n.toFixed(1);
 const pt=(p,a,r)=>[p.x+r*Math.cos(a*R),p.y-r*Math.sin(a*R)];
@@ -583,7 +588,7 @@ const TD1=([
 /* ===== واجب الحصة الأولى ===== */
 const HW=[...TA1.map(e=>Object.assign({},e,{n:'تأكّد '+e.n})),...TD1.map(e=>Object.assign({},e,{n:'تدرّب '+e.n}))];
 $('hw1').innerHTML=HW.map((e,i)=>`<article class="exc" data-i="${i}"><span class="tag">${AR(i+1)}. ${e.n}</span>${e.f||''}<div class="row"><label for="hw-${i}">س =</label><input type="text" id="hw-${i}" inputmode="decimal" autocomplete="off"><span class="mk" style="font-weight:800"></span></div><p class="sol" hidden>${e.s}</p></article>`).join('');
-$('hwName').innerHTML='<option value="">اختاري اسمكِ</option>'+CLASS.map(n=>`<option>${n}</option>`).join('');
+bindName('hwName','hwOther');
 const hwLeft=()=>{const n=HW.filter((e,i)=>EN($('hw-'+i).value)==='').length;$('hwLeft').textContent=n?`بقي ${AR(n)} من ${AR(HW.length)} أسئلة بدون إجابة`:'أجبتِ عن كل الأسئلة 👍'};
 $('hw1').addEventListener('input',hwLeft);hwLeft();
 const hwKey='angles-hw1';
@@ -591,7 +596,7 @@ function hwDate(t){try{return new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-ara
 function hwShow(r){
  HW.forEach((e,i)=>{const c=$('hw1').children[i],inp=$('hw-'+i),ok=r.a[i];inp.value=r.v[i];inp.disabled=true;c.classList.add(ok?'hw-ok':'hw-no');
   c.querySelector('.mk').textContent=ok?'✓ صحيحة':'✗ الإجابة: '+AR(e.p[0].a);c.querySelector('.mk').style.color=ok?'var(--ok)':'var(--bad)';c.querySelector('.sol').hidden=ok});
- $('hwName').value=r.n;$('hwName').disabled=true;$('hwFoot').hidden=true;
+ setName('hwName','hwOther',r.n);$('hwName').disabled=true;$('hwOther').disabled=true;$('hwFoot').hidden=true;
  const sc=r.a.filter(Boolean).length,T=HW.length,pc=sc/T;
  const msg=pc===1?'أداء كامل! أنتِ مبدعة 🌟':pc>=.83?'رائع! عمل متميّز':pc>=.58?'جيد جدًا، راجعي الأسئلة الخاطئة':'بداية جيدة، راجعي الأمثلة ثم الأسئلة الخاطئة';
  const st=Math.max(1,Math.round(pc*5));
@@ -603,8 +608,8 @@ function hwShow(r){
  <p class="idea" style="text-align:center;margin:12px auto 0">📸 صوّري الشهادة وأرسليها لمعلمتكِ.</p><p class="note" id="hwSent" style="text-align:center;margin-top:8px">جارٍ إرسال نتيجتكِ لمعلمتكِ…</p>`;
  $('hwResult').querySelector('.nm').textContent=r.n;$('hwReset').hidden=false;document.dispatchEvent(new CustomEvent('hw-done',{detail:r}))}
 $('hwReset').addEventListener('click',()=>{try{localStorage.removeItem(hwKey)}catch(e){}location.reload()});
-$('hwSubmit').addEventListener('click',()=>{const n=$('hwName').value,x=$('hwErr');
- if(!n){x.hidden=false;x.textContent='اختاري اسمكِ في أعلى الواجب.';$('hwStart').scrollIntoView({behavior:'smooth'});return}
+$('hwSubmit').addEventListener('click',()=>{const n=getName('hwName','hwOther'),x=$('hwErr');
+ if(!n){x.hidden=false;x.textContent=$('hwName').value===OTHER?'اكتبي اسمكِ في أعلى الواجب.':'اختاري اسمكِ في أعلى الواجب.';$('hwStart').scrollIntoView({behavior:'smooth'});return}
  const v=HW.map((e,i)=>EN($('hw-'+i).value)),miss=v.filter(t=>t==='').length;
  if(miss){x.hidden=false;x.textContent=`بقي ${AR(miss)} أسئلة بدون إجابة. أجيبي عنها كلها ثم سلّمي.`;return}x.hidden=true;
  const r={n,v:v.map(t=>t),a:HW.map((e,i)=>Math.abs(Number(v[i])-e.p[0].a)<1e-9),t:Date.now()};
@@ -926,7 +931,7 @@ $('chResetPts').addEventListener('click',()=>{TC.pts={};TC.done=[];saveTC();rend
 $('chNewPin').addEventListener('click',()=>{const old=TC.pin;pub(NS+'/'+old+'/host',{s:'closed',t:Date.now()});unsub(NS+'/'+old+'/p/+');TC.pin=randPin();TC.pl={};TC.s='lobby';TC.g='';saveTC();tcSubscribe();pushHost();chView()});
 /* student */
 const SJ=Object.assign({pin:'',n:'',g:'',ans:'',id:randId(10)},st('al_join')||{});st('al_join',SJ);let jHost=null,jOn=false;
-$('jName').innerHTML='<option value="">اختاري اسمك</option>'+CLASS.map(n=>`<option>${esc(n)}</option>`).join('');
+bindName('jName','jOther');
 const jPush=()=>{if(SJ.pin&&SJ.n)pub(NS+'/'+SJ.pin+'/p/'+SJ.id,{n:SJ.n,g:SJ.g,ans:SJ.ans,t:Date.now()})};
 NET.handlers.push((topic,d)=>{if(topic!==NS+'/'+SJ.pin+'/host')return;jHost=d;jRender()});
 function jMsg(){if(!jOn)return;const x=$('jErr');if(NET.failed){x.hidden=false;x.textContent='تعذّر الاتصال. تحققي من الإنترنت ثم أغلقي النافذة وافتحيها.'}else x.hidden=true;if(NET.up)jRender()}
@@ -947,11 +952,11 @@ function jRender(){const h=jHost,A=$('jAns'),Q=$('jQ'),fb=$('jFb');$('jHello').t
 $('jAns').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||SJ.ans!=='')return;SJ.ans=b.dataset.a;st('al_join',SJ);jPush();jRender()});
 function jConnect(){jOn=true;const ht=NS+'/'+SJ.pin+'/host';[...NS_subs()].forEach(t=>{if(t.endsWith('/host')&&t!==ht)unsub(t)});if(!NET.subs.has(ht)){jHost=null;sub(ht)}if(!NET.onUp.includes(jPush))NET.onUp.push(jPush);netStart();if(NET.up)jPush();jRender()}
 function jShow(n){$('jStep1').hidden=n!==1;$('jStep2').hidden=n!==2}
-$('openJoin').addEventListener('click',()=>{$('join').showModal();$('jErr').hidden=true;if(SJ.pin&&SJ.n){jShow(2);jConnect()}else{jShow(1);$('jPin').value=SJ.pin?AR(SJ.pin):'';$('jName').value=SJ.n}});
-$('jGo').addEventListener('click',()=>{const p=EN($('jPin').value),n=$('jName').value,x=$('jErr');
+$('openJoin').addEventListener('click',()=>{$('join').showModal();$('jErr').hidden=true;if(SJ.pin&&SJ.n){jShow(2);jConnect()}else{jShow(1);$('jPin').value=SJ.pin?AR(SJ.pin):'';setName('jName','jOther',SJ.n)}});
+$('jGo').addEventListener('click',()=>{const p=EN($('jPin').value),n=getName('jName','jOther'),x=$('jErr');
  if(!/^\d{4}$/.test(p)){x.hidden=false;x.textContent='اكتبي رمز التحدي (٤ أرقام).';return}if(!n){x.hidden=false;x.textContent='اختاري اسمك.';return}x.hidden=true;
  if(SJ.pin!==p){SJ.g='';SJ.ans=''}if(SJ.pin&&SJ.pin!==p)pub(NS+'/'+SJ.pin+'/p/'+SJ.id,null);SJ.pin=p;SJ.n=n;st('al_join',SJ);jShow(2);jConnect()});
-$('jLeave').addEventListener('click',()=>{jShow(1);$('jPin').value=AR(SJ.pin);$('jName').value=SJ.n});
+$('jLeave').addEventListener('click',()=>{jShow(1);$('jPin').value=AR(SJ.pin);setName('jName','jOther',SJ.n)});
 if(location.hash==='#join')setTimeout(()=>$('openJoin').click(),300);
 /* ===== القلم ===== */
 {const cv=$('ink'),bar=$('penBar'),ctx=cv.getContext('2d');const store={};let on=false,color='#E2574C',wid=3,tool='pen',cur=null,key='',W=0,H=0,dpr=1,fingerDraws=false,penId=null;
@@ -1021,13 +1026,13 @@ if(location.hash==='#join')setTimeout(()=>$('openJoin').click(),300);
  NET.handlers.push((topic,d)=>{if(!tOn||!topic.startsWith(HNS+'/'))return;const id=topic.slice(HNS.length+1);if(!d||!Array.isArray(d.a)||d.a.length!==HW.length)return;
   RES[id]={n:String(d.n||'').slice(0,30),v:(Array.isArray(d.v)?d.v:[]).map(x=>String(x).slice(0,10)),a:d.a.map(Boolean),t:+d.t||Date.now()};saveRes();renderRes()});
  function renderRes(){const L=Object.values(RES).sort((x,y)=>x.n.localeCompare(y.n,'ar')||x.t-y.t);
-  $('hwResInfo').textContent=(NET.up?'متصل · ':'')+`سلّمت ${AR(new Set(L.map(x=>x.n)).size)} من ${AR(CLASS.length)} طالبة`+(L.length?'':'. تظهر النتائج هنا تلقائيًا عندما تسلّم الطالبات.');
+  $('hwResInfo').textContent=(NET.up?'متصل · ':'')+`سلّمت ${AR(new Set(L.map(x=>x.n).filter(n=>CLASS.includes(n))).size)} من ${AR(CLASS.length)} طالبة`+(L.some(x=>!CLASS.includes(x.n))?' (ومعهن أسماء من خارج الفصل)':'')+(L.length?'':'. تظهر النتائج هنا تلقائيًا عندما تسلّم الطالبات.');
   const miss=HW.map((e,i)=>L.filter(x=>!x.a[i]).length),mx=Math.max(...miss);
   $('hwResSum').innerHTML=L.length?`<p style="margin:8px 0 0;font-weight:700">عدد الأخطاء في كل سؤال:</p><div class="qbar">${HW.map((e,i)=>`<span class="${miss[i]&&miss[i]===mx?'hi':''}">${e.n}: ${AR(miss[i])}</span>`).join('')}</div>`:'';
   const done=new Set(L.map(x=>x.n)),notYet=CLASS.filter(n=>!done.has(n));
   $('hwResTab').innerHTML=L.length?`<tr><th>الطالبة</th><th>الدرجة</th><th>الأخطاء (إجابتها ← الصحيحة)</th><th>الوقت</th></tr>`+L.map(x=>{const sc=x.a.filter(Boolean).length;
    const er=HW.map((e,i)=>x.a[i]?'':`${e.n}: ${esc(AR(x.v[i]))} ← ${AR(e.p[0].a)}`).filter(Boolean).join('<br>')||'<span style="color:var(--ok);font-weight:700">لا أخطاء</span>';
-   return `<tr><td><b>${esc(x.n)}</b></td><td style="white-space:nowrap;font-weight:800">${AR(sc)} من ${AR(HW.length)}</td><td>${er}</td><td style="white-space:nowrap;color:var(--muted)">${hwDate(x.t)}</td></tr>`}).join('')
+   return `<tr><td><b>${esc(x.n)}</b>${CLASS.includes(x.n)?'':'<br><small style="color:var(--muted)">من خارج الفصل</small>'}</td><td style="white-space:nowrap;font-weight:800">${AR(sc)} من ${AR(HW.length)}</td><td>${er}</td><td style="white-space:nowrap;color:var(--muted)">${hwDate(x.t)}</td></tr>`}).join('')
    +(notYet.length?`<tr><td colspan="4" style="color:var(--muted)">لم تسلّم بعد: ${notYet.map(esc).join('، ')}</td></tr>`:''):''}
  $('hwOpenRes').addEventListener('click',()=>{$('hwRes').showModal();if(!tOn){tOn=true;sub(HNS+'/+');netStart()}renderRes()});
  NET.onUp.push(()=>{if(tOn)renderRes()});
