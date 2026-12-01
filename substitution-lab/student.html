@@ -194,6 +194,14 @@ table.bt{border-collapse:collapse;margin:8px 0;font-size:16px;background:#fff}ta
 #kp button{font:800 24px 'Cairo',sans-serif;min-height:52px;padding:0;border-radius:12px}
 #kp .op{background:#DCEBF8;border-color:#DCEBF8}#kp .ok{background:var(--trans);border-color:var(--trans);color:#fff;font-size:18px}
 input.kpOn{border-color:var(--trans)!important;box-shadow:0 0 0 3px #FAD9D5}
+
+.dz{font:800 22px 'Cairo',sans-serif;min-height:40px;min-width:40px;padding:0 8px;margin:0 2px;border:2px dashed #9DB8D6;background:#F3F8FE;border-radius:10px;color:var(--ink);vertical-align:middle}
+.dz.hint{border-color:var(--trans);background:#FFF1EF}.dz.over{background:#FAD9D5;transform:scale(1.12)}.dz.no{background:var(--badbg);border-color:var(--bad)}
+.dz:disabled{opacity:1;border-color:transparent;background:none;padding:0;min-width:0;margin:0}
+.put{font-weight:800}
+.chipD{font:800 22px 'Cairo',sans-serif;background:#FFF1EF;border:2px solid var(--trans);color:var(--trans);border-radius:14px;padding:6px 16px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.chipD.sel{background:var(--trans);color:#fff}
+.chipD.ghost{position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-60%) scale(1.08);box-shadow:0 12px 24px -10px rgba(20,30,60,.5);opacity:.95}
 </style>
 </head>
 <body class="stu">
@@ -656,10 +664,13 @@ function makeSub(box,types){
  function stages(){const{T,I,O,E,p,q,o,A,Bv,iv,t}=Q,L=[];
   L.push({h:T===1?'<b>الخطوة ١:</b> المعادلة الأولى محلولة أساسًا بالنسبة إلى ص. اكتبيها:':'<b>الخطوة ١:</b> حلّي المعادلة الأولى بالنسبة إلى س (لأن معامل س = ١):',
    f:`${I} = ${inp('a')} ${O} + ${inp('b')}`,ok:v=>v.a===p&&v.b===q,help:`${I} = ${E}`+(T===2?` (انقلي الحد ${expr([[-p,'ص']])} إلى الطرف الآخر)`:'')});
-  L.push({h:`<b>الخطوة ٢:</b> عوّضي عن ${I} بـ (${E}) في المعادلة الثانية:<span class="sys" style="display:flex;width:max-content;margin:8px 0"><span>${Q.subEq}</span></span>وزّعي واجمعي الحدود المتشابهة، ثم اكتبي المعادلة على الصورة الآتية (إذا اختفى ${O} فاكتبي ٠):`,
+  L.push({drag:1,h:`<b>الخطوة ٢:</b> اسحبي المقدار (${E}) وضعيه مكان ${I} في المعادلة الثانية:`,eq:T===1?[[Q.n,'س'],[Q.m,'ص']]:[[Q.m,'س'],[Q.n,'ص']],rhs:AR(Q.r),chip:`(${E})`,tv:I,
+   help:`نضع (${E}) مكان ${I}: ${Q.subEq}`});
+  L.push({h:`وزّعي واجمعي الحدود المتشابهة، ثم اكتبي المعادلة على الصورة الآتية (إذا اختفى ${O} فاكتبي ٠):`,
    f:`${inp('a')} ${O} = ${inp('b')}`,ok:v=>v.b!==null&&(v.a===A&&v.b===Bv||v.a===-A&&v.b===-Bv),help:`${Q.expd} ← ${A?expr([[A,O]]):'٠'+O} = ${AR(Bv)}`});
   if(A){L.push({h:`<b>الخطوة ٣:</b> أوجدي قيمة ${O}:`,f:`${O} = ${inp('a')}`,ok:v=>v.a===o,help:`اقسمي كلا الطرفين على ${AR(A)}: ${O} = ${AR(o)}`});
-   L.push({h:`<b>الخطوة ٤:</b> عوّضي ${O} = ${AR(o)} في (${I} = ${E}) لإيجاد قيمة ${I}:`,f:`${I} = ${inp('a')}`,ok:v=>v.a===iv,help:`${I} = ${E.replace(O,`(${AR(o)})`)} = ${AR(iv)}`})}
+   L.push({drag:1,h:`<b>الخطوة ٤:</b> اسحبي القيمة (${AR(o)}) وضعيها مكان ${O} في ${I} = ${E}:`,lhs:`${I} = `,eq:[[p,O],[q,'']],rhs:'',chip:`(${AR(o)})`,tv:O,help:`${I} = ${E.replace(O,`(${AR(o)})`)}`});
+   L.push({h:`احسبي قيمة ${I}:`,f:`${I} = ${inp('a')}`,ok:v=>v.a===iv,help:`${I} = ${E.replace(O,`(${AR(o)})`)} = ${AR(iv)}`})}
   else L.push({h:`<b>الخطوة ٣:</b> اختفى ${O} وبقيت جملة بدون متغيرات: ٠ = ${AR(Bv)}. ماذا تعني؟`,f:`<div class="seg">${TYPES.slice(1).map((x,i)=>`<button type="button" data-k="${i+1}">${x}</button>`).join('')}</div>`,ok:v=>v.k===t,
    help:Bv?`٠ = ${AR(Bv)} جملة خطأ، إذن لا يوجد حل.`:'٠ = ٠ متطابقة، إذن يوجد عدد لا نهائي من الحلول.'});
   return L}
@@ -668,11 +679,31 @@ function makeSub(box,types){
   else msg=Bv?'النتيجة جملة خطأ، إذن <b>لا يوجد حل</b> للنظام.':'النتيجة متطابقة، إذن يوجد <b>عدد لا نهائي من الحلول</b>.';
   const d=document.createElement('p');d.className='note ok';d.innerHTML=(helped?'':'أحسنتِ! ')+msg;B.querySelector('[data-steps]').appendChild(d);
   tried++;if(!helped)ok++;sc()}
+ function eqHTML(s){let h='';s.eq.forEach(([c,v],i)=>{if(c===0)return;const a=Math.abs(c),first=!h;const sg=first?(c<0?'−':''):(c<0?' − ':' + ');
+   h+=sg+(v?`${a===1?'':AR(a)}<button type="button" class="dz" data-v="${v}">${v}</button>`:AR(a))});return (s.lhs||'')+(h||'٠')+(s.rhs!==''?' = '+s.rhs:'')}
  function show(){const L=stages(),s=L[stage],box=B.querySelector('[data-steps]');
-  const d=document.createElement('div');d.className='st hd';d.innerHTML=`<span class="e">${s.h}</span><div class="row" style="margin-top:8px">${s.f}${s.f.includes('seg')?'':'<button type="button" class="main" data-c>تحقّقي</button>'}<button type="button" data-h>ساعديني</button></div><p class="note" hidden></p>`;
+  const d=document.createElement('div');d.className='st hd';
+  if(s.drag)d.innerHTML=`<span class="e">${s.h}</span><div class="row" style="margin-top:10px;gap:18px"><span class="sys dropEq" style="display:flex;width:max-content"><span>${eqHTML(s)}</span></span><button type="button" class="chipD">${s.chip}</button><button type="button" data-h>ساعديني</button></div><p class="note" hidden></p>`;
+  else d.innerHTML=`<span class="e">${s.h}</span><div class="row" style="margin-top:8px">${s.f}${s.f.includes('seg')?'':'<button type="button" class="main" data-c>تحقّقي</button>'}<button type="button" data-h>ساعديني</button></div><p class="note" hidden></p>`;
   box.appendChild(d);const fb=d.querySelector('.note');
   const done=()=>{d.querySelectorAll('input,button').forEach(x=>x.disabled=true);stage++;if(stage<L.length)show();else finish()};
   const check=v=>{fb.hidden=false;if(s.ok(v)){fb.className='note ok';fb.textContent='صحيح ✓';done()}else{fb.className='note bad';fb.textContent='ليست صحيحة. راجعي الإشارات وحاولي مرة أخرى، أو اضغطي «ساعديني».'}};
+  if(s.drag){const chip=d.querySelector('.chipD');let sel=false;
+   const put=z=>{if(!z||z.disabled)return;fb.hidden=false;
+    if(z.dataset.v!==s.tv){fb.className='note bad';fb.textContent=`ليس هنا. نعوّض مكان ${s.tv}.`;z.classList.add('no');setTimeout(()=>z.classList.remove('no'),600);return}
+    const r=document.createElement('span');r.className='rd put';r.textContent=s.chip;z.replaceWith(r);chip.style.visibility='hidden';
+    fb.className='note ok';fb.textContent='أحسنتِ، عوّضتِ ✓';done()};
+   d.addEventListener('click',e=>{const z=e.target.closest('.dz');if(z&&sel){sel=false;chip.classList.remove('sel');put(z)}});
+   chip.addEventListener('click',()=>{if(chip.dataset.dragged){delete chip.dataset.dragged;return}sel=!sel;chip.classList.toggle('sel',sel);if(sel){fb.hidden=false;fb.className='note';fb.textContent=`الآن اضغطي على ${s.tv} في المعادلة.`}});
+   chip.addEventListener('pointerdown',e=>{if(chip.disabled)return;e.preventDefault();const g=chip.cloneNode(true);g.classList.add('ghost');document.body.appendChild(g);let mv=false;const sx=e.clientX,sy=e.clientY;
+    const at=ev=>{g.style.left=ev.clientX+'px';g.style.top=ev.clientY+'px'};at(e);try{chip.setPointerCapture(e.pointerId)}catch(_){}
+    d.querySelectorAll('.dz').forEach(z=>z.classList.add('hint'));
+    const mvF=ev=>{if(Math.hypot(ev.clientX-sx,ev.clientY-sy)>6)mv=true;at(ev);const z=document.elementsFromPoint(ev.clientX,ev.clientY).find(x=>x.classList&&x.classList.contains('dz'));d.querySelectorAll('.dz').forEach(x=>x.classList.toggle('over',x===z))};
+    const up=ev=>{chip.removeEventListener('pointermove',mvF);chip.removeEventListener('pointerup',up);chip.removeEventListener('pointercancel',up);g.remove();d.querySelectorAll('.dz').forEach(x=>x.classList.remove('hint','over'));
+     if(mv){chip.dataset.dragged=1;setTimeout(()=>delete chip.dataset.dragged,400);const z=document.elementsFromPoint(ev.clientX,ev.clientY).find(x=>x.classList&&x.classList.contains('dz'));if(z)put(z);else{fb.hidden=false;fb.className='note';fb.textContent=`اتركي المقدار فوق ${s.tv} في المعادلة.`}}};
+    chip.addEventListener('pointermove',mvF);chip.addEventListener('pointerup',up);chip.addEventListener('pointercancel',up)});
+   d.querySelector('[data-h]').addEventListener('click',()=>{helped=true;const z=[...d.querySelectorAll('.dz')].find(x=>x.dataset.v===s.tv);const r=document.createElement('span');r.className='rd put';r.textContent=s.chip;if(z)z.replaceWith(r);chip.style.visibility='hidden';fb.hidden=false;fb.className='note';fb.innerHTML='<b>المساعدة:</b> '+s.help;setTimeout(done,0)});
+   return}
   const C=d.querySelector('[data-c]');if(C)C.addEventListener('click',()=>{const v={},ins=[...d.querySelectorAll('[data-in]')];if(ins.some(x=>EN(x.value)==='')){fb.hidden=false;fb.className='note';fb.textContent='املئي الفراغ أولًا.';return}
    ins.forEach(x=>v[x.dataset.in]=Number(EN(x.value)));check(v)});
   d.addEventListener('keydown',e=>{if(e.key==='Enter'&&C){e.preventDefault();C.click()}});
