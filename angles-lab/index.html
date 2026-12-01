@@ -142,7 +142,7 @@ dialog::backdrop{background:rgba(20,30,60,.35)}
 .ansBtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 .ansBtns button{font:800 20px 'Cairo',sans-serif;min-height:64px}
 select{font:16px 'Tajawal',sans-serif;min-height:44px;border-radius:12px;border:2px solid #DCE7F3;padding:4px 10px;background:#fff;width:100%}
-.stu #openChal,.stu #openWheel,.stu #chal,.stu #wheel{display:none!important}
+.stu .tOnly,.stu #openChal,.stu #openWheel,.stu #chal,.stu #wheel{display:none!important}
 #ink{position:absolute;top:0;left:0;z-index:15;pointer-events:none}
 #ink.on{pointer-events:auto;touch-action:none;cursor:crosshair}
 #ink.on.er{cursor:cell}
@@ -241,6 +241,7 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
 <div class="ex" id="hw1"></div>
 <div class="box" id="hwFoot" style="text-align:center"><p class="idea" id="hwLeft" style="margin:0 auto 10px"></p><button type="button" class="main" id="hwSubmit" style="font-size:20px;padding:12px 28px">سلّمي الواجب</button><p class="note bad" id="hwErr" hidden style="margin-top:10px"></p></div>
 <div id="hwResult" hidden></div>
+<p style="text-align:center;margin-top:12px"><button type="button" id="hwReset" class="tOnly" hidden>إعادة الواجب من البداية (يظهر للمعلمة فقط)</button></p>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -587,7 +588,8 @@ function hwShow(r){
  <p>لإنجازها واجب درس <b>علاقات الزوايا والمستقيمات</b> (الحصة الأولى)</p><div class="sc">${AR(sc)} من ${AR(T)}</div><p class="stars" aria-label="${st} من ٥ نجوم">${'★'.repeat(st)}${'☆'.repeat(5-st)}</p><p style="font-weight:700">${msg}</p>
  <div class="meta"><span>المعلمة: لطفيه الطلحي</span><span>متوسطة السيل الصغير · الصف الثاني المتوسط</span><span>${hwDate(r.t)}</span></div></div>
  <p class="idea" style="text-align:center;margin:12px auto 0">📸 صوّري الشهادة وأرسليها لمعلمتكِ.</p>`;
- $('hwResult').querySelector('.nm').textContent=r.n}
+ $('hwResult').querySelector('.nm').textContent=r.n;$('hwReset').hidden=false}
+$('hwReset').addEventListener('click',()=>{try{localStorage.removeItem(hwKey)}catch(e){}location.reload()});
 $('hwSubmit').addEventListener('click',()=>{const n=$('hwName').value,x=$('hwErr');
  if(!n){x.hidden=false;x.textContent='اختاري اسمكِ في أعلى الواجب.';$('hwStart').scrollIntoView({behavior:'smooth'});return}
  const v=HW.map((e,i)=>EN($('hw-'+i).value)),miss=v.filter(t=>t==='').length;
