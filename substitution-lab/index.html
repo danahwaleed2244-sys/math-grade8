@@ -252,12 +252,6 @@ input.kpOn{border-color:var(--trans)!important;box-shadow:0 0 0 3px #FAD9D5}
 </div></section>
 
 <section class="band"><div class="wrap">
-<h2>المختبر: جرّبي التعويض بنفسكِ</h2>
-<p class="idea"><b>اسحبي</b> المقدار الأحمر وضعيه مكان المتغير في المعادلة الثانية، ثم اضغطي «الخطوة التالية» لتري باقي الحل. ولنظام آخر اضغطي «نظام جديد».</p>
-<div class="sheet card" id="sub1" style="max-width:820px;margin-top:12px"></div>
-</div></section>
-
-<section class="band"><div class="wrap">
 <p class="kicker">صفحة ١٦٧</p><h2>مثال ٢: الحل ثم التعويض</h2>
 <p class="idea">وإذا لم يكن أحد المتغيرين مكتوبًا وحده في طرف إحدى المعادلتين في النظام، فحلّي إحدى المعادلتين أولًا بالنسبة لهذا المتغير، ثم عوّضي لحل النظام.</p>
 <div class="box"><p class="q">استعملي التعويض لحل النظام الآتي:</p><div class="sys" style="margin-top:6px"><span>س + ٢ص = ٦</span><span>٣س − ٤ص = ٢٨</span></div><div class="steps" id="s2"></div>
@@ -301,12 +295,6 @@ input.kpOn{border-color:var(--trans)!important;box-shadow:0 0 0 3px #FAD9D5}
 <p class="kicker">صفحة ١٦٧</p><h2>مثال ٣: عدد لا نهائي من الحلول، أو لا يوجد للنظام حل</h2>
 <div class="box"><p class="q">حلّي النظام الآتي مستعملةً التعويض:</p><div class="sys" style="margin-top:6px"><span>ص = ٢س − ٤</span><span>−٦س + ٣ص = −١٢</span></div><div class="steps" id="s3"></div>
 <p class="tip"><b>إرشادات للدراسة · النظام غير المستقل:</b> هناك عدد لا نهائي من الحلول للنظام في المثال ٣؛ لأنه عند كتابة المعادلتين بصيغة الميل والمقطع تكونان متكافئتين، ولهما التمثيل البياني نفسه.</p></div>
-</div></section>
-
-<section class="band"><div class="wrap">
-<h2>المختبر: جرّبي التعويض بنفسكِ</h2>
-<p class="idea"><b>اسحبي</b> المقدار الأحمر وضعيه مكان المتغير، ثم اضغطي «الخطوة التالية». قد يكون للنظام حل واحد، أو لا يوجد له حل، أو له عدد لا نهائي من الحلول، والتعويض هو الذي يخبركِ.</p>
-<div class="sheet card" id="sub2" style="max-width:820px;margin-top:12px"></div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -651,56 +639,7 @@ function makeHW(P,HW,intro){
 makeHW('1',HW1,'من تأكّد (١) وتدرّب (٥–٩، ١٢، ١٣، ١٥). حلّي كل نظام بالتعويض واكتبي قيمتي س و ص،');
 makeHW('2',HW2,'من تأكّد (٢–٤) وتدرّب (١٠، ١١، ١٤، ١٦–١٨). اختاري عدد الحلول أو اكتبي الإجابة،');
 
-/* ===== المختبر: جرّبي التعويض بنفسكِ (السحب فقط، وباقي الحل خطوة خطوة) ===== */
-let SUBN=0;
-function makeSub(box,types){
- const B=$(box);let Q;
- const cf=c=>c===1?'':c===-1?'−':AR(c);
- function gen(){for(;;){const t=pick(types),T=rnd(1,2),p=pick([2,3,4,-2,-3,-1]),q=rnd(-6,6),o=rnd(-4,4),m=pick([1,2,3,-2,-3]);let n,r;
-  if(t===0){n=pick([1,2,3,-1,-2,4]);if(m*p+n===0)continue;r=m*(p*o+q)+n*o}else{n=-m*p;r=m*q+(t===1?pick([1,2,3,-2,-4]):0)}
-  const I=T===1?'ص':'س',O=T===1?'س':'ص',E=expr([[p,O],[q,'']]);
-  const eqA=T===1?`ص = ${E}`:`${expr([[1,'س'],[-p,'ص']])} = ${AR(q)}`;
-  const eqB=T===1?`${expr([[n,'س'],[m,'ص']])} = ${AR(r)}`:`${expr([[m,'س'],[n,'ص']])} = ${AR(r)}`;
-  const expd=T===1?`${expr([[n,'س'],[m*p,'س'],[m*q,'']])} = ${AR(r)}`:`${expr([[m*p,'ص'],[m*q,''],[n,'ص']])} = ${AR(r)}`;
-  return{t,T,p,q,o,m,n,r,I,O,E,eqA,eqB,expd,A:m*p+n,C:m*q,iv:p*o+q}}}
- function eqHTML(list,rhs,lhs){let h='';list.forEach(([c,v])=>{if(c===0)return;const a=Math.abs(c),first=!h;const sg=first?(c<0?'−':''):(c<0?' − ':' + ');
-   h+=sg+(v?`${a===1?'':AR(a)}<button type="button" class="dz" data-v="${v}">${v}</button>`:AR(a))});return (lhs||'')+(h||'٠')+(rhs!==''?' = '+rhs:'')}
- function rest(){const{T,I,O,E,o,r,A,C,iv,expd}=Q,L=[];
-  L.push([expd,'خاصية التوزيع']);
-  if(A){L.push([`${expr([[A,O],[C,'']])} = ${AR(r)}`,'اجمعي الحدود المتشابهة']);
-   if(C)L.push([`${expr([[A,O]])} = ${AR(r-C)}`,C>0?`اطرحي ${AR(C)} من كلا الطرفين`:`أضيفي ${AR(-C)} إلى كلا الطرفين`]);
-   if(A!==1)L.push([`${O} = ${AR(o)}`,`اقسمي كلا الطرفين على ${AR(A)}`]);
-   L.push(['#',`عوّضي عن ${O} بـ (${AR(o)}) في ${I} = ${E} لإيجاد قيمة ${I}.`]);
-   L.push([`${I} = ${E.replace(O,`<span class="rd">(${AR(o)})</span>`)}`,`عوّضي عن ${O} بـ (${AR(o)})`]);L.push([`${I} = ${AR(iv)}`,'بسّطي']);
-   const x=T===1?o:iv,y=T===1?iv:o;L.push(['#',`إذن الحل هو: <b>(${AR(x)} ، ${AR(y)})</b>، وللنظام حل واحد.`])}
-  else{L.push([`${AR(C)} = ${AR(r)}`,'اجمعي الحدود المتشابهة']);
-   L.push(['#',C===r?`اختفى ${O} والجملة الناتجة <b>متطابقة</b>، إذن يوجد <b>عدد لا نهائي من الحلول</b>.`:`اختفى ${O} والجملة الناتجة <b>خطأ</b>، إذن <b>لا يوجد حل</b> للنظام.`])}
-  return L}
- function next(){Q=gen();const{T,I,O,E,m,n,r,eqA,eqB}=Q;let first=true;
-  const pre=T===2?`<p style="margin-top:8px">نحلّ المعادلة الأولى بالنسبة إلى س (لأن معامل س = ١): <b>س = ${E}</b></p>`:`<p style="margin-top:8px">المعادلة الأولى محلولة أساسًا بالنسبة إلى ص: <b>ص = ${E}</b></p>`;
-  B.innerHTML=`<p class="q">حلّي النظام الآتي بالتعويض:</p>${sysHTML([eqA,eqB])}${pre}
-  <div class="st hd" style="margin-top:10px"><span class="e"><b>اسحبي</b> المقدار الأحمر وضعيه مكان <b>${I}</b> في المعادلة الثانية (أو اضغطي عليه ثم على ${I}):</span>
-  <div class="row" style="margin-top:10px;gap:18px"><span class="sys dropEq" style="display:flex;width:max-content"><span>${eqHTML(T===1?[[n,'س'],[m,'ص']]:[[m,'س'],[n,'ص']],AR(r))}</span></span><button type="button" class="chipD">(${E})</button></div><p class="note" hidden></p></div>
-  <div data-rest></div><div class="row" style="margin-top:12px"><button type="button" data-new>نظام جديد</button></div>`;
-  B.querySelector('[data-new]').addEventListener('click',next);
-  const d=B.querySelector('.st'),chip=d.querySelector('.chipD'),fb=d.querySelector('.note');let sel=false;
-  const put=z=>{if(!z||z.disabled)return;fb.hidden=false;
-   if(z.dataset.v!==I){first=false;fb.className='note bad';fb.textContent=`ليس هنا. نعوّض مكان ${I}.`;z.classList.add('no');setTimeout(()=>z.classList.remove('no'),600);return}
-   const sp=document.createElement('span');sp.className='rd put';sp.textContent=`(${E})`;z.replaceWith(sp);chip.remove();d.querySelectorAll('button').forEach(x=>x.disabled=true);
-   fb.className='note ok';fb.textContent='أحسنتِ، عوّضتِ ✓ اضغطي «الخطوة التالية» لتكملي الحل.';tried++;if(first)ok++;sc();
-   const id='subR'+(++SUBN),R=B.querySelector('[data-rest]');R.innerHTML=`<div class="steps" id="${id}"></div>`;steps(id,rest())};
-  d.addEventListener('click',e=>{const z=e.target.closest('.dz');if(z&&sel){sel=false;chip.classList.remove('sel');put(z)}});
-  chip.addEventListener('click',()=>{if(chip.dataset.dragged){delete chip.dataset.dragged;return}sel=!sel;chip.classList.toggle('sel',sel);if(sel){fb.hidden=false;fb.className='note';fb.textContent=`الآن اضغطي على ${I} في المعادلة.`}});
-  chip.addEventListener('pointerdown',e=>{e.preventDefault();const g=chip.cloneNode(true);g.classList.add('ghost');document.body.appendChild(g);let mv=false;const sx=e.clientX,sy=e.clientY;
-   const at=ev=>{g.style.left=ev.clientX+'px';g.style.top=ev.clientY+'px'};at(e);try{chip.setPointerCapture(e.pointerId)}catch(_){}
-   d.querySelectorAll('.dz').forEach(z=>z.classList.add('hint'));
-   const hitZ=ev=>document.elementsFromPoint(ev.clientX,ev.clientY).find(x=>x.classList&&x.classList.contains('dz'));
-   const mvF=ev=>{if(Math.hypot(ev.clientX-sx,ev.clientY-sy)>6)mv=true;at(ev);const z=hitZ(ev);d.querySelectorAll('.dz').forEach(x=>x.classList.toggle('over',x===z))};
-   const up=ev=>{chip.removeEventListener('pointermove',mvF);chip.removeEventListener('pointerup',up);chip.removeEventListener('pointercancel',up);g.remove();d.querySelectorAll('.dz').forEach(x=>x.classList.remove('hint','over'));
-    if(mv){chip.dataset.dragged=1;setTimeout(()=>delete chip.dataset.dragged,400);const z=hitZ(ev);if(z)put(z);else{fb.hidden=false;fb.className='note';fb.textContent=`اتركي المقدار فوق ${I} في المعادلة.`}}};
-   chip.addEventListener('pointermove',mvF);chip.addEventListener('pointerup',up);chip.addEventListener('pointercancel',up)})}
- next()}
-makeSub('sub1',[0]);makeSub('sub2',[0,1,2,1,2]);
+
 
 /* ===== تدرّبي أكثر ===== */
 function gen1(){for(;;){const x=rnd(-5,5),y=rnd(-5,5);
