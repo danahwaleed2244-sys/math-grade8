@@ -189,6 +189,11 @@ table.bt{border-collapse:collapse;margin:8px 0;font-size:16px;background:#fff}ta
 #fE1>svg{max-width:360px}
 .lab .stage svg{max-width:520px;margin:0 auto}
 @media(max-width:520px){.sl{grid-template-columns:1fr}.sys{font-size:18px}}
+
+#kp{position:fixed;bottom:72px;left:50%;transform:translateX(-50%);z-index:28;background:var(--paper);border:2px solid #DCE7F3;border-radius:18px;padding:8px;box-shadow:0 16px 34px -14px rgba(20,30,60,.5);display:grid;grid-template-columns:repeat(4,64px);gap:6px;direction:ltr}
+#kp button{font:800 24px 'Cairo',sans-serif;min-height:52px;padding:0;border-radius:12px}
+#kp .op{background:#DCEBF8;border-color:#DCEBF8}#kp .ok{background:var(--trans);border-color:var(--trans);color:#fff;font-size:18px}
+input.kpOn{border-color:var(--trans)!important;box-shadow:0 0 0 3px #FAD9D5}
 </style>
 </head>
 <body class="stu">
@@ -326,6 +331,12 @@ table.bt{border-collapse:collapse;margin:8px 0;font-size:16px;background:#fff}ta
 </div></section>
 </main>
 
+<div id="kp" hidden role="group" aria-label="لوحة الأرقام">
+<button type="button" data-kp="٧">٧</button><button type="button" data-kp="٨">٨</button><button type="button" data-kp="٩">٩</button><button type="button" class="op" data-kp="del" aria-label="حذف">⌫</button>
+<button type="button" data-kp="٤">٤</button><button type="button" data-kp="٥">٥</button><button type="button" data-kp="٦">٦</button><button type="button" class="op" data-kp="−">−</button>
+<button type="button" data-kp="١">١</button><button type="button" data-kp="٢">٢</button><button type="button" data-kp="٣">٣</button><button type="button" class="op" data-kp="٫" style="font-size:16px" aria-label="فاصلة عشرية">فاصلة</button>
+<button type="button" data-kp="٠">٠</button><button type="button" class="op" data-kp=":">:</button><button type="button" class="ok" data-kp="ok" style="grid-column:span 2">تم ✓</button>
+</div>
 <div id="inkBox" aria-hidden="true"><canvas id="ink"></canvas></div>
 
 <div id="penBar" hidden role="toolbar" aria-label="أدوات القلم">
@@ -907,7 +918,7 @@ if(location.hash==='#join')setTimeout(()=>$('openJoin').click(),300);
  function end(){if(cur&&!cur.er&&cur.p.length){cur.b=bb(cur.p,cur.w);strokes().push(cur);lastDraw=Date.now()}cur=null;aid=null}
  function cancel(){if(cur&&!cur.er&&cur.p){const r=bb(cur.p,cur.w);cur=null;part(r)}cur=null;aid=null}
  /* ما لا يُكتب فوقه: الأزرار والخانات والمؤشرات والنوافذ */
- const free=t=>!!(t&&t.closest&&t.closest('button,a,input,select,textarea,label,summary,.flip,dialog,.dock,#penBar,#calc'));
+ const free=t=>!!(t&&t.closest&&t.closest('button,a,input,select,textarea,label,summary,.flip,dialog,.dock,#penBar,#calc,#kp'));
  const writes=e=>e.pointerType==='pen'||e.pointerType==='mouse'||(e.pointerType==='touch'&&fingerDraws);
  document.addEventListener('pointerdown',e=>{if(!on||free(e.target)||!writes(e)||pan)return;if(e.pointerType==='mouse'&&e.button!==0)return;
   if(aid!==null){if(e.pointerType==='touch')return;cancel()}e.preventDefault();aid=e.pointerId;start(e)},true);
@@ -983,6 +994,22 @@ if(location.hash==='#join')setTimeout(()=>$('openJoin').click(),300);
  $('hwResCopy').addEventListener('click',async()=>{const HW=HWS[cur].HW,L=Object.values(RES[cur]).sort((x,y)=>x.n.localeCompare(y.n,'ar'));
   const txt=L.map(x=>`${x.n}\t${x.a.filter(Boolean).length}/${HW.length}\t${HW.map((e,i)=>x.a[i]?'':e.n+' ('+herAns(e,x.v[i])+')').filter(Boolean).join('، ')}`).join('\n');
   try{await navigator.clipboard.writeText(txt);$('hwResCopy').textContent='تم النسخ ✓'}catch(e){$('hwResCopy').textContent='تعذّر النسخ'}setTimeout(()=>$('hwResCopy').textContent='نسخ النتائج',2000)})}
+
+/* ===== لوحة الأرقام: تظهر عند الضغط على أي خانة إجابة، بدل لوحة مفاتيح الآيباد ===== */
+{const kp=$('kp');let cur=null;
+ const isNum=t=>t&&t.matches&&t.matches('main input[type=text]')&&!/^hwOther/.test(t.id);
+ document.addEventListener('pointerdown',e=>{if(isNum(e.target))e.target.setAttribute('inputmode','none')},true);
+ document.addEventListener('focusin',e=>{if(!isNum(e.target))return;const t=e.target;t.setAttribute('inputmode','none');if(cur&&cur!==t)cur.classList.remove('kpOn');cur=t;t.classList.add('kpOn');kp.hidden=false;
+  requestAnimationFrame(()=>{const r=t.getBoundingClientRect(),top=innerHeight-kp.offsetHeight-90;if(r.bottom>top)scrollBy({top:r.bottom-top+12,behavior:'smooth'})})});
+ const close=()=>{kp.hidden=true;if(cur){cur.classList.remove('kpOn');cur.blur()}cur=null};
+ document.addEventListener('focusout',e=>{if(e.target===cur)setTimeout(()=>{if(document.activeElement!==cur){if(cur)cur.classList.remove('kpOn');kp.hidden=true;cur=null}},150)});
+ kp.addEventListener('pointerdown',e=>e.preventDefault());
+ kp.addEventListener('click',e=>{const b=e.target.closest('[data-kp]');if(!b||!cur||cur.disabled)return;const k=b.dataset.kp;
+  if(k==='ok'){close();return}
+  let a=cur.selectionStart??cur.value.length,z=cur.selectionEnd??a;
+  if(k==='del'){if(a===z&&a>0)a--;cur.setRangeText('',a,z,'end')}else cur.setRangeText(k,a,z,'end');
+  cur.dispatchEvent(new Event('input',{bubbles:true}));cur.focus({preventScroll:true})});
+}
 
 }
 </script>
