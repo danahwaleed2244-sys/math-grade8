@@ -245,6 +245,7 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
 </div></section>
 </main>
 
+<section id="p2lock" class="band" hidden><div class="wrap"><div class="box key" style="text-align:center;padding:40px 18px"><p class="chQ">🔒 الحصة الثانية مقفلة</p><p class="idea" style="margin:8px auto 0">تفتح يوم الأربعاء ٢ ديسمبر. راجعي الحصة الأولى حتى ذلك الوقت.</p><p style="margin-top:14px"><a href="#p1" style="font-weight:700;color:var(--line)">ارجعي إلى الحصة الأولى</a></p></div></div></section>
 <main id="p2" hidden>
 <section class="band" style="padding-bottom:0"><div class="wrap"><div class="toc" data-toc="p2"></div></div></section>
 
@@ -434,7 +435,9 @@ const pt=(p,a,r)=>[p.x+r*Math.cos(a*R),p.y-r*Math.sin(a*R)];
 let ok=0,tried=0;const sc=()=>$('score').textContent=`${AR(ok)} من ${AR(tried)}`;
 
 /* periods */
-function route(){const p=location.hash==='#p2'?'p2':'p1';$('p1').hidden=p!=='p1';$('p2').hidden=p!=='p2';
+const P2_OPEN=Date.parse('2026-12-02T00:00:00+03:00');const p2Locked=()=>document.body.classList.contains('stu')&&Date.now()<P2_OPEN;
+function route(){const p=location.hash==='#p2'?'p2':'p1',lk=p==='p2'&&p2Locked();$('p1').hidden=p!=='p1';$('p2').hidden=p!=='p2'||lk;$('p2lock').hidden=!lk;
+ if(p2Locked())$('tab2').querySelector('small').textContent='🔒 تفتح غدًا';
  $('tab1').removeAttribute('aria-current');$('tab2').removeAttribute('aria-current');$(p==='p1'?'tab1':'tab2').setAttribute('aria-current','page')}
 addEventListener('hashchange',()=>{route();scrollTo({top:0})});route();
 document.querySelectorAll('[data-toc]').forEach(t=>{const hs=[...$(t.dataset.toc).querySelectorAll('h2')];
