@@ -206,6 +206,7 @@ input.kpOn{border-color:var(--trans)!important;box-shadow:0 0 0 3px #FAD9D5}
 .seg.opts button{font:800 20px 'Cairo',sans-serif;min-height:52px;padding:6px 16px}
 .seg.opts button.good,.seg.opts button.good:disabled{background:var(--okbg);border-color:#5FC79A;color:var(--ok);opacity:1}
 .seg.opts button.badc{background:var(--badbg);border-color:#F3B2AA;color:var(--bad);text-decoration:line-through}
+.exc.col .seg{flex-direction:column;align-items:stretch}.exc.col .seg button{font:800 19px 'Cairo',sans-serif;text-align:start}
 </style>
 </head>
 <body>
@@ -259,6 +260,12 @@ input.kpOn{border-color:var(--trans)!important;box-shadow:0 0 0 3px #FAD9D5}
 </div></section>
 
 <section class="band"><div class="wrap">
+<h2>نشاط سريع</h2>
+<p class="idea">اضغطي على إجابتكِ ثم «تحقّقي».</p>
+<div class="ex" id="quick1"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
 <p class="kicker">صفحة ١٦٦–١٦٧</p><h2>تحقّق من فهمك</h2>
 <p class="idea">استعملي التعويض لحل كل نظام، واكتبي قيمتي س و ص.</p>
 <div class="ex" id="th1"></div>
@@ -295,6 +302,12 @@ input.kpOn{border-color:var(--trans)!important;box-shadow:0 0 0 3px #FAD9D5}
 <p class="kicker">صفحة ١٦٧</p><h2>مثال ٣: عدد لا نهائي من الحلول، أو لا يوجد للنظام حل</h2>
 <div class="box"><p class="q">حلّي النظام الآتي مستعملةً التعويض:</p><div class="sys" style="margin-top:6px"><span>ص = ٢س − ٤</span><span>−٦س + ٣ص = −١٢</span></div><div class="steps" id="s3"></div>
 <p class="tip"><b>إرشادات للدراسة · النظام غير المستقل:</b> هناك عدد لا نهائي من الحلول للنظام في المثال ٣؛ لأنه عند كتابة المعادلتين بصيغة الميل والمقطع تكونان متكافئتين، ولهما التمثيل البياني نفسه.</p></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>نشاط سريع</h2>
+<p class="idea">اضغطي على إجابتكِ ثم «تحقّقي».</p>
+<div class="ex" id="quick2"></div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -534,7 +547,7 @@ const vTxt=(q,v)=>q.c?strip(q.c[+v]||'—'):AR(v);
 const cardTop=e=>`${e.f||''}${e.q?`<p class="q">${e.q}</p>`:''}${e.sys?sysHTML(e.sys):''}`;
 document.addEventListener('click',ev=>{const ch=ev.target.closest('.parts .seg button');if(!ch||ch.disabled)return;for(const b of ch.parentElement.children)b.setAttribute('aria-pressed',b===ch)});
 function renderEx(box,list){
- $(box).innerHTML=list.map((e,i)=>`<article class="exc" data-i="${i}"><span class="tag">${e.n}${e.pg?` · صفحة ${e.pg}`:''}</span>${cardTop(e)}${e.p.length?partsHTML(box+'-'+i,e.p):''}
+ $(box).innerHTML=list.map((e,i)=>`<article class="exc ${e.cls||''}" data-i="${i}"><span class="tag">${e.n}${e.pg?` · صفحة ${e.pg}`:''}</span>${cardTop(e)}${e.p.length?partsHTML(box+'-'+i,e.p):''}
  <div class="row">${e.p.length?'<button type="button" class="main" data-act="chk">تحقّقي</button>':''}<button type="button" data-act="sol">${e.p.length?'الحل':'الإجابة'}</button></div>
  <p class="note" hidden></p><p class="sol" hidden>${e.s}</p></article>`).join('');
  $(box).addEventListener('click',ev=>{const card=ev.target.closest('.exc');if(!card)return;const e=list[+card.dataset.i];
@@ -596,6 +609,17 @@ renderEx('tst',[
   s:'(أ) −٦س − ٢(−٣س + ٤) = −٨ ← −٨ = −٨ متطابقة: عدد لا نهائي. (ب) س = ٢ص + ٨ ← ٤ص + ١٦ = ٤ص + ٩ ← ١٦ = ٩ جملة خطأ: لا يوجد حل. (جـ) ٤س + (٥س + ١) = ١٠ ← ٩س = ٩ ← س = ١، ص = ٦: حل واحد ✓. (د) س + (٣ − س) = ١ ← ٣ = ١ جملة خطأ: لا يوجد حل. الإجابة (جـ).'},
  {n:'٢٤',pg:'١٧٠',q:'ما مجموعة حل المعادلة: ٢ |ف| = ١٦، إذا كان ف عددًا صحيحًا؟',p:[{c:['أ) {٠ ، ٨}','ب) {−٨ ، ٠}','جـ) {−٨ ، ٨}','د) {−٨ ، ٠ ، ٨}'],a:2}],s:'|ف| = ٨، إذن ف = ٨ أو ف = −٨. الإجابة (جـ).'}]);
 
+
+/* ===== نشاط سريع ===== */
+renderEx('quick1',[
+ {n:'اختاري التعويض الصحيح',q:'في النظام الآتي، ما المعادلة الناتجة عن التعويض الصحيح؟',sys:['ص = ٣س − ٢','٢س + ص = ١٣'],p:[{c:['٢س + (٣س − ٢) = ١٣','٢(٣س − ٢) + ص = ١٣','٢س + ٣س = ١٣','٣س − ٢ + ص = ١٣'],a:0}],
+  s:'نعوّض المقدار (٣س − ٢) مكان ص في المعادلة الثانية: ٢س + (٣س − ٢) = ١٣ ← ٥س − ٢ = ١٣ ← ٥س = ١٥ ← س = ٣، ثم ص = ٣(٣) − ٢ = ٧. الحل: (٣ ، ٧).'},
+ {n:'اكتشفي الخطأ',cls:'col',q:'حلّت طالبة النظام: س + ٢ص = ٧ ، ٣س − ص = ٧ بالتعويض، وأخطأت في سطر واحد. اضغطي على السطر الخطأ:',
+  p:[{c:['١) س = ٧ − ٢ص','٢) ٣(٧ − ٢ص) − ص = ٧','٣) ٢١ − ٦ص − ص = ٧','٤) ٢١ − ٧ص = ٧','٥) −٧ص = ٢٨','٦) ص = −٤','٧) س = ٧ − ٢(−٤) = ١٥'],a:4}],
+  s:'الخطأ في السطر ٥: نطرح ٢١ من كلا الطرفين فيكون ٧ − ٢١ = −١٤، إذن −٧ص = −١٤، ص = ٢، ثم س = ٧ − ٢(٢) = ٣. الحل الصحيح: (٣ ، ٢).'}]);
+renderEx('quick2',[
+ {n:'بطاقة مراجعة',q:'حلّت طالبة نظامًا من معادلتين بالتعويض، فاختفى المتغير ووصلت إلى الجملة: ٣ = ٨. ماذا يعني ذلك؟',p:[{c:TYPES,a:1}],
+  s:'٣ = ٨ جملة خطأ، إذن لا يوجد حل للنظام. (ولو وصلت إلى متطابقة مثل ٣ = ٣ لكان هناك عدد لا نهائي من الحلول.)'}]);
 /* ===== الواجب (للحصتين) ===== */
 function hwDate(t){try{return new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-arab',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit'}).format(t)}catch(e){return new Date(t).toLocaleString()}}
 const HWS={};
