@@ -154,6 +154,13 @@ select{font:16px 'Tajawal',sans-serif;min-height:44px;border-radius:12px;border:
 #penBar.moved{inset:auto}
 #penBar .grp{display:grid;grid-template-columns:1fr 1fr;gap:4px}
 @media(max-width:600px){#penBar{flex-direction:row;flex-wrap:wrap;top:auto;bottom:64px;inset-inline:8px;justify-content:center}#penBar .grp{display:flex}}
+.cert{max-width:620px;margin:18px auto 0;background:#FFFDF6;border:10px double #C9A227;border-radius:20px;padding:26px 22px;text-align:center;position:relative;box-shadow:0 18px 40px -24px rgba(90,60,0,.5)}
+.cert h3{font:800 clamp(26px,5vw,36px) 'Cairo',sans-serif;color:#8A6A10;margin-bottom:6px}
+.cert .nm{font:800 clamp(28px,6vw,40px) 'Cairo',sans-serif;color:var(--trans);margin:6px 0}
+.cert .sc{display:inline-block;font:800 30px 'Cairo',sans-serif;background:#FFF1C2;border-radius:16px;padding:6px 22px;margin:10px 0;color:#6B4E00}
+.cert .stars{font-size:30px;letter-spacing:4px;color:#E0A400}
+.cert .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px;font-size:15px;color:var(--muted);border-top:1px dashed #E3CF8A;padding-top:10px}
+.exc.hw-ok{border-color:#9ED9BD;background:#F6FCF8}.exc.hw-no{border-color:#F3B2AA;background:#FFF8F7}
 .wheelBox{position:relative;width:100%;max-width:340px;margin:0 auto}
 .wheelBox svg{width:100%;height:auto;display:block}
 #wheelG{transition:transform 4.2s cubic-bezier(.17,.67,.12,1);transform-origin:150px 150px}
@@ -228,15 +235,12 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
 </div></section>
 
 <section class="band"><div class="wrap">
-<h2>تأكّد</h2>
-<p class="idea">المثالان ١ ، ٢: أوجدي قيمة س في كل شكل من الأشكال الآتية.</p>
-<div class="ex" id="ta1"></div>
-</div></section>
-
-<section class="band"><div class="wrap">
-<h2>تدرّب وحلّ المسائل</h2>
-<p class="idea">أوجدي قيمة س في كل شكل من الأشكال الآتية (انظري المثالين ١ ، ٢).</p>
-<div class="ex" id="td1"></div>
+<h2>واجب الحصة الأولى: تأكّد وتدرّب</h2>
+<div class="box key" id="hwStart"><p><b>١٢ سؤالًا</b> من تأكّد (١–٤) وتدرّب (١٠–١٧). أوجدي قيمة س في كل شكل، ثم اضغطي «سلّمي الواجب» في الأسفل لتظهر نتيجتكِ وشهادتكِ.</p>
+<div class="row" style="margin-top:10px"><label for="hwName"><b>اسمكِ:</b></label><select id="hwName" style="max-width:260px"></select></div></div>
+<div class="ex" id="hw1"></div>
+<div class="box" id="hwFoot" style="text-align:center"><p class="idea" id="hwLeft" style="margin:0 auto 10px"></p><button type="button" class="main" id="hwSubmit" style="font-size:20px;padding:12px 28px">سلّمي الواجب</button><p class="note bad" id="hwErr" hidden style="margin-top:10px"></p></div>
+<div id="hwResult" hidden></div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -429,6 +433,7 @@ const AR=n=>String(n).replace(/-/g,'−').replace(/\./g,'٫').replace(/\d/g,d=>'
 const EN=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٫,،]/g,'.').replace(/[−–]/g,'-').replace(/\s|°/g,'');
 const R=Math.PI/180,$=id=>document.getElementById(id);
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rnd(0,a.length-1)];
+const CLASS=['تالا ع','تالا م','تالين','جمانه','جوانا','حور','ديم','ديما','ربا','ربى','رغد','ريفال','رينا','علياء','عليشا','غدير','غنى ف','غنى م','فيروز','لمى','وضحى'];
 const COLORS=['#E07A2F','#2A9D8F','#8E6CCF','#D4A017'];
 const f=n=>n.toFixed(1);
 const pt=(p,a,r)=>[p.x+r*Math.cos(a*R),p.y-r*Math.sin(a*R)];
@@ -547,12 +552,12 @@ renderEx('th1',[
  {n:'أ',f:fig([['L',160,150,0],['R',160,150,38],['W',160,150,0,38,'٣٨°',62],['W',160,150,38,180,'س°',36]]),p:[{a:142}],s:'الزاويتان متكاملتان: س + ٣٨ = ١٨٠، إذن س = ١٤٢.'},
  {n:'ب',f:fig([['L',160,100,0],['L',160,100,30],['W',160,100,30,180,'س°',34],['W',160,100,210,360,'١٥٠°',36]]),p:[{a:150}],s:'الزاويتان متقابلتان بالرأس، فهما متطابقتان: س = ١٥٠.'},
  {n:'جـ',f:fig([['L',160,100,0],['L',160,100,110],['R',160,100,35],['W',160,100,0,35,'س°',62],['W',160,100,35,110,'٧٥°',50],['W',160,100,180,290,'١١٠°',40]]),p:[{a:35}],s:'الزاوية (٧٥° + س°) تقابل بالرأس الزاوية ١١٠°: ٧٥ + س = ١١٠، إذن س = ٣٥.'}]);
-renderEx('ta1',[
+const TA1=([
  {n:'١',f:fig([['L',160,100,0],['L',160,100,153],['W',160,100,0,153,'١٥٣°'],['W',160,100,153,180,'س°',70]]),p:[{a:27}],s:'الزاويتان متجاورتان على مستقيم، فهما متكاملتان: س + ١٥٣ = ١٨٠، إذن س = ٢٧.'},
  {n:'٢',f:fig([['L',160,100,43],['L',160,100,137],['W',160,100,43,137,'٩٤°'],['W',160,100,223,317,'س°']]),p:[{a:94}],s:'الزاويتان متقابلتان بالرأس، فهما متطابقتان: س = ٩٤.'},
  {n:'٣',f:fig([['L',160,150,0],['R',160,150,104],['W',160,150,0,104,'س°',40],['W',160,150,104,180,'٧٦°',48]]),p:[{a:104}],s:'الزاويتان متكاملتان: س + ٧٦ = ١٨٠، إذن س = ١٠٤.'},
  {n:'٤',f:fig([['L',160,100,16],['L',160,100,164],['R',160,100,78],['W',160,100,16,78,'س°',48],['W',160,100,78,164,'٨٦°',48],['W',160,100,196,344,'١٤٨°',40]]),p:[{a:62}],s:'الزاوية (٨٦° + س°) تقابل بالرأس الزاوية ١٤٨°: ٨٦ + س = ١٤٨، إذن س = ٦٢.'}]);
-renderEx('td1',[
+const TD1=([
  {n:'١٠',f:fig([['L',160,100,0],['L',160,100,51],['W',160,100,0,51,'س°',50],['W',160,100,51,180,'١٢٩°',40]]),p:[{a:51}],s:'متكاملتان: س + ١٢٩ = ١٨٠، إذن س = ٥١.'},
  {n:'١١',f:fig([['L',160,100,38],['L',160,100,141],['W',160,100,38,141,'س°',40],['W',160,100,321,398,'٧٧°',44]]),p:[{a:103}],s:'متكاملتان: س + ٧٧ = ١٨٠، إذن س = ١٠٣.'},
  {n:'١٢',f:fig([['L',160,100,80],['L',160,100,168],['W',160,100,80,168,'س°',44],['W',160,100,260,348,'٨٨°',44]]),p:[{a:88}],s:'متقابلتان بالرأس، فهما متطابقتان: س = ٨٨.'},
@@ -561,6 +566,36 @@ renderEx('td1',[
  {n:'١٥',f:fig([['L',160,150,0],['R',160,150,68],['W',160,150,0,68,'٦٨°',48],['W',160,150,68,180,'س°',40]]),p:[{a:112}],s:'متكاملتان: س + ٦٨ = ١٨٠، إذن س = ١١٢.'},
  {n:'١٦',f:fig([['L',160,100,20],['L',160,100,145],['R',160,100,264],['W',160,100,20,145,'١٢٥°',40],['W',160,100,200,264,'٦٤°',48],['W',160,100,264,325,'س°',48]]),p:[{a:61}],s:'الزاوية (٦٤° + س°) تقابل بالرأس الزاوية ١٢٥°: ٦٤ + س = ١٢٥، إذن س = ٦١.'},
  {n:'١٧',f:fig([['L',160,100,-3],['L',160,100,10],['R',160,100,89],['W',160,100,10,89,'س°',48],['W',160,100,89,177,'٨٨°',48],['W',160,100,190,357,'١٦٧°',40]]),p:[{a:79}],s:'الزاوية (٨٨° + س°) تقابل بالرأس الزاوية ١٦٧°: ٨٨ + س = ١٦٧، إذن س = ٧٩.'}]);
+/* ===== واجب الحصة الأولى ===== */
+const HW=[...TA1.map(e=>Object.assign({},e,{n:'تأكّد '+e.n})),...TD1.map(e=>Object.assign({},e,{n:'تدرّب '+e.n}))];
+$('hw1').innerHTML=HW.map((e,i)=>`<article class="exc" data-i="${i}"><span class="tag">${AR(i+1)}. ${e.n}</span>${e.f||''}<div class="row"><label for="hw-${i}">س =</label><input type="text" id="hw-${i}" inputmode="decimal" autocomplete="off"><span class="mk" style="font-weight:800"></span></div><p class="sol" hidden>${e.s}</p></article>`).join('');
+$('hwName').innerHTML='<option value="">اختاري اسمكِ</option>'+CLASS.map(n=>`<option>${n}</option>`).join('');
+const hwLeft=()=>{const n=HW.filter((e,i)=>EN($('hw-'+i).value)==='').length;$('hwLeft').textContent=n?`بقي ${AR(n)} من ${AR(HW.length)} أسئلة بدون إجابة`:'أجبتِ عن كل الأسئلة 👍'};
+$('hw1').addEventListener('input',hwLeft);hwLeft();
+const hwKey='angles-hw1';
+function hwDate(t){try{return new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-arab',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit'}).format(t)}catch(e){return new Date(t).toLocaleString()}}
+function hwShow(r){
+ HW.forEach((e,i)=>{const c=$('hw1').children[i],inp=$('hw-'+i),ok=r.a[i];inp.value=r.v[i];inp.disabled=true;c.classList.add(ok?'hw-ok':'hw-no');
+  c.querySelector('.mk').textContent=ok?'✓ صحيحة':'✗ الإجابة: '+AR(e.p[0].a);c.querySelector('.mk').style.color=ok?'var(--ok)':'var(--bad)';c.querySelector('.sol').hidden=ok});
+ $('hwName').value=r.n;$('hwName').disabled=true;$('hwFoot').hidden=true;
+ const sc=r.a.filter(Boolean).length,T=HW.length,pc=sc/T;
+ const msg=pc===1?'أداء كامل! أنتِ مبدعة 🌟':pc>=.83?'رائع! عمل متميّز':pc>=.58?'جيد جدًا، راجعي الأسئلة الخاطئة':'بداية جيدة، راجعي الأمثلة ثم الأسئلة الخاطئة';
+ const st=Math.max(1,Math.round(pc*5));
+ $('hwResult').hidden=false;
+ $('hwResult').innerHTML=`<div class="note ${pc>=.58?'ok':'bad'}" style="text-align:center;font-size:19px;margin-top:14px">نتيجتكِ: ${AR(sc)} من ${AR(T)}. الأسئلة الخاطئة ملوّنة بالأحمر وتحتها الحل.</div>
+ <div class="cert" id="certCard"><h3>شهادة شكر وتقدير</h3><p>تتقدّم معلمة الرياضيات بالشكر والتقدير للطالبة</p><p class="nm"></p>
+ <p>لإنجازها واجب درس <b>علاقات الزوايا والمستقيمات</b> (الحصة الأولى)</p><div class="sc">${AR(sc)} من ${AR(T)}</div><p class="stars" aria-label="${st} من ٥ نجوم">${'★'.repeat(st)}${'☆'.repeat(5-st)}</p><p style="font-weight:700">${msg}</p>
+ <div class="meta"><span>المعلمة: لطفيه الطلحي</span><span>متوسطة السيل الصغير · الصف الثاني المتوسط</span><span>${hwDate(r.t)}</span></div></div>
+ <p class="idea" style="text-align:center;margin:12px auto 0">📸 صوّري الشهادة وأرسليها لمعلمتكِ.</p>`;
+ $('hwResult').querySelector('.nm').textContent=r.n}
+$('hwSubmit').addEventListener('click',()=>{const n=$('hwName').value,x=$('hwErr');
+ if(!n){x.hidden=false;x.textContent='اختاري اسمكِ في أعلى الواجب.';$('hwStart').scrollIntoView({behavior:'smooth'});return}
+ const v=HW.map((e,i)=>EN($('hw-'+i).value)),miss=v.filter(t=>t==='').length;
+ if(miss){x.hidden=false;x.textContent=`بقي ${AR(miss)} أسئلة بدون إجابة. أجيبي عنها كلها ثم سلّمي.`;return}x.hidden=true;
+ const r={n,v:v.map(t=>t),a:HW.map((e,i)=>Math.abs(Number(v[i])-e.p[0].a)<1e-9),t:Date.now()};
+ try{localStorage.setItem(hwKey,JSON.stringify(r))}catch(e){}hwShow(r);$('hwResult').scrollIntoView({behavior:'smooth'})});
+try{const r=JSON.parse(localStorage.getItem(hwKey)||'null');if(r&&r.a&&r.a.length===HW.length)hwShow(r)}catch(e){}
+
 renderEx('th2',[
  {n:'د',q:'ما العلاقة بين الزاويتين ∠٦ ، ∠٧؟',p:[{c:CH3,a:2}],s:'∠٦ و∠٧ في جهة واحدة من القاطع (فوقه)، ∠٦ داخلية و∠٧ خارجية، وغير متجاورتين: متناظرتان.'},
  {n:'هـ',q:'ما العلاقة بين الزاويتين ∠٣ ، ∠٨؟',p:[{c:CH3,a:1}],s:'∠٣ و∠٨ خارجيتان، في جهتين مختلفتين من القاطع، وغير متجاورتين: متبادلتان خارجيًا.'},
@@ -752,7 +787,6 @@ $('calc').addEventListener('keydown',e=>{const m={'Enter':'=','Backspace':'B','E
 
 /* tools: name wheel */
 const WCOL=['#FFD6A5','#CDEAC0','#BDE0FE','#E4C1F9','#FFF1A8','#FFC8DD','#B9FBC0','#D0E1F9'];
-const CLASS=['تالا ع','تالا م','تالين','جمانه','جوانا','حور','ديم','ديما','ربا','ربى','رغد','ريفال','رينا','علياء','عليشا','غدير','غنى ف','غنى م','فيروز','لمى','وضحى'];
 let names=CLASS.slice();try{const sv=JSON.parse(localStorage.getItem('angles-wheel-names')||'null');if(Array.isArray(sv)&&sv.length)names=sv}catch(e){}
 let rot=0,spinning=false;
 function drawWheel(){const g=$('wheelG'),n=names.length;
