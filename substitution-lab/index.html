@@ -202,6 +202,10 @@ input.kpOn{border-color:var(--trans)!important;box-shadow:0 0 0 3px #FAD9D5}
 .chipD{font:800 22px 'Cairo',sans-serif;background:#FFF1EF;border:2px solid var(--trans);color:var(--trans);border-radius:14px;padding:6px 16px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .chipD.sel{background:var(--trans);color:#fff}
 .chipD.ghost{position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-60%) scale(1.08);box-shadow:0 12px 24px -10px rgba(20,30,60,.5);opacity:.95}
+
+.seg.opts button{font:800 20px 'Cairo',sans-serif;min-height:52px;padding:6px 16px}
+.seg.opts button.good,.seg.opts button.good:disabled{background:var(--okbg);border-color:#5FC79A;color:var(--ok);opacity:1}
+.seg.opts button.badc{background:var(--badbg);border-color:#F3B2AA;color:var(--bad);text-decoration:line-through}
 </style>
 </head>
 <body>
@@ -249,7 +253,7 @@ input.kpOn{border-color:var(--trans)!important;box-shadow:0 0 0 3px #FAD9D5}
 
 <section class="band"><div class="wrap">
 <h2>المختبر: جرّبي التعويض بنفسكِ</h2>
-<p class="idea">حلّي النظام خطوة خطوة. عند التعويض اسحبي المقدار الأحمر وضعيه مكان المتغير في المعادلة الثانية (أو اضغطي عليه ثم على المتغير). املئي الفراغات ثم اضغطي «تحقّقي»، وإذا احتجتِ مساعدة اضغطي «ساعديني».</p>
+<p class="idea">حلّي النظام خطوة خطوة، وكل خطوة تظهر بعد أن تُجيبي عن التي قبلها: <b>اختاري</b> المعادلة الصحيحة، أو <b>اسحبي</b> المقدار الأحمر وضعيه مكان المتغير (أو اضغطي عليه ثم على المتغير)، أو <b>اكتبي</b> قيمة المتغير ثم اضغطي «تحقّقي». وإذا احتجتِ مساعدة اضغطي «ساعديني».</p>
 <div class="sheet card" id="sub1" style="max-width:820px;margin-top:12px"></div>
 </div></section>
 
@@ -661,18 +665,20 @@ function makeSub(box,types){
   const expd=T===1?`${expr([[n,'س'],[m*p,'س'],[m*q,'']])} = ${AR(r)}`:`${expr([[m*p,'ص'],[m*q,''],[n,'ص']])} = ${AR(r)}`;
   return{t,T,p,q,o,m,n,r,I,O,E,eqA,eqB,subEq,expd,A:m*p+n,Bv:r-m*q,iv:p*o+q}}}
  const inp=(k,w=80)=>`<input type="text" data-in="${k}" inputmode="decimal" autocomplete="off" style="width:${w}px">`;
- function stages(){const{T,I,O,E,p,q,o,A,Bv,iv,t}=Q,L=[];
-  if(T===2)L.push({h:'<b>الخطوة ١:</b> حلّي المعادلة الأولى بالنسبة إلى س (لأن معامل س = ١):',
-   f:`${I} = ${inp('a')} ${O} + ${inp('b')}`,ok:v=>v.a===p&&v.b===q,help:`${I} = ${E}`+(T===2?` (انقلي الحد ${expr([[-p,'ص']])} إلى الطرف الآخر)`:'')});
-  L.push({drag:1,h:`${T===1?'<b>الخطوة ١:</b> المعادلة الأولى محلولة أساسًا بالنسبة إلى ص.<br>':''}<b>الخطوة ٢:</b> اسحبي المقدار (${E}) وضعيه مكان ${I} في المعادلة الثانية:`,eq:T===1?[[Q.n,'س'],[Q.m,'ص']]:[[Q.m,'س'],[Q.n,'ص']],rhs:AR(Q.r),chip:`(${E})`,tv:I,
-   help:`نضع (${E}) مكان ${I}: ${Q.subEq}`});
-  L.push({h:`وزّعي واجمعي الحدود المتشابهة، ثم اكتبي المعادلة على الصورة الآتية (إذا اختفى ${O} فاكتبي ٠):`,
-   f:`${inp('a')} ${O} = ${inp('b')}`,ok:v=>v.b!==null&&(v.a===A&&v.b===Bv||v.a===-A&&v.b===-Bv),help:`${Q.expd} ← ${A?expr([[A,O]]):'٠'+O} = ${AR(Bv)}`});
-  if(A){L.push({h:`<b>الخطوة ٣:</b> أوجدي قيمة ${O}:`,f:`${O} = ${inp('a')}`,ok:v=>v.a===o,help:`اقسمي كلا الطرفين على ${AR(A)}: ${O} = ${AR(o)}`});
+ const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+ function choice(good,bad){const L=[good];bad.forEach(x=>{if(!L.includes(x))L.push(x)});const o=shuf(L.slice(0,4));return{opts:o,k:o.indexOf(good)}}
+ function stages(){const{T,I,O,E,p,q,o,m,n,r,A,Bv,iv,t}=Q,L=[],C=m*q;
+  if(T===2){const ch=choice(`س = ${expr([[q,''],[p,'ص']])}`,[`س = ${expr([[q,''],[-p,'ص']])}`,`س = ${expr([[-q,''],[p,'ص']])}`,`س = ${expr([[-q,''],[-p,'ص']])}`]);
+   L.push({h:'<b>الخطوة ١:</b> حلّي المعادلة الأولى بالنسبة إلى س (لأن معامل س = ١). اختاري الصحيحة:',...ch,help:`نطرح ${expr([[-p,'ص']])} من الطرفين: ${ch.opts[ch.k]}`})}
+  L.push({drag:1,h:`${T===1?'<b>الخطوة ١:</b> المعادلة الأولى محلولة أساسًا بالنسبة إلى ص.<br>':''}<b>الخطوة ٢:</b> اسحبي المقدار (${E}) وضعيه مكان ${I} في المعادلة الثانية:`,eq:T===1?[[n,'س'],[m,'ص']]:[[m,'س'],[n,'ص']],rhs:AR(r),chip:`(${E})`,tv:I,help:`نضع (${E}) مكان ${I}: ${Q.subEq}`});
+  const eqf=(a,c)=>a?`${expr([[a,O],[c,'']])} = ${AR(r)}`:`${AR(c)} = ${AR(r)}`;
+  const ch2=choice(eqf(A,C),[eqf(A,q),eqf(A,-C),eqf(m*p-n,C),eqf(-A,C)]);
+  L.push({h:`<b>بسّطي:</b> وزّعي الضرب على القوسين واجمعي الحدود المتشابهة. ما المعادلة الناتجة؟`,...ch2,help:`${Q.expd} ← ${ch2.opts[ch2.k]}`});
+  if(A){L.push({h:`<b>الخطوة ٣:</b> حلّي المعادلة ${eqf(A,C)}. اكتبي قيمة ${O}:`,f:`${O} = ${inp('a')}`,ans:{a:o},ok:v=>v.a===o,help:`${expr([[A,O]])} = ${AR(r-C)}، ثم نقسم على ${AR(A)}: ${O} = ${AR(o)}`});
    L.push({drag:1,h:`<b>الخطوة ٤:</b> اسحبي القيمة (${AR(o)}) وضعيها مكان ${O} في ${I} = ${E}:`,lhs:`${I} = `,eq:[[p,O],[q,'']],rhs:'',chip:`(${AR(o)})`,tv:O,help:`${I} = ${E.replace(O,`(${AR(o)})`)}`});
-   L.push({h:`احسبي قيمة ${I}:`,f:`${I} = ${inp('a')}`,ok:v=>v.a===iv,help:`${I} = ${E.replace(O,`(${AR(o)})`)} = ${AR(iv)}`})}
-  else L.push({h:`<b>الخطوة ٣:</b> اختفى ${O} وبقيت جملة بدون متغيرات: ٠ = ${AR(Bv)}. ماذا تعني؟`,f:`<div class="seg">${TYPES.slice(1).map((x,i)=>`<button type="button" data-k="${i+1}">${x}</button>`).join('')}</div>`,ok:v=>v.k===t,
-   help:Bv?`٠ = ${AR(Bv)} جملة خطأ، إذن لا يوجد حل.`:'٠ = ٠ متطابقة، إذن يوجد عدد لا نهائي من الحلول.'});
+   L.push({h:`احسبي، واكتبي قيمة ${I}:`,f:`${I} = ${inp('a')}`,ans:{a:iv},ok:v=>v.a===iv,help:`${I} = ${E.replace(O,`(${AR(o)})`)} = ${AR(iv)}`})}
+  else L.push({h:`<b>الخطوة ٣:</b> اختفى ${O} وبقيت الجملة ${AR(C)} = ${AR(r)}. ماذا تعني؟`,opts:TYPES.slice(1),k:t-1,
+   help:Bv?`${AR(C)} = ${AR(r)} جملة خطأ، إذن لا يوجد حل.`:`${AR(C)} = ${AR(r)} متطابقة، إذن يوجد عدد لا نهائي من الحلول.`});
   return L}
  function finish(){const{T,o,iv,A,Bv}=Q;let msg;
   if(A){const x=T===1?o:iv,y=T===1?iv:o;msg=`الحل: <b>(${AR(x)} ، ${AR(y)})</b>، وللنظام حل واحد. تحقّقي بالتعويض في المعادلتين.`}
@@ -684,7 +690,8 @@ function makeSub(box,types){
  function show(){const L=stages(),s=L[stage],box=B.querySelector('[data-steps]');
   const d=document.createElement('div');d.className='st hd';
   if(s.drag)d.innerHTML=`<span class="e">${s.h}</span><div class="row" style="margin-top:10px;gap:18px"><span class="sys dropEq" style="display:flex;width:max-content"><span>${eqHTML(s)}</span></span><button type="button" class="chipD">${s.chip}</button><button type="button" data-h>ساعديني</button></div><p class="note" hidden></p>`;
-  else d.innerHTML=`<span class="e">${s.h}</span><div class="row" style="margin-top:8px">${s.f}${s.f.includes('seg')?'':'<button type="button" class="main" data-c>تحقّقي</button>'}<button type="button" data-h>ساعديني</button></div><p class="note" hidden></p>`;
+  else if(s.opts)d.innerHTML=`<span class="e">${s.h}</span><div class="seg opts" style="margin-top:8px">${s.opts.map((x,i)=>`<button type="button" data-k="${i}">${x}</button>`).join('')}</div><div class="row" style="margin-top:8px"><button type="button" data-h>ساعديني</button></div><p class="note" hidden></p>`;
+  else d.innerHTML=`<span class="e">${s.h}</span><div class="row" style="margin-top:8px">${s.f}<button type="button" class="main" data-c>تحقّقي</button><button type="button" data-h>ساعديني</button></div><p class="note" hidden></p>`;
   box.appendChild(d);const fb=d.querySelector('.note');
   const done=()=>{d.querySelectorAll('input,button').forEach(x=>x.disabled=true);stage++;if(stage<L.length)show();else finish()};
   const check=v=>{fb.hidden=false;if(s.ok(v)){fb.className='note ok';fb.textContent='صحيح ✓';done()}else{fb.className='note bad';fb.textContent='ليست صحيحة. راجعي الإشارات وحاولي مرة أخرى، أو اضغطي «ساعديني».'}};
@@ -707,8 +714,11 @@ function makeSub(box,types){
   const C=d.querySelector('[data-c]');if(C)C.addEventListener('click',()=>{const v={},ins=[...d.querySelectorAll('[data-in]')];if(ins.some(x=>EN(x.value)==='')){fb.hidden=false;fb.className='note';fb.textContent='املئي الفراغ أولًا.';return}
    ins.forEach(x=>v[x.dataset.in]=Number(EN(x.value)));check(v)});
   d.addEventListener('keydown',e=>{if(e.key==='Enter'&&C){e.preventDefault();C.click()}});
-  const sg=d.querySelector('.seg');if(sg)sg.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)check({k:+b.dataset.k})});
-  d.querySelector('[data-h]').addEventListener('click',()=>{helped=true;fb.hidden=false;fb.className='note';fb.innerHTML='<b>المساعدة:</b> '+s.help;setTimeout(done,0)});
+  const sg=d.querySelector('.seg');if(sg)sg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const okk=+b.dataset.k===s.k;b.classList.add(okk?'good':'badc');fb.hidden=false;
+   if(okk){fb.className='note ok';fb.textContent='صحيح ✓';done()}else{fb.className='note bad';fb.textContent='ليست صحيحة. انتبهي للإشارات ولضرب كل حد داخل القوسين، ثم اختاري مرة أخرى.';b.disabled=true}});
+  d.querySelector('[data-h]').addEventListener('click',()=>{helped=true;fb.hidden=false;fb.className='note';fb.innerHTML='<b>المساعدة:</b> '+s.help;
+   if(s.opts){const g=d.querySelector(`.seg [data-k="${s.k}"]`);if(g)g.classList.add('good')}
+   if(s.ans)d.querySelectorAll('[data-in]').forEach(x=>x.value=AR(s.ans[x.dataset.in]));setTimeout(done,0)});
   const f=d.querySelector('input');if(f&&B.dataset.started)f.focus({preventScroll:true})}
  function next(){Q=gen();stage=0;helped=false;B.querySelector('[data-sys]').innerHTML=`<p class="q">حلّي النظام الآتي بالتعويض:</p>${sysHTML([Q.eqA,Q.eqB])}`;B.querySelector('[data-steps]').innerHTML='';show()}
  B.innerHTML=`<div data-sys></div><div class="steps" data-steps></div><div class="row" style="margin-top:12px"><button type="button" data-new>نظام جديد</button></div>`;
