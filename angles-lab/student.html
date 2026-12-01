@@ -146,10 +146,13 @@ select{font:16px 'Tajawal',sans-serif;min-height:44px;border-radius:12px;border:
 #ink{position:fixed;inset:0;width:100vw;height:100vh;z-index:15;pointer-events:none}
 #ink.on{pointer-events:auto;touch-action:none;cursor:crosshair}
 #ink.on.er{cursor:cell}
-#penBar{position:fixed;top:10px;inset-inline-end:10px;z-index:25;background:var(--paper);border:2px solid #DCE7F3;border-radius:16px;padding:6px;display:flex;flex-direction:column;gap:6px;box-shadow:0 10px 24px -12px rgba(20,30,60,.45)}
+#penBar{position:fixed;top:10px;inset-inline-end:76px;z-index:25;background:var(--paper);border:2px solid #DCE7F3;border-radius:16px;padding:6px;display:flex;flex-direction:column;gap:6px;box-shadow:0 10px 24px -12px rgba(20,30,60,.45)}
 #penBar button{min-height:40px;min-width:44px;padding:4px 8px;font-size:14px}
 #penBar .sw{width:26px;height:26px;border-radius:50%;display:inline-block;vertical-align:middle;border:2px solid #fff;box-shadow:0 0 0 1px #c9d6e6}
 #penBar [aria-pressed=true]{outline:3px solid var(--line);outline-offset:1px}
+#penScroll{position:fixed;top:0;bottom:0;left:0;width:64px;z-index:24;touch-action:none;cursor:ns-resize;user-select:none;background:linear-gradient(90deg,rgba(58,134,196,.16),rgba(58,134,196,.06));border-inline-start:2px dashed rgba(58,134,196,.45);display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:70px 6px}
+#penScroll span{font:700 12px/1.5 'Tajawal',sans-serif;color:#1F5F8B;text-align:center}
+#penScroll button{min-width:48px;min-height:56px;font-size:20px;padding:0;background:#fff}
 #penGrip{cursor:move;touch-action:none;user-select:none;text-align:center;font:700 13px 'Tajawal',sans-serif;color:var(--muted);background:var(--soft);border-radius:10px;padding:6px 4px;min-height:32px}
 #penBar.moved{inset:auto}
 #penBar .grp{display:grid;grid-template-columns:1fr 1fr;gap:4px}
@@ -353,6 +356,7 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
 </main>
 
 <canvas id="ink" aria-hidden="true"></canvas>
+<div id="penScroll" hidden aria-label="شريط تحريك الصفحة"><button type="button" data-sc="-1" aria-label="للأعلى">▲</button><span>اسحبي هنا<br>لتحريك<br>الصفحة</span><button type="button" data-sc="1" aria-label="للأسفل">▼</button></div>
 <div id="penBar" hidden role="toolbar" aria-label="أدوات القلم">
 <div id="penGrip" title="اسحبي لتحريك الأدوات">⠿ اسحبي</div>
 <div class="grp"><button type="button" data-pm="draw" aria-pressed="true" title="الكتابة">✏️ قلم</button><button type="button" data-pm="move" aria-pressed="false" title="تحريك الصفحة">✋ تحريك</button></div>
@@ -360,6 +364,7 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
 <button type="button" data-pc="#1E8A5A" aria-pressed="false" aria-label="أخضر"><span class="sw" style="background:#1E8A5A"></span></button><button type="button" data-pc="#1E2B45" aria-pressed="false" aria-label="أسود"><span class="sw" style="background:#1E2B45"></span></button></div>
 <div class="grp"><button type="button" data-pw="3" aria-pressed="true">رفيع</button><button type="button" data-pw="7" aria-pressed="false">عريض</button></div>
 <div class="grp"><button type="button" data-pm="erase" aria-pressed="false">ممحاة</button><button type="button" id="penUndo">تراجع</button></div>
+<div class="grp"><button type="button" data-sc="-1">▲ أعلى</button><button type="button" data-sc="1">▼ أسفل</button></div>
 <div class="grp"><button type="button" id="penClear">مسح الكل</button><button type="button" id="penClose">إغلاق</button></div>
 </div>
 <div class="dock"><button type="button" id="openChal">تحدي الصف</button><button type="button" id="openJoin">انضمي للتحدي</button><button type="button" id="openPen">القلم</button><button type="button" id="openCalc">الحاسبة</button><button type="button" id="openWheel">عجلة الأسماء</button></div>
@@ -943,6 +948,14 @@ if(location.hash==='#join')setTimeout(()=>$('openJoin').click(),300);
  g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);
  $('openPen').addEventListener('click',()=>{if(bar.hidden)return;let pos=null;try{pos=JSON.parse(localStorage.getItem('angles-pen-pos')||'null')}catch(e){}if(pos)place(pos[0],pos[1])});
  addEventListener('resize',()=>{if(bar.classList.contains('moved'))place(bar.offsetLeft,bar.offsetTop)})}
+
+{const sc=$('penScroll'),bar=$('penBar');let y0=null,id=null;
+ const step=d=>scrollBy({top:d*innerHeight*.6,behavior:'smooth'});
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(b){e.preventDefault();step(+b.dataset.sc)}});
+ sc.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;id=e.pointerId;sc.setPointerCapture(id);y0=e.clientY});
+ sc.addEventListener('pointermove',e=>{if(e.pointerId!==id||y0==null)return;const dy=e.clientY-y0;y0=e.clientY;scrollBy(0,-dy*2)});
+ const end=e=>{if(e.pointerId===id){y0=null;id=null}};sc.addEventListener('pointerup',end);sc.addEventListener('pointercancel',end);
+ new MutationObserver(()=>{sc.hidden=bar.hidden}).observe(bar,{attributes:true,attributeFilter:['hidden']})}
 
 }
 </script>
