@@ -230,7 +230,7 @@ table.bt{border-collapse:collapse;margin:8px 0;font-size:16px;background:#fff}ta
 
 <section class="band"><div class="wrap">
 <p class="kicker">صفحة ١٦٦</p><h2>مثال ١: حل نظام من معادلتين بالتعويض</h2>
-<div class="box"><div class="exbox"><div><p class="q">استعملي التعويض لحل النظام الآتي:</p><div class="sys" style="margin-top:6px"><span>ص = ٢س + ١</span><span>٣س + ص = −٩</span></div><div class="steps" id="s1"></div></div><div id="fE1"></div></div>
+<div class="box"><div class="exbox"><div><p class="q">استعملي التعويض لحل النظام الآتي:</p><div class="sys" style="margin-top:6px"><span>ص = ٢س + ١</span><span>٣س + ص = −٩</span></div><div class="steps" id="s1"></div></div><div id="fE1" hidden></div></div>
 <p class="tip"><b>إرشادات للدراسة · تحقق من صحة حلك:</b> بعد إيجاد قيم المتغيرين، عوّضي بهما في كلتا المعادلتين لتتحققي من صحة الحل.</p></div>
 </div></section>
 
@@ -486,17 +486,18 @@ $('v1').innerHTML=vHTML(V1);$('v2').innerHTML=vHTML(V2);
 for(const g of ['v1','v2'])$(g).addEventListener('click',e=>{const b=e.target.closest('.flip');if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
 
 /* ===== الأمثلة خطوة خطوة ===== */
-function steps(box,list){const B=$(box);B.innerHTML=list.map(([e,w])=>e==='#'?`<div class="st hd" hidden><span class="e">${w}</span></div>`:`<div class="st" hidden><span class="e">${e}</span><span class="w">${w}</span></div>`).join('')+`<div class="row"><button type="button" class="main" data-n>الخطوة التالية</button><button type="button" data-a>أظهري الحل كاملًا</button></div>`;
+function steps(box,list,done){const B=$(box);B.innerHTML=list.map(([e,w])=>e==='#'?`<div class="st hd" hidden><span class="e">${w}</span></div>`:`<div class="st" hidden><span class="e">${e}</span><span class="w">${w}</span></div>`).join('')+`<div class="row"><button type="button" class="main" data-n>الخطوة التالية</button><button type="button" data-a>أظهري الحل كاملًا</button></div>`;
  const S=[...B.querySelectorAll('.st')];
- B.querySelector('[data-n]').addEventListener('click',()=>{const n=S.find(s=>s.hidden);if(n)n.hidden=false});
- B.querySelector('[data-a]').addEventListener('click',()=>S.forEach(s=>s.hidden=false))}
+ const fin=()=>{if(done&&!S.some(s=>s.hidden))done()};
+ B.querySelector('[data-n]').addEventListener('click',()=>{const n=S.find(s=>s.hidden);if(n)n.hidden=false;fin()});
+ B.querySelector('[data-a]').addEventListener('click',()=>{S.forEach(s=>s.hidden=false);fin()})}
 const r=t=>`<span class="rd">${t}</span>`;
 steps('s1',[['#','<b>الخطوة ١:</b> ص = ٢س + ١ إحدى المعادلتين مكتوبة أساسًا بالنسبة إلى ص.'],
  ['#','<b>الخطوة ٢:</b> عوّضي ٢س + ١ بدلًا من ص في المعادلة الثانية.'],
  [`٣س + ${r('ص')} = −٩`,'المعادلة الثانية'],[`٣س + ${r('٢س + ١')} = −٩`,'عوّضي عن ص بـ ٢س + ١'],['٥س + ١ = −٩','اجمعي الحدود المتشابهة'],['٥س = −١٠','اطرحي (١) من كلا الطرفين'],['س = −٢','اقسمي كلا الطرفين على ٥'],
  ['#','<b>الخطوة ٣:</b> عوّضي −٢ بدلًا من س في أيٍّ من المعادلتين لإيجاد قيمة ص.'],
  [`ص = ٢${r('س')} + ١`,'المعادلة الأولى'],[`= ٢(${r('−٢')}) + ١`,'عوّضي عن س بـ (−٢)'],['= −٣','بسّطي'],
- ['#','إذن الحل هو: <b>(−٢ ، −٣)</b>. وفي التمثيل البياني يتقاطع المستقيمان في هذه النقطة.']]);
+ ['#','إذن الحل هو: <b>(−٢ ، −٣)</b>. وفي التمثيل البياني المجاور يتقاطع المستقيمان في هذه النقطة.']],()=>{$('fE1').hidden=false});
 steps('s2',[['#','<b>الخطوة ١:</b> حلّي المعادلة الأولى بالنسبة للمتغير س؛ لأن معامل س = ١.'],
  ['س + ٢ص = ٦','المعادلة الأولى'],[`س + ٢ص − ${r('٢ص')} = ٦ − ${r('٢ص')}`,'اطرحي ٢ص من كلا الطرفين'],['س = ٦ − ٢ص','بسّطي'],
  ['#','<b>الخطوة ٢:</b> عوّضي عن س بـ (٦ − ٢ص) في المعادلة الثانية لإيجاد قيمة ص.'],
