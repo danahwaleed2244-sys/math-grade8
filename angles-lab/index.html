@@ -569,24 +569,30 @@ steps('s3',[['∠١ ، ∠٢ متكاملتان','فإن مجموع قياسيه
 
 /* exercises */
 const CH3=['متبادلتان داخليًا','متبادلتان خارجيًا','متناظرتان'];
+const TRIES=2;
+const eAnsA=e=>e.p.map(p=>p.c?String(p.c[p.a]).replace(/<[^>]*>/g,''):(p.l||'س =')+' '+AR(p.a)).join(' ، ');
+function lockCard(card,on){card.querySelectorAll('.part input,.part .seg button,[data-act="chk"]').forEach(x=>x.disabled=on)}
 function renderEx(box,list){
  $(box).innerHTML=list.map((e,i)=>`<article class="exc" data-i="${i}"><span class="tag">${e.n}</span>${e.f||''}${e.q?`<p class="q">${e.q}</p>`:''}
  ${e.p.map((p,j)=>`<div class="part" data-j="${j}">${p.c?`${p.l?`<b>${p.l}</b>`:''}<div class="seg">${p.c.map((c,k)=>`<button type="button" data-k="${k}" aria-pressed="false">${c}</button>`).join('')}</div>`:`<div class="row"><label for="${box}-${i}-${j}">${p.l||'س ='}</label><input type="text" id="${box}-${i}-${j}" inputmode="decimal" autocomplete="off"></div>`}</div>`).join('')}
- <div class="row">${e.p.length?'<button type="button" class="main" data-act="chk">تحقّقي</button>':''}<button type="button" data-act="sol">${e.p.length?'الحل':'الإجابة'}</button></div>
+ <div class="row">${e.p.length?`<button type="button" class="main" data-act="chk">تحقّقي</button><button type="button" class="tOnly" data-act="sol">الحل</button><button type="button" class="tOnly" data-act="rst">إعادة</button>`:'<button type="button" data-act="sol">الإجابة</button>'}</div>
  <p class="note" hidden></p><p class="sol" hidden>${e.s}</p></article>`).join('');
  $(box).addEventListener('click',ev=>{const card=ev.target.closest('.exc');if(!card)return;const e=list[+card.dataset.i];
-  const ch=ev.target.closest('.seg button');if(ch){for(const b of ch.parentElement.children)b.setAttribute('aria-pressed',b===ch);return}
-  const act=ev.target.closest('[data-act]');if(!act)return;
-  if(act.dataset.act==='sol'){const s=card.querySelector('.sol');s.hidden=!s.hidden;if(!card.dataset.done&&e.p.length){card.dataset.done=1;tried++;sc()}return}
+  const ch=ev.target.closest('.seg button');if(ch){if(ch.disabled)return;for(const b of ch.parentElement.children)b.setAttribute('aria-pressed',b===ch);return}
+  const act=ev.target.closest('[data-act]');if(!act)return;const fb=card.querySelector('.note'),sol=card.querySelector('.sol');
+  if(act.dataset.act==='sol'){sol.hidden=!sol.hidden;return}
+  if(act.dataset.act==='rst'){delete card.dataset.fin;card.dataset.t=0;lockCard(card,false);card.querySelectorAll('.part input').forEach(x=>x.value='');card.querySelectorAll('.part [aria-pressed]').forEach(x=>x.setAttribute('aria-pressed','false'));fb.hidden=true;sol.hidden=true;card.classList.remove('done-ok');return}
+  if(card.dataset.fin)return;
   let all=true,empty=false;
   e.p.forEach((p,j)=>{const part=card.querySelector(`[data-j="${j}"]`);
    if(p.c){const b=part.querySelector('[aria-pressed=true]');if(!b){empty=true;all=false}else if(+b.dataset.k!==p.a)all=false}
    else{const v=EN(part.querySelector('input').value);if(v===''){empty=true;all=false}else if(Math.abs(Number(v)-p.a)>1e-9)all=false}});
-  const fb=card.querySelector('.note');fb.hidden=false;
+  fb.hidden=false;
   if(empty&&!all){fb.className='note';fb.textContent='أكملي الإجابة أولًا.';return}
-  if(!card.dataset.done){card.dataset.done=1;tried++;if(all)ok++;sc()}
-  fb.className='note '+(all?'ok':'bad');fb.textContent=all?'أحسنتِ! إجابة صحيحة.':'ليست صحيحة بعد. حاولي مرة أخرى، أو اضغطي «الحل».';
-  card.classList.toggle('done-ok',all)});
+  const t=(+card.dataset.t||0)+1;card.dataset.t=t;
+  if(all||t>=TRIES){card.dataset.fin=1;lockCard(card,true);sol.hidden=false;if(!card.dataset.done){card.dataset.done=1;tried++;if(all&&t===1)ok++;sc()}
+   fb.className='note '+(all?'ok':'bad');fb.textContent=all?(t===1?'أحسنتِ! إجابة صحيحة.':'أحسنتِ! صحيحة في المحاولة الثانية.'):'ليست صحيحة. الإجابة الصحيحة: '+eAnsA(e)+'، وتحتها الحل.';card.classList.toggle('done-ok',all);return}
+  fb.className='note bad';fb.textContent='ليست صحيحة. راجعي حلّكِ، بقيت لكِ محاولة واحدة.'});
 }
 renderEx('act',[
  {n:'سؤال ١',q:'افترضي أن قياس كل من الزاويتين ٤ و ٦ يساوي ٦٠°. استعملي العلاقات بين الزوايا التي تعلّمتِها سابقًا لإيجاد قياسات باقي الزوايا المرقّمة.',
@@ -771,12 +777,13 @@ lab();
 
 /* random practice */
 function makeGen(box,GEN){
- $(box).innerHTML=`<h3>أوجدي قيمة س</h3><p class="q"></p><form class="row"><label for="${box}-in">س =</label><input type="text" id="${box}-in" inputmode="numeric" autocomplete="off"><button class="main" type="submit">تحقّقي</button><button type="button" data-s>الحل</button></form><p class="note" hidden></p><button type="button" data-n>سؤال جديد</button>`;
- const B=$(box),Q=B.querySelector('.q'),I=B.querySelector('input'),F=B.querySelector('.note');let xq;
- const nx=()=>{xq={...pick(GEN)(),done:false};Q.textContent=xq.q+' أوجدي قيمة س.';I.value='';F.hidden=true};
- B.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const v=EN(I.value);if(v==='')return;const r=Number(v)===xq.a;F.hidden=false;
-  if(!xq.done){tried++;if(r)ok++;xq.done=true;sc()}F.className='note '+(r?'ok':'bad');F.textContent=r?'أحسنتِ! '+xq.w:'حاولي مرة أخرى، أو اضغطي «الحل».'});
- B.querySelector('[data-s]').addEventListener('click',()=>{F.hidden=false;F.className='note';F.textContent=xq.w;if(!xq.done){tried++;xq.done=true;sc()}});
+ $(box).innerHTML=`<h3>أوجدي قيمة س</h3><p class="q"></p><form class="row"><label for="${box}-in">س =</label><input type="text" id="${box}-in" inputmode="numeric" autocomplete="off"><button class="main" type="submit">تحقّقي</button><button type="button" class="tOnly" data-s>الحل</button></form><p class="note" hidden></p><button type="button" data-n>سؤال جديد</button>`;
+ const B=$(box),Q=B.querySelector('.q'),I=B.querySelector('input'),S=B.querySelector('[type=submit]'),F=B.querySelector('.note');let xq;
+ const nx=()=>{xq={...pick(GEN)(),done:false,t:0};Q.textContent=xq.q+' أوجدي قيمة س.';I.value='';F.hidden=true;I.disabled=S.disabled=false};
+ B.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(xq.done)return;const v=EN(I.value);F.hidden=false;if(v===''){F.className='note';F.textContent='أكملي الإجابة أولًا.';return}const r=Number(v)===xq.a;xq.t++;
+  if(r||xq.t>=TRIES){xq.done=true;I.disabled=S.disabled=true;tried++;if(r&&xq.t===1)ok++;sc();F.className='note '+(r?'ok':'bad');F.textContent=(r?'أحسنتِ! ':`ليست صحيحة. الإجابة الصحيحة: س = ${AR(xq.a)}. `)+xq.w;return}
+  F.className='note bad';F.textContent='ليست صحيحة. راجعي حلّكِ، بقيت لكِ محاولة واحدة.'});
+ B.querySelector('[data-s]').addEventListener('click',()=>{F.hidden=false;F.className='note';F.textContent=xq.w});
  B.querySelector('[data-n]').addEventListener('click',nx);nx();
 }
 makeGen('gen1',[
@@ -792,10 +799,11 @@ makeGen('gen2',[
 const CK=['corr','ai','ae'];let cq=null;
 $('cBtns').innerHTML=CK.map(k=>`<button type="button" data-k="${k}">${MODES[k].n}</button>`).join('');
 function newC(){const k=pick(CK),pr=pick(MODES[k].p);let th=rnd(55,125);if(th>80&&th<100)th+=20;
- drawLab($('cSvg'),th,0,{[pr[0]]:COLORS[0],[pr[1]]:COLORS[0]});cq={k,done:false};
+ drawLab($('cSvg'),th,0,{[pr[0]]:COLORS[0],[pr[1]]:COLORS[0]});cq={k,done:false,t:0};$('cBtns').querySelectorAll('button').forEach(x=>{x.disabled=false;x.classList.remove('badc')});
  $('cQ').textContent=`المستقيمان متوازيان. ما نوع الزاويتين ∠${AR(pr[0])} و ∠${AR(pr[1])}؟`;$('cFb').hidden=true}
-$('cBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cq)return;const fb=$('cFb'),r=b.dataset.k===cq.k;fb.hidden=false;
- if(!cq.done){tried++;if(r)ok++;cq.done=true;sc()}fb.className='note '+(r?'ok':'bad');fb.textContent=r?'أحسنتِ! إجابة صحيحة.':`ليست صحيحة. الإجابة: ${MODES[cq.k].n}.`});
+$('cBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cq||cq.done||b.disabled)return;const fb=$('cFb'),r=b.dataset.k===cq.k;fb.hidden=false;cq.t++;
+ if(r||cq.t>=TRIES){cq.done=true;$('cBtns').querySelectorAll('button').forEach(x=>x.disabled=true);tried++;if(r&&cq.t===1)ok++;sc();fb.className='note '+(r?'ok':'bad');fb.textContent=r?'أحسنتِ! إجابة صحيحة.':`ليست صحيحة. الإجابة: ${MODES[cq.k].n}.`;return}
+ b.disabled=true;fb.className='note bad';fb.textContent='ليست صحيحة. بقيت لكِ محاولة واحدة.'});
 $('cNext').addEventListener('click',newC);newC();
 /* tools: calculator */
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
