@@ -360,7 +360,7 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 </div></section>
 </main>
 
-<div id="wb" class="tOnly" hidden aria-label="السبورة">
+<div id="wb" hidden aria-label="السبورة">
 <div class="wbBar">
 <button type="button" data-t="pen" aria-pressed="true">✏️ قلم</button><button type="button" data-t="hl" aria-pressed="false">🖍️ تظليل</button><button type="button" data-t="er" aria-pressed="false">ممحاة</button>
 <span class="sep"></span>
@@ -396,7 +396,7 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 <div class="grp"><button type="button" data-sc="-1" aria-label="للأعلى">▲</button><button type="button" data-sc="1" aria-label="للأسفل">▼</button></div>
 <div class="grp"><button type="button" id="penClear">مسح الكل</button><button type="button" id="penClose" aria-label="إغلاق القلم">✕</button></div>
 </div>
-<div class="dock"><button type="button" id="openChal">تحدي الصف</button><button type="button" id="openJoin">انضمي للتحدي</button><button type="button" id="openPen">القلم</button><button type="button" id="openCalc">الحاسبة</button><button type="button" id="openWheel">عجلة الأسماء</button><button type="button" id="openWB" class="tOnly" aria-pressed="false">السبورة</button></div>
+<div class="dock"><button type="button" id="openChal">تحدي الصف</button><button type="button" id="openJoin">انضمي للتحدي</button><button type="button" id="openPen">القلم</button><button type="button" id="openCalc">الحاسبة</button><button type="button" id="openWheel">عجلة الأسماء</button><button type="button" id="openWB" aria-pressed="false">السبورة</button></div>
 <dialog id="hwRes" style="max-width:min(96vw,980px)"><div class="dlg">
 <header><h3 id="hwResTitle">نتائج الواجب</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
 <p class="idea" id="hwResInfo" style="margin:0">جارٍ الاتصال…</p>
@@ -584,19 +584,23 @@ const ansTxt=q=>q.c?strip(q.c[q.a]):(q.l?q.l+' ':'')+(q.time?tm(q.a):AR(q.a));
 const vTxt=(q,v)=>q.c?strip(q.c[+v]||'—'):AR(v);
 const cardTop=e=>`${e.f||''}${e.q?`<p class="q">${e.q}</p>`:''}${e.sys?sysHTML(e.sys):''}`;
 document.addEventListener('click',ev=>{const ch=ev.target.closest('.parts .seg button');if(!ch||ch.disabled)return;for(const b of ch.parentElement.children)b.setAttribute('aria-pressed',b===ch)});
+const TRIES=2;
+function lockCard(card,on){card.querySelectorAll('.parts input,.parts button,[data-act="chk"]').forEach(x=>x.disabled=on)}
 function renderEx(box,list){
  $(box).innerHTML=list.map((e,i)=>`<article class="exc ${e.cls||''}" data-i="${i}"><span class="tag">${e.n}${e.pg?` · صفحة ${e.pg}`:''}</span>${cardTop(e)}${e.p.length?partsHTML(box+'-'+i,e.p):''}
- <div class="row">${e.p.length?'<button type="button" class="main" data-act="chk">تحقّقي</button>':''}<button type="button" data-act="sol">${e.p.length?'الحل':'الإجابة'}</button></div>
+ <div class="row">${e.p.length?`<button type="button" class="main" data-act="chk">تحقّقي</button><button type="button" class="tOnly" data-act="sol">الحل</button><button type="button" class="tOnly" data-act="rst">إعادة</button>`:'<button type="button" data-act="sol">الإجابة</button>'}</div>
  <p class="note" hidden></p><p class="sol" hidden>${e.s}</p></article>`).join('');
  $(box).addEventListener('click',ev=>{const card=ev.target.closest('.exc');if(!card)return;const e=list[+card.dataset.i];
-  const act=ev.target.closest('[data-act]');if(!act)return;
-  if(act.dataset.act==='sol'){const s=card.querySelector('.sol');s.hidden=!s.hidden;if(!card.dataset.done&&e.p.length){card.dataset.done=1;tried++;sc()}return}
-  const v=e.p.map((q,j)=>valOf(card,j,q)),empty=v.some(x=>x===''),all=e.p.every((q,j)=>isRight(q,v[j]));
-  const fb=card.querySelector('.note');fb.hidden=false;
+  const act=ev.target.closest('[data-act]');if(!act)return;const fb=card.querySelector('.note'),sol=card.querySelector('.sol');
+  if(act.dataset.act==='sol'){sol.hidden=!sol.hidden;return}
+  if(act.dataset.act==='rst'){delete card.dataset.fin;card.dataset.t=0;lockCard(card,false);card.querySelectorAll('.parts input').forEach(x=>x.value='');card.querySelectorAll('.parts [aria-pressed]').forEach(x=>x.setAttribute('aria-pressed','false'));fb.hidden=true;sol.hidden=true;card.classList.remove('done-ok');return}
+  if(card.dataset.fin)return;
+  const v=e.p.map((q,j)=>valOf(card,j,q)),empty=v.some(x=>x===''),all=e.p.every((q,j)=>isRight(q,v[j]));fb.hidden=false;
   if(empty&&!all){fb.className='note';fb.textContent='أكملي الإجابة أولًا.';return}
-  if(!card.dataset.done){card.dataset.done=1;tried++;if(all)ok++;sc()}
-  fb.className='note '+(all?'ok':'bad');fb.textContent=all?'أحسنتِ! إجابة صحيحة.':'ليست صحيحة بعد. حاولي مرة أخرى، أو اضغطي «الحل».';
-  card.classList.toggle('done-ok',all)});
+  const t=(+card.dataset.t||0)+1;card.dataset.t=t;
+  if(all||t>=TRIES){card.dataset.fin=1;lockCard(card,true);sol.hidden=false;if(!card.dataset.done){card.dataset.done=1;tried++;if(all&&t===1)ok++;sc()}
+   fb.className='note '+(all?'ok':'bad');fb.textContent=all?(t===1?'أحسنتِ! إجابة صحيحة.':'أحسنتِ! صحيحة في المحاولة الثانية.'):'ليست صحيحة. الإجابة الصحيحة: '+eAns(e)+'، وتحتها الحل.';card.classList.toggle('done-ok',all);return}
+  fb.className='note bad';fb.textContent='ليست صحيحة. راجعي حلّكِ، بقيت لكِ محاولة واحدة.'});
 }
 renderEx('act',[{n:'لماذا؟ · مزرعتا التمور',pg:'١٦٦',q:'متى يتساوى الإنتاج السنوي للمزرعتين؟ وكم يكون إنتاج كلٍّ منهما عندئذٍ؟',p:[{l:'بعد كم سنة؟',a:4},{l:'الإنتاج (بالأطنان) =',a:4}],
  s:'يتناقص إنتاج مزرعة ناصر ٣ أطنان كل سنة (من ١٦ إلى ١٣)، وإنتاج مزرعة محمد ٤ أطنان كل سنة (من ٢٠ إلى ١٦). إذا كانت س عدد السنوات بعد تلك السنة، و ص الإنتاج: ص = ١٦ − ٣س ، ص = ٢٠ − ٤س. نعوّض: ١٦ − ٣س = ٢٠ − ٤س ← س = ٤، ثم ص = ١٦ − ٣(٤) = ٤. إذن بعد ٤ سنوات يكون إنتاج كلٍّ منهما ٤ أطنان.'}]);
@@ -715,13 +719,17 @@ function gen2(){for(;;){const t=rnd(0,2),a=pick([2,3,-2,-3,4]),b=rnd(-6,6),k=pic
  const dl=t===1?pick([1,2,3,-1,-2]):0,rhs=k*b+dl,L=expr([[-k*a,'س'],[k,'ص']]);
  return{sys:['ص = '+E,L+' = '+AR(rhs)],t,w:`عوّضي عن ص بـ (${E}) في الثانية: ${expr([[-k*a,'س']])} + ${k<0?'('+AR(k)+')':AR(k)}(${E}) = ${AR(rhs)} ← ${AR(k*b)} = ${AR(rhs)} ${t===1?'جملة خطأ، إذن لا يوجد حل.':'متطابقة، إذن يوجد عدد لا نهائي من الحلول.'}`}}}
 function makeGen(box,G,two){const B=$(box);
- B.innerHTML=`<h3>${two?'حلّي النظام بالتعويض':'ما عدد حلول النظام؟'}</h3><div data-q></div>${two?`<form class="row"><span class="parts pair"><span class="pp">الحل:</span><span class="pb">(</span><input type="text" id="${box}-x" inputmode="decimal" autocomplete="off" aria-label="س" placeholder="س"><span class="pb">،</span><input type="text" id="${box}-y" inputmode="decimal" autocomplete="off" aria-label="ص" placeholder="ص"><span class="pb">)</span></span><button class="main" type="submit">تحقّقي</button><button type="button" data-s>الحل</button></form>`:`<div class="seg" data-c>${TYPES.map((t,i)=>`<button type="button" data-k="${i}">${t}</button>`).join('')}</div><div class="row"><button type="button" data-s>الحل</button></div>`}<p class="note" hidden></p><button type="button" data-n>سؤال جديد</button>`;
+ B.innerHTML=`<h3>${two?'حلّي النظام بالتعويض':'ما عدد حلول النظام؟'}</h3><div data-q></div>${two?`<form class="row"><span class="parts pair"><span class="pp">الحل:</span><span class="pb">(</span><input type="text" id="${box}-x" inputmode="decimal" autocomplete="off" aria-label="س" placeholder="س"><span class="pb">،</span><input type="text" id="${box}-y" inputmode="decimal" autocomplete="off" aria-label="ص" placeholder="ص"><span class="pb">)</span></span><button class="main" type="submit">تحقّقي</button><button type="button" class="tOnly" data-s>الحل</button></form>`:`<div class="seg" data-c>${TYPES.map((t,i)=>`<button type="button" data-k="${i}">${t}</button>`).join('')}</div><div class="row"><button type="button" class="tOnly" data-s>الحل</button></div>`}<p class="note" hidden></p><button type="button" data-n>سؤال جديد</button>`;
  const F=B.querySelector('.note');let xq;
- const nx=()=>{xq=Object.assign(G(),{done:false});B.querySelector('[data-q]').innerHTML=sysHTML(xq.sys);if(two){$(box+'-x').value='';$(box+'-y').value=''}F.hidden=true};
- const res=r=>{F.hidden=false;if(!xq.done){tried++;if(r)ok++;xq.done=true;sc()}F.className='note '+(r?'ok':'bad');F.textContent=r?'أحسنتِ! '+xq.w:'حاولي مرة أخرى، أو اضغطي «الحل».'};
- if(two)B.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const X=EN($(box+'-x').value),Y=EN($(box+'-y').value);if(X===''||Y==='')return;res(Number(X)===xq.x&&Number(Y)===xq.y)});
- else B.querySelector('[data-c]').addEventListener('click',e=>{const b=e.target.closest('button');if(b)res(+b.dataset.k===xq.t)});
- B.querySelector('[data-s]').addEventListener('click',()=>{F.hidden=false;F.className='note';F.textContent=xq.w;if(!xq.done){tried++;xq.done=true;sc()}});
+ const lock=on=>B.querySelectorAll('form input,form [type=submit],[data-c] button').forEach(x=>x.disabled=on);
+ const nx=()=>{{const g=G();xq=Object.assign(g,{t0:g.t,done:false,t:0})}B.querySelector('[data-q]').innerHTML=sysHTML(xq.sys);if(two){$(box+'-x').value='';$(box+'-y').value=''}F.hidden=true;lock(false)};
+ const ansG=()=>two?pairTxt(xq.x,xq.y):TYPES[xq.t0];
+ const res=r=>{if(xq.done)return;F.hidden=false;xq.t++;
+  if(r||xq.t>=TRIES){xq.done=true;lock(true);tried++;if(r&&xq.t===1)ok++;sc();F.className='note '+(r?'ok':'bad');F.textContent=(r?'أحسنتِ! ':'ليست صحيحة. الإجابة الصحيحة: '+ansG()+'. ')+xq.w;return}
+  F.className='note bad';F.textContent='ليست صحيحة. راجعي حلّكِ، بقيت لكِ محاولة واحدة.'};
+ if(two)B.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const X=EN($(box+'-x').value),Y=EN($(box+'-y').value);if(X===''||Y===''){F.hidden=false;F.className='note';F.textContent='أكملي الإجابة أولًا.';return}res(Number(X)===xq.x&&Number(Y)===xq.y)});
+ else B.querySelector('[data-c]').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)res(+b.dataset.k===xq.t0)});
+ B.querySelector('[data-s]').addEventListener('click',()=>{F.hidden=false;F.className='note';F.textContent=xq.w});
  B.querySelector('[data-n]').addEventListener('click',nx);nx()}
 makeGen('gen1',gen1,true);makeGen('gen2',gen2,false);
 
