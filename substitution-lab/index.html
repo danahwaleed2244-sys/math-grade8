@@ -223,6 +223,13 @@ body.kpOpen footer{padding-bottom:420px}
 #wbCv{flex:1;width:100%;min-height:0;touch-action:none;display:block;cursor:crosshair}
 body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(min(560px,46vw) + 14px)}
 @media(max-width:700px){#wb{width:auto;right:8px}body.wbL,body.wbR{padding:0}}
+
+#wb.free{right:auto;bottom:auto}
+#wb.big{left:8px!important;right:8px!important;top:8px!important;bottom:72px!important;width:auto!important;height:auto!important}
+.wbGrip{cursor:move;touch-action:none;background:#fff!important;font-weight:800}
+.wbRs{position:absolute;right:2px;bottom:0;width:30px;height:30px;display:grid;place-items:center;color:#8A9BB3;font-size:18px;cursor:nwse-resize;touch-action:none;user-select:none;-webkit-user-select:none}
+#wb{position:fixed}
+#wb .wbBar button{touch-action:manipulation}
 </style>
 </head>
 <body>
@@ -362,6 +369,7 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 
 <div id="wb" hidden aria-label="السبورة">
 <div class="wbBar">
+<button type="button" class="wbGrip" data-nopen aria-label="اسحبي لتحريك السبورة">⠿ تحريك</button>
 <button type="button" data-t="pen" aria-pressed="true">✏️ قلم</button><button type="button" data-t="hl" aria-pressed="false">🖍️ تظليل</button><button type="button" data-t="er" aria-pressed="false">ممحاة</button>
 <span class="sep"></span>
 <button type="button" class="sw" data-c="#1E2B45" aria-label="أسود" aria-pressed="true" style="background:#1E2B45"></button><button type="button" class="sw" data-c="#2F6FB3" aria-label="أزرق" aria-pressed="false" style="background:#2F6FB3"></button><button type="button" class="sw" data-c="#E2574C" aria-label="أحمر" aria-pressed="false" style="background:#E2574C"></button><button type="button" class="sw" data-c="#1F9D6B" aria-label="أخضر" aria-pressed="false" style="background:#1F9D6B"></button>
@@ -376,6 +384,7 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 <button type="button" data-a="side" aria-label="نقل السبورة للجهة الأخرى">⇄</button><button type="button" data-a="big">تكبير</button><button type="button" data-a="close" aria-label="إغلاق السبورة">✕</button>
 </div>
 <canvas id="wbCv"></canvas>
+<div class="wbRs" aria-label="اسحبي لتغيير حجم السبورة">◢</div>
 </div>
 <div id="kp" hidden role="group" aria-label="لوحة الأرقام">
 <button type="button" data-kp="٧">٧</button><button type="button" data-kp="٨">٨</button><button type="button" data-kp="٩">٩</button><button type="button" class="op" data-kp="del" aria-label="حذف">⌫</button>
@@ -1080,14 +1089,36 @@ if(location.hash==='#join')setTimeout(()=>$('openJoin').click(),300);
   if(a==='prev'&&pg>0){pg--;full();save()}
   if(a==='next'&&pg<pages.length-1){pg++;full();save()}
   if(a==='big'){W.classList.toggle('big');b.textContent=W.classList.contains('big')?'تصغير':'تكبير';side();requestAnimationFrame(size)}
-  if(a==='side'){W.classList.toggle('right');side();requestAnimationFrame(size)}
+  if(a==='side'){if(!b.dataset.wasFree)W.classList.toggle('right');delete b.dataset.wasFree;side();requestAnimationFrame(size)}
   if(a==='close')openWB(false)});
- function side(){const R=W.classList.contains('right'),o=!W.hidden&&!W.classList.contains('big');document.body.classList.toggle('wbL',o&&!R);document.body.classList.toggle('wbR',o&&R)}
+ function side(){const R=W.classList.contains('right'),o=!W.hidden&&!W.classList.contains('big')&&!W.classList.contains('free');document.body.classList.toggle('wbL',o&&!R);document.body.classList.toggle('wbR',o&&R)}
  function openWB(v){W.hidden=!v;$('openWB').setAttribute('aria-pressed',v);$('openWB').textContent=v?'إغلاق السبورة':'السبورة';side();if(v)requestAnimationFrame(size)}
  $('openWB').addEventListener('click',()=>openWB(W.hidden));
- addEventListener('resize',()=>{if(!W.hidden)size()});
+ addEventListener('resize',()=>{if(!W.hidden)size()});addEventListener('wb-resize',()=>{if(!W.hidden)size()});
  mark('[data-bg]',bar.querySelector(`[data-bg="${bg}"]`));
  addEventListener('keydown',e=>{if(W.hidden||e.target.closest('input,textarea'))return;if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();S().pop();full();save()}})}
+
+/* ===== قلم الآيباد يضغط الأزرار =====
+   أحيانًا لا يحوّل الآيباد لمسة القلم على زر إلى ضغطة، فنضغط الزر بأنفسنا عند رفع القلم. */
+{let pd=null,sup=0;
+ document.addEventListener('pointerdown',e=>{if(e.pointerType!=='pen'){pd=null;return}const b=e.target.closest&&e.target.closest('button');pd=b?{b,x:e.clientX,y:e.clientY}:null},true);
+ document.addEventListener('pointerup',e=>{if(e.pointerType!=='pen'||!pd)return;const{b,x,y}=pd;pd=null;if(b.disabled||b.dataset.nopen!==undefined||Math.hypot(e.clientX-x,e.clientY-y)>14)return;
+  const t=document.elementFromPoint(e.clientX,e.clientY);if(!t||t.closest('button')!==b)return;sup=Date.now();b.click()},true);
+ document.addEventListener('click',e=>{if(sup&&e.isTrusted&&Date.now()-sup<600){e.preventDefault();e.stopImmediatePropagation();sup=0}},true)}
+
+/* السبورة: تحريك بالمقبض وتغيير الحجم من الزاوية */
+{const W=$('wb'),KP='subst-wb-pos';
+ const fix=()=>{W.classList.add('free');document.body.classList.remove('wbL','wbR')};
+ const keep=()=>{try{localStorage.setItem(KP,JSON.stringify([W.style.left,W.style.top,W.style.width,W.style.height]))}catch(e){}};
+ function drag(h,mv){h.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const r=W.getBoundingClientRect(),sx=e.clientX,sy=e.clientY;
+   if(!W.classList.contains('free')){W.style.left=r.left+'px';W.style.top=r.top+'px';W.style.width=r.width+'px';W.style.height=r.height+'px';fix()}
+   W.classList.remove('big');try{h.setPointerCapture(e.pointerId)}catch(_){}
+   const m=ev=>{mv(r,ev.clientX-sx,ev.clientY-sy);window.dispatchEvent(new Event('wb-resize'))},u=()=>{h.removeEventListener('pointermove',m);h.removeEventListener('pointerup',u);h.removeEventListener('pointercancel',u);keep()};
+   h.addEventListener('pointermove',m);h.addEventListener('pointerup',u);h.addEventListener('pointercancel',u)})}
+ drag(W.querySelector('.wbGrip'),(r,dx,dy)=>{const h=Math.min(r.height,innerHeight-16);W.style.height=h+'px';W.style.left=Math.min(Math.max(0,r.left+dx),innerWidth-120)+'px';W.style.top=Math.min(Math.max(0,r.top+dy),innerHeight-h-8)+'px'});
+ drag(W.querySelector('.wbRs'),(r,dx,dy)=>{W.style.width=Math.min(Math.max(300,r.width+dx),innerWidth-r.left-8)+'px';W.style.height=Math.min(Math.max(240,r.height+dy),innerHeight-r.top-8)+'px'});
+ try{const p=JSON.parse(localStorage.getItem(KP)||'null');if(p&&p[0]){[W.style.left,W.style.top,W.style.width,W.style.height]=p;W.classList.add('free')}}catch(e){}
+ W.querySelector('[data-a="side"]').addEventListener('click',e=>{if(W.classList.contains('free')){e.currentTarget.dataset.wasFree=1;W.classList.remove('free');W.style.left=W.style.top=W.style.width=W.style.height='';try{localStorage.removeItem(KP)}catch(e){}}},true)}
 
 }
 </script>

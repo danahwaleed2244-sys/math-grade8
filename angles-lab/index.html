@@ -186,6 +186,18 @@ details summary{cursor:pointer;font-weight:700;min-height:32px}
 #wbCv{flex:1;width:100%;min-height:0;touch-action:none;display:block;cursor:crosshair}
 body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(min(560px,46vw) + 14px)}
 @media(max-width:700px){#wb{width:auto;right:8px}body.wbL,body.wbR{padding:0}}
+.parts{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}.parts .part.c{flex-basis:100%}
+.parts input[type=text]{width:100px}
+.parts .seg button{text-align:start}
+.parts.pair{gap:6px;align-items:center}.parts.pair .pb{font:800 30px 'Cairo',sans-serif;color:var(--ink)}.parts.pair .pp{font-weight:700;margin-inline-end:4px}
+.parts.pair input[type=text]{width:84px}.parts.pair input::placeholder{color:#B5C3D6;font-weight:700}
+
+#wb.free{right:auto;bottom:auto}
+#wb.big{left:8px!important;right:8px!important;top:8px!important;bottom:72px!important;width:auto!important;height:auto!important}
+.wbGrip{cursor:move;touch-action:none;background:#fff!important;font-weight:800}
+.wbRs{position:absolute;right:2px;bottom:0;width:30px;height:30px;display:grid;place-items:center;color:#8A9BB3;font-size:18px;cursor:nwse-resize;touch-action:none;user-select:none;-webkit-user-select:none}
+#wb{position:fixed}
+#wb .wbBar button{touch-action:manipulation}
 </style>
 </head>
 <body>
@@ -251,7 +263,7 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 </div></section>
 
 <section class="band"><div class="wrap">
-<h2>واجب الحصة الأولى: تأكّد وتدرّب</h2>
+<h2>واجباتي · الحصة الأولى: تأكّد وتدرّب</h2>
 <p class="tOnly" style="margin:6px 0 10px"><button type="button" class="main" id="hwOpenRes">نتائج الطالبات وأخطاؤهن</button></p>
 <div class="box key" id="hwStart"><p><b>١٢ سؤالًا</b> من تأكّد (١–٤) وتدرّب (١٠–١٧). أوجدي قيمة س في كل شكل، ثم اضغطي «سلّمي الواجب» في الأسفل لتظهر نتيجتكِ وشهادتكِ.</p>
 <div class="row" style="margin-top:10px"><label for="hwName"><b>اسمكِ:</b></label><select id="hwName" style="max-width:260px"></select><input type="text" id="hwOther" maxlength="30" placeholder="اكتبي اسمكِ" hidden style="width:220px;text-align:start"></div></div>
@@ -339,14 +351,9 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 </div></section>
 
 <section class="band"><div class="wrap">
-<h2>تأكّد</h2>
-<p class="idea">المثال ٣: صنّفي أزواج الزوايا الآتية إلى متبادلة داخليًا، أو متبادلة خارجيًا، أو متناظرة.</p>
-<div class="ex" id="ta2"></div>
-</div></section>
-
-<section class="band"><div class="wrap">
-<h2>تدرّب وحلّ المسائل</h2>
-<div class="ex" id="td2"></div>
+<h2>واجباتي · الحصة الثانية: تأكّد وتدرّب</h2>
+<p class="idea">في أسئلة التصنيف: صنّفي أزواج الزوايا إلى متبادلة داخليًا، أو متبادلة خارجيًا، أو متناظرة.</p>
+<div id="hwSec2"></div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -377,6 +384,7 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 
 <div id="wb" hidden aria-label="السبورة">
 <div class="wbBar">
+<button type="button" class="wbGrip" data-nopen aria-label="اسحبي لتحريك السبورة">⠿ تحريك</button>
 <button type="button" data-t="pen" aria-pressed="true">✏️ قلم</button><button type="button" data-t="hl" aria-pressed="false">🖍️ تظليل</button><button type="button" data-t="er" aria-pressed="false">ممحاة</button>
 <span class="sep"></span>
 <button type="button" class="sw" data-c="#1E2B45" aria-label="أسود" aria-pressed="true" style="background:#1E2B45"></button><button type="button" class="sw" data-c="#2F6FB3" aria-label="أزرق" aria-pressed="false" style="background:#2F6FB3"></button><button type="button" class="sw" data-c="#E2574C" aria-label="أحمر" aria-pressed="false" style="background:#E2574C"></button><button type="button" class="sw" data-c="#1F9D6B" aria-label="أخضر" aria-pressed="false" style="background:#1F9D6B"></button>
@@ -391,6 +399,7 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 <button type="button" data-a="side" aria-label="نقل السبورة للجهة الأخرى">⇄</button><button type="button" data-a="big">تكبير</button><button type="button" data-a="close" aria-label="إغلاق السبورة">✕</button>
 </div>
 <canvas id="wbCv"></canvas>
+<div class="wbRs" aria-label="اسحبي لتغيير حجم السبورة">◢</div>
 </div>
 <div id="inkBox" aria-hidden="true"><canvas id="ink"></canvas></div>
 
@@ -412,6 +421,13 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 <div id="hwResSum"></div>
 <div class="scroll"><table id="hwResTab" style="width:100%;border-collapse:collapse;font-size:15px"></table></div>
 <div class="row"><button type="button" id="hwResCopy">نسخ النتائج</button><button type="button" id="hwResClear">مسح القائمة من هذا الجهاز</button></div>
+</div></dialog>
+<dialog id="hwResG" style="max-width:min(96vw,980px)"><div class="dlg">
+<header><h3 id="hwResTitleG">نتائج واجب الحصة الثانية</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
+<p class="idea" id="hwResInfoG" style="margin:0">جارٍ الاتصال…</p>
+<div id="hwResSumG"></div>
+<div class="scroll"><table id="hwResTabG" style="width:100%;border-collapse:collapse;font-size:15px"></table></div>
+<div class="row"><button type="button" id="hwResCopyG">نسخ النتائج</button><button type="button" id="hwResClearG">مسح القائمة من هذا الجهاز</button></div>
 </div></dialog>
 <dialog id="calc"><div class="dlg">
 <header><h3>الحاسبة</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
@@ -664,16 +680,16 @@ const f2628=fig([['L',160,100,0],['L',110,100,135],['L',220,100,135],
  ['W',220,100,0,135,'٦',22],['W',220,100,135,180,'٢',34],['W',220,100,180,315,'١',22],['W',220,100,315,360,'٥',34],
  ['T',50,24,'ب'],['T',160,24,'أ'],['T',300,90,'جـ']]);
 const cls=(n,f,q,a,s)=>({n,f,q,p:[{c:CH3,a}],s});
-renderEx('ta2',[
+const TA2=[
  cls('٥',f58,'∠٤ و ∠٨',1,'∠٤ و∠٨ خارجيتان، في جهتين مختلفتين من القاطع، وغير متجاورتين.'),
  cls('٦',f58,'∠٥ و ∠٧',2,'∠٥ و∠٧ في جهة واحدة من القاطع، ∠٧ داخلية و∠٥ خارجية، وغير متجاورتين.'),
  cls('٧',f58,'∠٣ و ∠٧',0,'∠٣ و∠٧ داخليتان، في جهتين مختلفتين من القاطع، وغير متجاورتين.'),
  cls('٨',f58,'∠٦ و ∠٨',2,'∠٦ و∠٨ في جهة واحدة من القاطع، ∠٦ داخلية و∠٨ خارجية، وغير متجاورتين.'),
  {n:'٩ · سلالم',f:fig([['L',120,110,90],['L',220,110,90],['L',170,110,40,1],['W',120,152,220,270,'٣',34],['W',120,152,270,400,'٢',30],['W',220,68,270,400,'١',30],['T',108,212,'م'],['T',208,212,'ن']],220),
   q:'بالرجوع إلى صورة السلم، المستقيم م يوازي المستقيم ن. صنّفي العلاقة بين الزاويتين ∠١ و ∠٢، وإذا كان ق∠٣ = ٤٠° فأوجدي ق∠١ ، ق∠٢.',p:[{l:'العلاقة بين ∠١ و ∠٢',c:CH3,a:2},{l:'ق∠١ =',a:140},{l:'ق∠٢ =',a:140}],
-  s:'∠١ و∠٢ متناظرتان. ∠٢ و∠٣ متجاورتان على مستقيم فهما متكاملتان: ق∠٢ = ١٨٠ − ٤٠ = ١٤٠°. وبما أن م ∥ ن فالمتناظرتان متطابقتان: ق∠١ = ١٤٠°.'}]);
+  s:'∠١ و∠٢ متناظرتان. ∠٢ و∠٣ متجاورتان على مستقيم فهما متكاملتان: ق∠٢ = ١٨٠ − ٤٠ = ١٤٠°. وبما أن م ∥ ن فالمتناظرتان متطابقتان: ق∠١ = ١٤٠°.'}];
 const p25=X(160,70,160,160,105,115),q25=X(160,140,160,160,105,115);
-renderEx('td2',[
+const TD2=[
  cls('١٨',f1821,'صنّفي ∠٢ و ∠٤.',2,'المستقيم الأفقي هو القاطع. ∠٢ و∠٤ فوقه، ∠٢ داخلية و∠٤ خارجية، وغير متجاورتين.'),
  cls('١٩',f1821,'صنّفي ∠٣ و ∠٦.',0,'∠٣ و∠٦ داخليتان (بين المستقيمين المائلين)، في جهتين مختلفتين من القاطع.'),
  cls('٢٠',f1821,'صنّفي ∠١ و ∠٣.',2,'∠١ و∠٣ فوق القاطع، ∠١ خارجية و∠٣ داخلية، وغير متجاورتين.'),
@@ -688,7 +704,7 @@ renderEx('td2',[
   q:'الزاويتان ∠٣ و ∠٤ متبادلتان داخليًا، ق∠٣ = ٢س° و ق∠٤ = ٨٠°. ما قيمة س؟',p:[{a:40}],s:'المتبادلتان داخليًا متطابقتان: ٢س = ٨٠، إذن س = ٤٠.'},
  {n:'٢٦',f:f2628,q:'أوجدي ق∠٤، إذا كان ق∠٥ = ٤٣°، وفسّري إجابتك.',p:[{l:'ق∠٤ =',a:43}],s:'∠٤ و∠٥ متناظرتان فهما متطابقتان: ق∠٤ = ٤٣°.'},
  {n:'٢٧',f:f2628,q:'أوجدي ق∠١، إذا كان ق∠٣ = ١٣٥°.',p:[{l:'ق∠١ =',a:135}],s:'∠١ و∠٣ متبادلتان داخليًا فهما متطابقتان: ق∠١ = ١٣٥°.'},
- {n:'٢٨',f:f2628,q:'أوجدي ق∠٦، إذا كان ق∠٨ = ١٢٦°.',p:[{l:'ق∠٦ =',a:126}],s:'∠٦ و∠٨ متبادلتان خارجيًا فهما متطابقتان: ق∠٦ = ١٢٦°.'}]);
+ {n:'٢٨',f:f2628,q:'أوجدي ق∠٦، إذا كان ق∠٨ = ١٢٦°.',p:[{l:'ق∠٦ =',a:126}],s:'∠٦ و∠٨ متبادلتان خارجيًا فهما متطابقتان: ق∠٦ = ١٢٦°.'}];
 renderEx('hot',[
  {n:'٢٩ · تبرير',q:'إذا كان القاطع عموديًا على أحد المستقيمين المتوازيين، فهل يكون (دائمًا، أو أحيانًا، أو لا يكون أبدًا) عموديًا على المستقيم الآخر؟ بَرّري إجابتك.',p:[{c:['دائمًا','أحيانًا','لا يكون أبدًا'],a:0}],
   s:'دائمًا: الزاوية عند المستقيم الأول ٩٠°، والزاوية المناظرة لها عند المستقيم الثاني متطابقة معها، فقياسها ٩٠° أيضًا.'},
@@ -1138,14 +1154,129 @@ if(location.hash==='#join')setTimeout(()=>$('openJoin').click(),300);
   if(a==='prev'&&pg>0){pg--;full();save()}
   if(a==='next'&&pg<pages.length-1){pg++;full();save()}
   if(a==='big'){W.classList.toggle('big');b.textContent=W.classList.contains('big')?'تصغير':'تكبير';side();requestAnimationFrame(size)}
-  if(a==='side'){W.classList.toggle('right');side();requestAnimationFrame(size)}
+  if(a==='side'){if(!b.dataset.wasFree)W.classList.toggle('right');delete b.dataset.wasFree;side();requestAnimationFrame(size)}
   if(a==='close')openWB(false)});
- function side(){const R=W.classList.contains('right'),o=!W.hidden&&!W.classList.contains('big');document.body.classList.toggle('wbL',o&&!R);document.body.classList.toggle('wbR',o&&R)}
+ function side(){const R=W.classList.contains('right'),o=!W.hidden&&!W.classList.contains('big')&&!W.classList.contains('free');document.body.classList.toggle('wbL',o&&!R);document.body.classList.toggle('wbR',o&&R)}
  function openWB(v){W.hidden=!v;$('openWB').setAttribute('aria-pressed',v);$('openWB').textContent=v?'إغلاق السبورة':'السبورة';side();if(v)requestAnimationFrame(size)}
  $('openWB').addEventListener('click',()=>openWB(W.hidden));
- addEventListener('resize',()=>{if(!W.hidden)size()});
+ addEventListener('resize',()=>{if(!W.hidden)size()});addEventListener('wb-resize',()=>{if(!W.hidden)size()});
  mark('[data-bg]',bar.querySelector(`[data-bg="${bg}"]`));
  addEventListener('keydown',e=>{if(W.hidden||e.target.closest('input,textarea'))return;if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();S().pop();full();save()}})}
+
+/* ===== واجب الحصة الثانية ===== */
+{const sysHTML=s=>`<div class="sys">${s.map(x=>`<span>${x}</span>`).join('')}</div>`;
+const strip=t=>String(t).replace(/<[^>]*>/g,'');
+function partsHTML(id,P){if(P.length===2&&P[0].pair){const box=j=>`<span class="part" data-j="${j}"><input type="text" id="${id}-${j}" inputmode="decimal" autocomplete="off" aria-label="${P[j].l}" placeholder="${P[j].l}"></span>`;
+ return `<div class="parts pair"><span class="pp">الحل:</span><span class="pb">(</span>${box(0)}<span class="pb">،</span>${box(1)}<span class="pb">)</span></div>`}
+ return `<div class="parts">${P.map((q,j)=>q.c?`<div class="part c" data-j="${j}">${q.l?`<b>${q.l}</b>`:''}<div class="seg">${q.c.map((c,k)=>`<button type="button" data-k="${k}" aria-pressed="false">${c}</button>`).join('')}</div></div>`:`<div class="part row" data-j="${j}"><label for="${id}-${j}">${q.l||'س ='}</label><input type="text" id="${id}-${j}" inputmode="${q.time?'text':'decimal'}" autocomplete="off" ${q.time?'placeholder="١:٥٠"':''}></div>`).join('')}</div>`}
+
+const valOf=(card,j,q)=>{const part=card.querySelector(`[data-j="${j}"]`);if(q.c){const b=part.querySelector('[aria-pressed=true]');return b?b.dataset.k:''}return EN(part.querySelector('input').value)};
+function numOf(v,q){if(q.time&&v.includes(':')){const t=v.split(':').map(Number);return t.length===3?Math.round(t[0]*60+t[1]+t[2]/60):t[0]*60+t[1]}return Number(v)}
+const isRight=(q,v)=>v!==''&&(q.c?+v===q.a:Math.abs(numOf(v,q)-q.a)<=(q.tol||1e-9));
+const tm=m=>AR(Math.floor(m/60))+':'+AR(String(m%60).padStart(2,'0'));
+const pairTxt=(a,b)=>`(${AR(a)} ، ${AR(b)})`;
+const eAns=e=>e.p[0]&&e.p[0].pair?pairTxt(e.p[0].a,e.p[1].a):e.p.map(ansTxt).join(' ، ');
+const ansTxt=q=>q.c?strip(q.c[q.a]):(q.l?q.l+' ':'')+(q.time?tm(q.a):AR(q.a));
+const vTxt=(q,v)=>q.c?strip(q.c[+v]||'—'):AR(v);
+const cardTop=e=>`${e.f||''}${e.q?`<p class="q">${e.q}</p>`:''}${e.sys?sysHTML(e.sys):''}`;
+document.addEventListener('click',ev=>{const ch=ev.target.closest('.parts .seg button');if(!ch||ch.disabled)return;for(const b of ch.parentElement.children)b.setAttribute('aria-pressed',b===ch)});
+const HWSg={};
+function makeHWg(P,HW,intro){
+ const S=$('hwSec'+P),key='angles-hw'+P,nm='hwName'+P,ot='hwOther'+P;HWSg[P]={HW,key};
+ S.innerHTML=`<p class="tOnly" style="margin:6px 0 10px"><button type="button" class="main" data-res>نتائج الطالبات وأخطاؤهن</button></p>
+ <div class="box key" data-start><p><b>${AR(HW.length)} أسئلة</b> ${intro} ثم اضغطي «سلّمي الواجب» في الأسفل لتظهر نتيجتكِ وشهادتكِ. يُسلَّم الواجب مرة واحدة فقط.</p>
+ <div class="row" style="margin-top:10px"><label for="${nm}"><b>اسمكِ:</b></label><select id="${nm}" style="max-width:260px"></select><input type="text" id="${ot}" maxlength="30" placeholder="اكتبي اسمكِ" hidden style="width:220px;text-align:start"></div></div>
+ <div class="ex" data-list>${HW.map((e,i)=>`<article class="exc" data-i="${i}"><span class="tag">${AR(i+1)}. ${e.n}${e.pg?' · صفحة '+e.pg:''}</span>${cardTop(e)}${partsHTML('hw'+P+'-'+i,e.p)}<p class="mk" style="font-weight:800" hidden></p><p class="sol" hidden>${e.s}</p></article>`).join('')}</div>
+ <div class="box" data-foot style="text-align:center"><p class="idea" data-left style="margin:0 auto 10px"></p><button type="button" class="main" data-submit style="font-size:20px;padding:12px 28px">سلّمي الواجب</button><p class="note bad" data-err hidden style="margin-top:10px"></p></div>
+ <div data-result hidden></div>
+ <p style="text-align:center;margin-top:12px"><button type="button" data-reset class="tOnly" hidden>إعادة الواجب من البداية (يظهر للمعلمة فقط)</button></p>`;
+ const q=s=>S.querySelector(s),cards=[...q('[data-list]').children];
+ bindName(nm,ot);
+ const vals=()=>HW.map((e,i)=>e.p.map((p,j)=>valOf(cards[i],j,p)));
+ const left=()=>{const n=vals().filter(v=>v.some(x=>x==='')).length;q('[data-left]').textContent=n?`بقي ${AR(n)} من ${AR(HW.length)} أسئلة بدون إجابة كاملة`:'أجبتِ عن كل الأسئلة 👍'};
+ q('[data-list]').addEventListener('input',left);q('[data-list]').addEventListener('click',()=>setTimeout(left));left();
+ function show(r){
+  HW.forEach((e,i)=>{const c=cards[i],good=r.a[i];
+   e.p.forEach((p,j)=>{const part=c.querySelector(`[data-j="${j}"]`),v=(r.v[i]||[])[j]??'';if(p.c)part.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.k===v);b.disabled=true});else{const inp=part.querySelector('input');inp.value=AR(v);inp.disabled=true}});
+   c.classList.add(good?'hw-ok':'hw-no');const mk=c.querySelector('.mk');mk.hidden=false;mk.textContent=good?'✓ صحيحة':'✗ الإجابة: '+eAns(e);mk.style.color=good?'var(--ok)':'var(--bad)';c.querySelector('.sol').hidden=good});
+  setName(nm,ot,r.n);$(nm).disabled=true;$(ot).disabled=true;q('[data-foot]').hidden=true;
+  const s=r.a.filter(Boolean).length,T=HW.length,pc=s/T;
+  const msg=pc===1?'أداء كامل! أنتِ مبدعة 🌟':pc>=.83?'رائع! عمل متميّز':pc>=.58?'جيد جدًا، راجعي الأسئلة الخاطئة':'بداية جيدة، راجعي الأمثلة ثم الأسئلة الخاطئة';
+  const stars=Math.max(1,Math.round(pc*5)),R=q('[data-result]');R.hidden=false;
+  R.innerHTML=`<div class="note ${pc>=.58?'ok':'bad'}" style="text-align:center;font-size:19px;margin-top:14px">نتيجتكِ: ${AR(s)} من ${AR(T)}. الأسئلة الخاطئة ملوّنة بالأحمر وتحتها الحل.</div>
+  <div class="cert"><h3>شهادة شكر وتقدير</h3><p>تتقدّم معلمة الرياضيات بالشكر والتقدير للطالبة</p><p class="nm"></p>
+  <p>لإنجازها واجب درس <b>علاقات الزوايا والمستقيمات</b> (${P==='1'?'الحصة الأولى':'الحصة الثانية'})</p><div class="sc">${AR(s)} من ${AR(T)}</div><p class="stars" aria-label="${stars} من ٥ نجوم">${'★'.repeat(stars)}${'☆'.repeat(5-stars)}</p><p style="font-weight:700">${msg}</p>
+  ${s<T?`<p style="font-size:15px;color:var(--bad);margin-top:6px">أسئلة تحتاج مراجعة: ${HW.map((e,i)=>r.a[i]?null:e.n).filter(Boolean).join('، ')}</p>`:''}<div class="meta"><span>المعلمة: لطفيه الطلحي</span><span>متوسطة السيل الصغير · الصف الثاني المتوسط</span><span>${hwDate(r.t)}</span></div></div>
+  <p class="idea" style="text-align:center;margin:12px auto 0">📸 صوّري الشهادة وأرسليها لمعلمتكِ.</p><p class="note" data-sent style="text-align:center;margin-top:8px">جارٍ إرسال نتيجتكِ لمعلمتكِ…</p>`;
+  R.querySelector('.nm').textContent=r.n;q('[data-reset]').hidden=false;document.dispatchEvent(new CustomEvent('hwg-done',{detail:{P,r}}))}
+ q('[data-reset]').addEventListener('click',()=>{try{localStorage.removeItem(key)}catch(e){}location.reload()});
+ q('[data-submit]').addEventListener('click',()=>{const n=getName(nm,ot),x=q('[data-err]');
+  if(!n){x.hidden=false;x.textContent=$(nm).value===OTHER?'اكتبي اسمكِ في أعلى الواجب.':'اختاري اسمكِ في أعلى الواجب.';q('[data-start]').scrollIntoView({behavior:'smooth'});return}
+  const v=vals(),miss=v.filter(a=>a.some(t=>t==='')).length;
+  if(miss){x.hidden=false;x.textContent=`بقي ${AR(miss)} أسئلة بدون إجابة كاملة. أجيبي عنها كلها ثم سلّمي.`;return}x.hidden=true;
+  const r={n,v,a:HW.map((e,i)=>e.p.every((p,j)=>isRight(p,v[i][j]))),t:Date.now()};
+  try{localStorage.setItem(key,JSON.stringify(r))}catch(e){}show(r);q('[data-result]').scrollIntoView({behavior:'smooth'})});
+ try{const r=JSON.parse(localStorage.getItem(key)||'null');if(r&&r.a&&r.a.length===HW.length)show(r)}catch(e){}
+}
+
+makeHWg('2',[...TA2.map(e=>({...e,n:'تأكّد '+e.n})),...TD2.map(e=>({...e,n:'تدرّب '+e.n}))],'من تأكّد وتدرّب في الحصة الثانية. اختاري التصنيف أو اكتبي الإجابة،');
+/* ===== إرسال نتائج الواجب للمعلمة ===== */
+{let sid=null;try{sid=localStorage.getItem('angles-hwg-id')||null;if(!sid){sid=Math.random().toString(36).slice(2,12);localStorage.setItem('angles-hwg-id',sid)}}catch(e){sid=Math.random().toString(36).slice(2,12)}
+ const HNS=P=>'angles-lab-hw-v1/hw'+P;
+ const sentMsg=(P,ok)=>{const e=$('hwSec'+P).querySelector('[data-sent]');if(!e)return;e.className='note '+(ok?'ok':'');e.textContent=ok?'✓ وصلت نتيجتكِ لمعلمتكِ.':'لم تصل النتيجة بعد (تحقّقي من الإنترنت). صوّري الشهادة وأرسليها لمعلمتكِ.'};
+ function send(P,r){if(r.sent){sentMsg(P,true);return}const key=HWSg[P].key;
+  const go=()=>{if(!NET.client)return;NET.client.publish(HNS(P)+'/'+sid,JSON.stringify({n:r.n,v:r.v,a:r.a,t:r.t}),{qos:1,retain:true},err=>{sentMsg(P,!err);if(!err){r.sent=1;try{const x=JSON.parse(localStorage.getItem(key));if(x){x.sent=1;localStorage.setItem(key,JSON.stringify(x))}}catch(e){}}})};
+  if(NET.up)go();else{NET.onUp.push(go);netStart();setTimeout(()=>{if(!NET.up)sentMsg(P,false)},15000)}}
+ document.addEventListener('hwg-done',e=>send(e.detail.P,e.detail.r));
+ const RES={},tOn={};let cur='2';
+ for(const P of ['2']){try{RES[P]=JSON.parse(localStorage.getItem('angles-hw'+P+'-results')||'{}')||{}}catch(e){RES[P]={}}}
+ const saveRes=P=>{try{localStorage.setItem('angles-hw'+P+'-results',JSON.stringify(RES[P]))}catch(e){}};
+ NET.handlers.push((topic,d)=>{for(const P of ['2']){if(!tOn[P]||!topic.startsWith(HNS(P)+'/'))continue;const id=topic.slice(HNS(P).length+1),HW=HWSg[P].HW;
+  if(!d||!Array.isArray(d.a)||d.a.length!==HW.length||!Array.isArray(d.v))return;
+  RES[P][id]={n:String(d.n||'').slice(0,30),v:d.v.map(x=>(Array.isArray(x)?x:[]).map(y=>String(y).slice(0,12))),a:d.a.map(Boolean),t:+d.t||Date.now()};saveRes(P);if(P===cur)renderRes()}});
+ const herAns=(e,v)=>e.p[0]&&e.p[0].pair?pairTxt((v||[])[0]??'',(v||[])[1]??''):e.p.map((q,j)=>vTxt(q,(v||[])[j]??'')).join(' ، ');
+ function renderRes(){const P=cur,HW=HWSg[P].HW,L=Object.values(RES[P]).sort((x,y)=>x.n.localeCompare(y.n,'ar')||x.t-y.t);
+  $('hwResTitleG').textContent='نتائج واجب الحصة الثانية';
+  $('hwResInfoG').textContent=(NET.up?'متصل · ':'')+`سلّمت ${AR(new Set(L.map(x=>x.n).filter(n=>CLASS.includes(n))).size)} من ${AR(CLASS.length)} طالبة`+(L.some(x=>!CLASS.includes(x.n))?' (ومعهن أسماء من خارج الفصل)':'')+(L.length?'':'. تظهر النتائج هنا تلقائيًا عندما تسلّم الطالبات.');
+  const miss=HW.map((e,i)=>L.filter(x=>!x.a[i]).length),mx=Math.max(...miss);
+  $('hwResSumG').innerHTML=L.length?`<p style="margin:8px 0 0;font-weight:700">عدد الأخطاء في كل سؤال:</p><div class="qbar">${HW.map((e,i)=>`<span class="${miss[i]&&miss[i]===mx?'hi':''}">${e.n}: ${AR(miss[i])}</span>`).join('')}</div>`:'';
+  const done=new Set(L.map(x=>x.n)),notYet=CLASS.filter(n=>!done.has(n));
+  $('hwResTabG').innerHTML=L.length?`<tr><th>الطالبة</th><th>الدرجة</th><th>الأخطاء (إجابتها ← الصحيحة)</th><th>الوقت</th></tr>`+L.map(x=>{const s=x.a.filter(Boolean).length;
+   const er=HW.map((e,i)=>x.a[i]?'':`${e.n}: ${esc(herAns(e,x.v[i]))} ← ${esc(eAns(e))}`).filter(Boolean).join('<br>')||'<span style="color:var(--ok);font-weight:700">لا أخطاء</span>';
+   return `<tr><td><b>${esc(x.n)}</b>${CLASS.includes(x.n)?'':'<br><small style="color:var(--muted)">من خارج الفصل</small>'}</td><td style="white-space:nowrap;font-weight:800">${AR(s)} من ${AR(HW.length)}</td><td>${er}</td><td style="white-space:nowrap;color:var(--muted)">${hwDate(x.t)}</td></tr>`}).join('')
+   +(notYet.length?`<tr><td colspan="4" style="color:var(--muted)">لم تسلّم بعد: ${notYet.map(esc).join('، ')}</td></tr>`:''):''}
+ for(const P of ['2']){
+  try{const r=JSON.parse(localStorage.getItem(HWSg[P].key)||'null');if(r&&r.a)send(P,r)}catch(e){}
+  $('hwSec'+P).querySelector('[data-res]').addEventListener('click',()=>{cur=P;$('hwResG').showModal();if(!tOn[P]){tOn[P]=true;sub(HNS(P)+'/+');netStart()}renderRes()})}
+ NET.onUp.push(()=>{if($('hwResG').open)renderRes()});
+ $('hwResClearG').addEventListener('click',()=>{RES[cur]={};saveRes(cur);renderRes()});
+ $('hwResCopyG').addEventListener('click',async()=>{const HW=HWSg[cur].HW,L=Object.values(RES[cur]).sort((x,y)=>x.n.localeCompare(y.n,'ar'));
+  const txt=L.map(x=>`${x.n}\t${x.a.filter(Boolean).length}/${HW.length}\t${HW.map((e,i)=>x.a[i]?'':e.n+' ('+herAns(e,x.v[i])+')').filter(Boolean).join('، ')}`).join('\n');
+  try{await navigator.clipboard.writeText(txt);$('hwResCopyG').textContent='تم النسخ ✓'}catch(e){$('hwResCopyG').textContent='تعذّر النسخ'}setTimeout(()=>$('hwResCopyG').textContent='نسخ النتائج',2000)})}
+
+}
+
+/* ===== قلم الآيباد يضغط الأزرار =====
+   أحيانًا لا يحوّل الآيباد لمسة القلم على زر إلى ضغطة، فنضغط الزر بأنفسنا عند رفع القلم. */
+{let pd=null,sup=0;
+ document.addEventListener('pointerdown',e=>{if(e.pointerType!=='pen'){pd=null;return}const b=e.target.closest&&e.target.closest('button');pd=b?{b,x:e.clientX,y:e.clientY}:null},true);
+ document.addEventListener('pointerup',e=>{if(e.pointerType!=='pen'||!pd)return;const{b,x,y}=pd;pd=null;if(b.disabled||b.dataset.nopen!==undefined||Math.hypot(e.clientX-x,e.clientY-y)>14)return;
+  const t=document.elementFromPoint(e.clientX,e.clientY);if(!t||t.closest('button')!==b)return;sup=Date.now();b.click()},true);
+ document.addEventListener('click',e=>{if(sup&&e.isTrusted&&Date.now()-sup<600){e.preventDefault();e.stopImmediatePropagation();sup=0}},true)}
+
+/* السبورة: تحريك بالمقبض وتغيير الحجم من الزاوية */
+{const W=$('wb'),KP='angles-wb-pos';
+ const fix=()=>{W.classList.add('free');document.body.classList.remove('wbL','wbR')};
+ const keep=()=>{try{localStorage.setItem(KP,JSON.stringify([W.style.left,W.style.top,W.style.width,W.style.height]))}catch(e){}};
+ function drag(h,mv){h.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const r=W.getBoundingClientRect(),sx=e.clientX,sy=e.clientY;
+   if(!W.classList.contains('free')){W.style.left=r.left+'px';W.style.top=r.top+'px';W.style.width=r.width+'px';W.style.height=r.height+'px';fix()}
+   W.classList.remove('big');try{h.setPointerCapture(e.pointerId)}catch(_){}
+   const m=ev=>{mv(r,ev.clientX-sx,ev.clientY-sy);window.dispatchEvent(new Event('wb-resize'))},u=()=>{h.removeEventListener('pointermove',m);h.removeEventListener('pointerup',u);h.removeEventListener('pointercancel',u);keep()};
+   h.addEventListener('pointermove',m);h.addEventListener('pointerup',u);h.addEventListener('pointercancel',u)})}
+ drag(W.querySelector('.wbGrip'),(r,dx,dy)=>{const h=Math.min(r.height,innerHeight-16);W.style.height=h+'px';W.style.left=Math.min(Math.max(0,r.left+dx),innerWidth-120)+'px';W.style.top=Math.min(Math.max(0,r.top+dy),innerHeight-h-8)+'px'});
+ drag(W.querySelector('.wbRs'),(r,dx,dy)=>{W.style.width=Math.min(Math.max(300,r.width+dx),innerWidth-r.left-8)+'px';W.style.height=Math.min(Math.max(240,r.height+dy),innerHeight-r.top-8)+'px'});
+ try{const p=JSON.parse(localStorage.getItem(KP)||'null');if(p&&p[0]){[W.style.left,W.style.top,W.style.width,W.style.height]=p;W.classList.add('free')}}catch(e){}
+ W.querySelector('[data-a="side"]').addEventListener('click',e=>{if(W.classList.contains('free')){e.currentTarget.dataset.wasFree=1;W.classList.remove('free');W.style.left=W.style.top=W.style.width=W.style.height='';try{localStorage.removeItem(KP)}catch(e){}}},true)}
 
 }
 </script>
