@@ -211,6 +211,18 @@ input.kpOn{border-color:var(--trans)!important;box-shadow:0 0 0 3px #FAD9D5}
 .parts.pair{gap:6px;align-items:center}.parts.pair .pb{font:800 30px 'Cairo',sans-serif;color:var(--ink)}.parts.pair .pp{font-weight:700;margin-inline-end:4px}
 .parts.pair input[type=text]{width:84px}.parts.pair input::placeholder{color:#B5C3D6;font-weight:700}
 body.kpOpen footer{padding-bottom:420px}
+
+#wb{position:fixed;top:8px;bottom:72px;left:8px;width:min(560px,46vw);z-index:24;background:#fff;border:2px solid #CFDDEE;border-radius:16px;box-shadow:0 16px 34px -14px rgba(20,30,60,.45);display:flex;flex-direction:column;overflow:hidden}
+#wb[hidden]{display:none!important}
+#wb.right{left:auto;right:8px}#wb.big{left:8px;right:8px;width:auto}
+.wbBar{display:flex;flex-wrap:wrap;gap:4px;padding:6px;background:var(--soft);border-bottom:2px solid #DCE7F3;align-items:center}
+.wbBar button{min-height:38px;min-width:38px;padding:2px 9px;font-size:14px}
+.wbBar .sw{width:32px;height:32px;min-width:32px;min-height:32px;border-radius:50%;padding:0;border:3px solid #fff;box-shadow:0 0 0 2px #CFDDEE}
+.wbBar .sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.wbBar .sep{width:1px;align-self:stretch;background:#DCE7F3;margin:0 2px}.wbBar .pgN{font-weight:800;min-width:44px;text-align:center}
+#wbCv{flex:1;width:100%;min-height:0;touch-action:none;display:block;cursor:crosshair}
+body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(min(560px,46vw) + 14px)}
+@media(max-width:700px){#wb{width:auto;right:8px}body.wbL,body.wbR{padding:0}}
 </style>
 </head>
 <body class="stu">
@@ -348,6 +360,23 @@ body.kpOpen footer{padding-bottom:420px}
 </div></section>
 </main>
 
+<div id="wb" class="tOnly" hidden aria-label="السبورة">
+<div class="wbBar">
+<button type="button" data-t="pen" aria-pressed="true">✏️ قلم</button><button type="button" data-t="er" aria-pressed="false">ممحاة</button>
+<span class="sep"></span>
+<button type="button" class="sw" data-c="#1E2B45" aria-label="أسود" aria-pressed="true" style="background:#1E2B45"></button><button type="button" class="sw" data-c="#2F6FB3" aria-label="أزرق" aria-pressed="false" style="background:#2F6FB3"></button><button type="button" class="sw" data-c="#E2574C" aria-label="أحمر" aria-pressed="false" style="background:#E2574C"></button><button type="button" class="sw" data-c="#1F9D6B" aria-label="أخضر" aria-pressed="false" style="background:#1F9D6B"></button>
+<button type="button" data-w="3" aria-pressed="true" aria-label="خط رفيع">رفيع</button><button type="button" data-w="6" aria-pressed="false" aria-label="خط عريض">عريض</button>
+<span class="sep"></span>
+<button type="button" data-a="undo">تراجع</button><button type="button" data-a="clear">مسح الصفحة</button>
+<span class="sep"></span>
+<button type="button" data-bg="grid" aria-pressed="true">مربعات</button><button type="button" data-bg="lines" aria-pressed="false">سطور</button><button type="button" data-bg="plain" aria-pressed="false">بيضاء</button>
+<span class="sep"></span>
+<button type="button" data-a="prev" aria-label="الصفحة السابقة">→</button><span id="wbPg" class="pgN">١ / ١</span><button type="button" data-a="next" aria-label="الصفحة التالية">←</button><button type="button" data-a="new">+ صفحة</button>
+<span class="sep"></span>
+<button type="button" data-a="side" aria-label="نقل السبورة للجهة الأخرى">⇄</button><button type="button" data-a="big">تكبير</button><button type="button" data-a="close" aria-label="إغلاق السبورة">✕</button>
+</div>
+<canvas id="wbCv"></canvas>
+</div>
 <div id="kp" hidden role="group" aria-label="لوحة الأرقام">
 <button type="button" data-kp="٧">٧</button><button type="button" data-kp="٨">٨</button><button type="button" data-kp="٩">٩</button><button type="button" class="op" data-kp="del" aria-label="حذف">⌫</button>
 <button type="button" data-kp="٤">٤</button><button type="button" data-kp="٥">٥</button><button type="button" data-kp="٦">٦</button><button type="button" class="op" data-kp="−">−</button>
@@ -367,7 +396,7 @@ body.kpOpen footer{padding-bottom:420px}
 <div class="grp"><button type="button" data-sc="-1" aria-label="للأعلى">▲</button><button type="button" data-sc="1" aria-label="للأسفل">▼</button></div>
 <div class="grp"><button type="button" id="penClear">مسح الكل</button><button type="button" id="penClose" aria-label="إغلاق القلم">✕</button></div>
 </div>
-<div class="dock"><button type="button" id="openChal">تحدي الصف</button><button type="button" id="openJoin">انضمي للتحدي</button><button type="button" id="openPen">القلم</button><button type="button" id="openCalc">الحاسبة</button><button type="button" id="openWheel">عجلة الأسماء</button></div>
+<div class="dock"><button type="button" id="openChal">تحدي الصف</button><button type="button" id="openJoin">انضمي للتحدي</button><button type="button" id="openPen">القلم</button><button type="button" id="openCalc">الحاسبة</button><button type="button" id="openWheel">عجلة الأسماء</button><button type="button" id="openWB" class="tOnly" aria-pressed="false">السبورة</button></div>
 <dialog id="hwRes" style="max-width:min(96vw,980px)"><div class="dlg">
 <header><h3 id="hwResTitle">نتائج الواجب</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
 <p class="idea" id="hwResInfo" style="margin:0">جارٍ الاتصال…</p>
@@ -907,7 +936,7 @@ if(location.hash==='#join')setTimeout(()=>$('openJoin').click(),300);
  function end(){if(cur&&!cur.er&&cur.p.length){cur.b=bb(cur.p,cur.w);strokes().push(cur);lastDraw=Date.now()}cur=null;aid=null}
  function cancel(){if(cur&&!cur.er&&cur.p){const r=bb(cur.p,cur.w);cur=null;part(r)}cur=null;aid=null}
  /* ما لا يُكتب فوقه: الأزرار والخانات والمؤشرات والنوافذ */
- const free=t=>!!(t&&t.closest&&t.closest('button,a,input,select,textarea,label,summary,.flip,dialog,.dock,#penBar,#calc,#kp'));
+ const free=t=>!!(t&&t.closest&&t.closest('button,a,input,select,textarea,label,summary,.flip,dialog,.dock,#penBar,#calc,#kp,#wb'));
  const writes=e=>e.pointerType==='pen'||e.pointerType==='mouse'||(e.pointerType==='touch'&&fingerDraws);
  document.addEventListener('pointerdown',e=>{if(!on||free(e.target)||!writes(e)||pan)return;if(e.pointerType==='mouse'&&e.button!==0)return;
   if(aid!==null){if(e.pointerType==='touch')return;cancel()}e.preventDefault();aid=e.pointerId;start(e)},true);
@@ -999,6 +1028,54 @@ if(location.hash==='#join')setTimeout(()=>$('openJoin').click(),300);
   if(k==='del'){if(a===z&&a>0)a--;cur.setRangeText('',a,z,'end')}else cur.setRangeText(k,a,z,'end');
   cur.dispatchEvent(new Event('input',{bubbles:true}));cur.focus({preventScroll:true})});
 }
+
+/* ===== السبورة الصغيرة (للمعلمة فقط) =====
+   لوحة على جنب الصفحة تُفتح وتُغلق، وفيها صفحات. قلم الآيباد والماوس يكتبان،
+   والإصبع يكتب أيضًا ما لم يُستعمل قلم الآيباد (فيُتجاهل لمس راحة اليد). تُحفظ في هذا الجهاز. */
+{const W=$('wb'),cv=$('wbCv'),ctx=cv.getContext('2d'),KEY='subst-wb-v1';
+ let pages=[[]],pg=0,color='#1E2B45',wid=3,tool='pen',bg='grid',cur=null,aid=null,penSeen=false,cw=0,ch=0,dpr=1;
+ try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&Array.isArray(d.pages)&&d.pages.length){pages=d.pages;pg=Math.min(d.pg||0,pages.length-1);bg=d.bg||'grid'}}catch(e){}
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({pages,pg,bg}))}catch(e){}};
+ const S=()=>pages[pg];
+ function back(){ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,cw,ch);if(bg==='plain')return;ctx.strokeStyle=bg==='grid'?'#E3ECF6':'#DCE7F3';ctx.lineWidth=1;ctx.beginPath();
+  const g=bg==='grid'?28:40;for(let y=g;y<ch;y+=g){ctx.moveTo(0,y+.5);ctx.lineTo(cw,y+.5)}if(bg==='grid')for(let x=g;x<cw;x+=g){ctx.moveTo(x+.5,0);ctx.lineTo(x+.5,ch)}ctx.stroke()}
+ function line(s){const p=s.p;if(!p.length)return;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.strokeStyle=s.c;ctx.lineWidth=s.w;
+  ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);if(p.length===1)ctx.lineTo(p[0][0]+.1,p[0][1]);
+  for(let k=1;k<p.length-1;k++)ctx.quadraticCurveTo(p[k][0],p[k][1],(p[k][0]+p[k+1][0])/2,(p[k][1]+p[k+1][1])/2);if(p.length>1)ctx.lineTo(p[p.length-1][0],p[p.length-1][1]);ctx.stroke();ctx.restore()}
+ function full(){ctx.setTransform(dpr,0,0,dpr,0,0);back();S().forEach(line);if(cur&&!cur.er)line(cur);$('wbPg').textContent=`${AR(pg+1)} / ${AR(pages.length)}`}
+ function size(){const r=cv.getBoundingClientRect();if(!r.width)return;dpr=Math.min(devicePixelRatio||1,2);cw=r.width;ch=r.height;cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);full()}
+ const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ cv.addEventListener('pointerdown',e=>{if(e.pointerType==='pen')penSeen=true;if(e.pointerType==='touch'&&penSeen)return;if(e.pointerType==='mouse'&&e.button!==0)return;if(aid!==null)return;
+  e.preventDefault();aid=e.pointerId;try{cv.setPointerCapture(aid)}catch(_){}if(tool==='er'){cur={er:1};erase(pos(e));return}cur={c:color,w:wid,p:[pos(e)]};ctx.setTransform(dpr,0,0,dpr,0,0);line(cur)});
+ function erase([x,y]){const a=S(),n=a.length;for(let j=a.length-1;j>=0;j--)if(a[j].p.some(q=>Math.hypot(q[0]-x,q[1]-y)<14+a[j].w/2))a.splice(j,1);if(a.length!==n){full();cur.gone=1}}
+ cv.addEventListener('pointermove',e=>{if(e.pointerId!==aid||!cur)return;e.preventDefault();const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];if(cur.er){(ev.length?ev:[e]).forEach(x=>erase(pos(x)));return}const n0=cur.p.length;(ev.length?ev:[e]).forEach(x=>cur.p.push(pos(x)));
+  ctx.setTransform(dpr,0,0,dpr,0,0);line({...cur,p:cur.p.slice(Math.max(0,n0-2))})});
+ const end=e=>{if(e.pointerId!==aid)return;aid=null;if(cur&&cur.er){if(cur.gone)save();cur=null;return}if(cur){S().push(cur);cur=null;full();save()}};
+ cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+ cv.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});cv.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+ const bar=W.querySelector('.wbBar');
+ const mark=(sel,b)=>bar.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));
+ bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.c){color=b.dataset.c;tool='pen';mark('[data-c]',b);mark('[data-t]',bar.querySelector('[data-t="pen"]'))}
+  if(b.dataset.w){wid=+b.dataset.w;mark('[data-w]',b);tool='pen';mark('[data-t]',bar.querySelector('[data-t="pen"]'))}
+  if(b.dataset.t){tool=b.dataset.t;mark('[data-t]',b)}
+  if(b.dataset.bg){bg=b.dataset.bg;mark('[data-bg]',b);full();save()}
+  const a=b.dataset.a;
+  if(a==='undo'){S().pop();full();save()}
+  if(a==='clear'){if(S().length){pages[pg]=[];full();save()}}
+  if(a==='new'){pages.push([]);pg=pages.length-1;full();save()}
+  if(a==='prev'&&pg>0){pg--;full();save()}
+  if(a==='next'&&pg<pages.length-1){pg++;full();save()}
+  if(a==='big'){W.classList.toggle('big');b.textContent=W.classList.contains('big')?'تصغير':'تكبير';side();requestAnimationFrame(size)}
+  if(a==='side'){W.classList.toggle('right');side();requestAnimationFrame(size)}
+  if(a==='close')openWB(false)});
+ function side(){const R=W.classList.contains('right'),o=!W.hidden&&!W.classList.contains('big');document.body.classList.toggle('wbL',o&&!R);document.body.classList.toggle('wbR',o&&R)}
+ function openWB(v){W.hidden=!v;$('openWB').setAttribute('aria-pressed',v);$('openWB').textContent=v?'إغلاق السبورة':'السبورة';side();if(v)requestAnimationFrame(size)}
+ $('openWB').addEventListener('click',()=>openWB(W.hidden));
+ addEventListener('resize',()=>{if(!W.hidden)size()});
+ mark('[data-bg]',bar.querySelector(`[data-bg="${bg}"]`));
+ addEventListener('keydown',e=>{if(W.hidden||e.target.closest('input,textarea'))return;if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();S().pop();full();save()}})}
 
 }
 </script>
