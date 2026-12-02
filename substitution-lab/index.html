@@ -228,7 +228,7 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 <body>
 <header class="band" style="padding-bottom:6px"><div class="wrap">
 <h1>حل نظام من معادلتين خطيتين بالتعويض</h1>
-<p class="who">المعلمة: لطفيه الطلحي · متوسطة السيل الصغير · الصف الثاني المتوسط</p>
+<p class="who">المعلمة: لطفيه الطلحي · متوسطة السيل الصغير · الصف الثالث المتوسط</p>
 <p class="idea"><b>فيما سبق:</b> درستِ حل نظام مكوّن من معادلتين خطيتين بيانيًا.<br><b>والآن:</b> أحل نظامًا مكوّنًا من معادلتين بالتعويض، وأحل مسائل من واقع الحياة (تتضمن نظامًا من معادلتين) باستعمال التعويض.</p>
 <nav class="tabs" aria-label="الحصص"><a href="#p1" id="tab1">الحصة الأولى<small>الحل بالتعويض</small></a><a href="#p2" id="tab2">الحصة الثانية<small>عدد الحلول · واقع الحياة</small></a></nav>
 <p style="margin-top:12px">مجموع نقاطكِ في الحصتين: <span class="score" id="score">٠ من ٠</span></p>
@@ -416,7 +416,7 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 </div></div></dialog>
 <dialog id="wheel"><div class="dlg">
 <header><h3>عجلة الأسماء</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
-<div class="wheelBox"><div class="pin"></div><svg viewBox="0 0 300 300" role="img" aria-label="عجلة أسماء الطالبات"><g id="wheelG"></g><circle cx="150" cy="150" r="18" fill="#fff" stroke="#1E2B45" stroke-width="3"/></svg></div>
+<div class="seg" id="wCls" style="justify-content:center;margin-bottom:8px" aria-label="الفصل"></div><div class="wheelBox"><div class="pin"></div><svg viewBox="0 0 300 300" role="img" aria-label="عجلة أسماء الطالبات"><g id="wheelG"></g><circle cx="150" cy="150" r="18" fill="#fff" stroke="#1E2B45" stroke-width="3"/></svg></div>
 <p class="winner" id="winner" aria-live="polite"></p>
 <div class="row" style="justify-content:center"><button type="button" class="main" id="spin">لفّي العجلة</button><label class="row" style="gap:6px;font-size:15px"><input type="checkbox" id="rmPick"> احذفي الاسم بعد اختياره</label></div>
 <details id="namesBox"><summary>أسماء الطالبات</summary><p class="idea" style="margin:4px 0 6px">أسماء الفصل محفوظة في الصفحة. يمكنكِ التعديل هنا، والتعديل يبقى على هذا الجهاز فقط.</p><textarea id="names" placeholder="سارة&#10;نورة&#10;ريم"></textarea><div class="row" style="margin-top:8px"><button type="button" id="saveNames">حفظ الأسماء</button><button type="button" id="resetNames">استرجاع أسماء الفصل كاملة</button></div></details>
@@ -459,16 +459,17 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 <div id="jStep2" hidden><p class="idea" id="jHello"></p><div id="jFig" class="qfig"></div><p class="chQ" id="jQ">انتظري سؤال المعلمة…</p><div class="ansBtns" id="jAns"></div><p class="note" id="jFb" hidden></p><button type="button" id="jLeave" style="margin-top:8px">تغيير الرمز أو الاسم</button></div>
 <p class="note bad" id="jErr" hidden></p>
 </div></dialog>
-<footer class="band"><div class="wrap">الدرس ٥-٢ · الفصل ٥: أنظمة المعادلات الخطية · رياضيات الصف الثاني المتوسط<br>إعداد المعلمة: لطفيه الطلحي · متوسطة السيل الصغير</div></footer>
+<footer class="band"><div class="wrap">الدرس ٥-٢ · الفصل ٥: أنظمة المعادلات الخطية · رياضيات الصف الثالث المتوسط<br>إعداد المعلمة: لطفيه الطلحي · متوسطة السيل الصغير</div></footer>
 <script>
 {
 const AR=n=>String(n).replace(/-/g,'−').replace(/\./g,'٫').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const EN=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٫,،]/g,'.').replace(/[−–]/g,'-').replace(/\s|°/g,'');
 const R=Math.PI/180,$=id=>document.getElementById(id);
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rnd(0,a.length-1)];
-const CLASS=['تالا ع','تالا م','تالين','جمانه','جوانا','حور','ديم','ديما','ربا','ربى','رغد','ريفال','رينا','علياء','عليشا','غدير','غنى ف','غنى م','فيروز','لمى','وضحى'];
+const CLASSES={'ثالث ١':["ألين", "اميره", "بيلسان", "تالا", "تولين", "جنى", "حلا", "دانه", "دعاء", "ديالا", "ديم", "رتيل", "رغد", "رهام", "رهف", "رونه", "ريمان", "سباء", "سجى", "سحر", "غرام", "فاطمه", "لانا", "لوليا", "ليان", "لين", "نجلاء", "هوازن", "وسن ع", "وسن ق"],'ثالث ٢':["الدانه", "الماس", "تولين", "جوري", "حلا", "دانا", "دانه", "رتيل", "رفاء", "رند", "ريتال", "ريناد", "ريوف", "سجى", "سديم", "عائشه", "غنى", "لين", "مها", "وسن", "وعد"]};
+const CLS=Object.keys(CLASSES),full=(n,c)=>`${n} · ${c}`,CLASS=CLS.flatMap(c=>CLASSES[c].map(n=>full(n,c)));
 const OTHER='__other';
-const nameOpts=()=>'<option value="">اختاري اسمكِ</option>'+CLASS.map(n=>`<option>${n}</option>`).join('')+'<option value="__other">اسم آخر (من خارج الفصل)…</option>';
+const nameOpts=()=>'<option value="">اختاري فصلكِ ثم اسمكِ</option>'+CLS.map(c=>`<optgroup label="${c}">${CLASSES[c].map(n=>`<option value="${full(n,c)}">${n}</option>`).join('')}</optgroup>`).join('')+'<option value="__other">اسم آخر (من خارج الفصل)…</option>';
 function bindName(sel,inp){$(sel).innerHTML=nameOpts();$(sel).addEventListener('change',()=>{$(inp).hidden=$(sel).value!==OTHER;if(!$(inp).hidden)$(inp).focus()})}
 const getName=(sel,inp)=>$(sel).value===OTHER?$(inp).value.replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g,'').trim().slice(0,30):$(sel).value;
 function setName(sel,inp,n){if(!n){$(sel).value='';$(inp).hidden=true;return}if(CLASS.includes(n)){$(sel).value=n;$(inp).hidden=true}else{$(sel).value=OTHER;$(inp).hidden=false;$(inp).value=n}}
@@ -685,7 +686,7 @@ function makeHW(P,HW,intro){
   R.innerHTML=`<div class="note ${pc>=.58?'ok':'bad'}" style="text-align:center;font-size:19px;margin-top:14px">نتيجتكِ: ${AR(s)} من ${AR(T)}. الأسئلة الخاطئة ملوّنة بالأحمر وتحتها الحل.</div>
   <div class="cert"><h3>شهادة شكر وتقدير</h3><p>تتقدّم معلمة الرياضيات بالشكر والتقدير للطالبة</p><p class="nm"></p>
   <p>لإنجازها واجب درس <b>حل نظام من معادلتين خطيتين بالتعويض</b> (${P==='1'?'الحصة الأولى':'الحصة الثانية'})</p><div class="sc">${AR(s)} من ${AR(T)}</div><p class="stars" aria-label="${stars} من ٥ نجوم">${'★'.repeat(stars)}${'☆'.repeat(5-stars)}</p><p style="font-weight:700">${msg}</p>
-  ${s<T?`<p style="font-size:15px;color:var(--bad);margin-top:6px">أسئلة تحتاج مراجعة: ${HW.map((e,i)=>r.a[i]?null:e.n).filter(Boolean).join('، ')}</p>`:''}<div class="meta"><span>المعلمة: لطفيه الطلحي</span><span>متوسطة السيل الصغير · الصف الثاني المتوسط</span><span>${hwDate(r.t)}</span></div></div>
+  ${s<T?`<p style="font-size:15px;color:var(--bad);margin-top:6px">أسئلة تحتاج مراجعة: ${HW.map((e,i)=>r.a[i]?null:e.n).filter(Boolean).join('، ')}</p>`:''}<div class="meta"><span>المعلمة: لطفيه الطلحي</span><span>متوسطة السيل الصغير · الصف الثالث المتوسط</span><span>${hwDate(r.t)}</span></div></div>
   <p class="idea" style="text-align:center;margin:12px auto 0">📸 صوّري الشهادة وأرسليها لمعلمتكِ.</p><p class="note" data-sent style="text-align:center;margin-top:8px">جارٍ إرسال نتيجتكِ لمعلمتكِ…</p>`;
   R.querySelector('.nm').textContent=r.n;q('[data-reset]').hidden=false;document.dispatchEvent(new CustomEvent('hw-done',{detail:{P,r}}))}
  q('[data-reset]').addEventListener('click',()=>{try{localStorage.removeItem(key)}catch(e){}location.reload()});
@@ -762,7 +763,8 @@ $('calc').addEventListener('keydown',e=>{const m={'Enter':'=','Backspace':'B','E
 
 /* tools: name wheel */
 const WCOL=['#FFD6A5','#CDEAC0','#BDE0FE','#E4C1F9','#FFF1A8','#FFC8DD','#B9FBC0','#D0E1F9'];
-let names=CLASS.slice();try{const sv=JSON.parse(localStorage.getItem('subst-wheel-names')||'null');if(Array.isArray(sv)&&sv.length)names=sv}catch(e){}
+let wCls=CLS[0];try{const c=localStorage.getItem('subst-wheel-class');if(CLASSES[c])wCls=c}catch(e){}
+let names=[];function loadNames(){names=CLASSES[wCls].slice();try{const sv=JSON.parse(localStorage.getItem('subst-wheel-names-'+wCls)||'null');if(Array.isArray(sv)&&sv.length)names=sv}catch(e){}}loadNames();
 let rot=0,spinning=false;
 function drawWheel(){const g=$('wheelG'),n=names.length;
  if(!n){g.innerHTML='<circle cx="150" cy="150" r="140" fill="#EEF4FB"/><text x="150" y="110" text-anchor="middle" style="font:700 16px Cairo,sans-serif;fill:#5A6780">أضيفي أسماء الطالبات</text>';return}
@@ -773,15 +775,17 @@ function drawWheel(){const g=$('wheelG'),n=names.length;
   const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.textContent=label;
   h+=`<text transform="rotate(${f(m-90)} 150 150)" x="276" y="150" dy="5" text-anchor="end" style="direction:ltr;font:700 ${fs}px Cairo,Tahoma,sans-serif;fill:#1E2B45">${t.textContent.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</text>`});
  g.innerHTML=h+'<circle cx="150" cy="150" r="140" fill="none" stroke="#1E2B45" stroke-width="3"/>'}
-function saveNames(){names=$('names').value.split('\n').map(x=>x.trim()).filter(Boolean);try{localStorage.setItem('subst-wheel-names',JSON.stringify(names))}catch(e){}drawWheel();$('winner').textContent=''}
+function saveNames(){names=$('names').value.split('\n').map(x=>x.trim()).filter(Boolean);try{localStorage.setItem('subst-wheel-names-'+wCls,JSON.stringify(names))}catch(e){}drawWheel();$('winner').textContent=''}
 $('openWheel').addEventListener('click',()=>{$('names').value=names.join('\n');$('namesBox').open=!names.length;drawWheel();$('wheel').showModal()});
 $('saveNames').addEventListener('click',saveNames);
-$('resetNames').addEventListener('click',()=>{names=CLASS.slice();try{localStorage.removeItem('subst-wheel-names')}catch(e){}$('names').value=names.join('\n');drawWheel();$('winner').textContent=''});
+{const W=$('wCls');const paint=()=>W.innerHTML=CLS.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===wCls}">${c}</button>`).join('');paint();
+ W.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b||spinning)return;wCls=b.dataset.c;try{localStorage.setItem('subst-wheel-class',wCls)}catch(_){}loadNames();paint();$('names').value=names.join('\n');$('winner').textContent='';drawWheel()})}
+$('resetNames').addEventListener('click',()=>{names=CLASSES[wCls].slice();try{localStorage.removeItem('subst-wheel-names-'+wCls)}catch(e){}$('names').value=names.join('\n');drawWheel();$('winner').textContent=''});
 $('spin').addEventListener('click',()=>{if(spinning)return;if(!names.length){$('namesBox').open=true;$('names').focus();return}
  spinning=true;$('winner').textContent='';rot+=360*5+Math.random()*360;$('wheelG').style.transform=`rotate(${rot}deg)`;
  const done=()=>{spinning=false;const n=names.length,s=360/n,a=((360-rot%360)%360),i=Math.min(n-1,Math.floor(a/s)),w=names[i];
   $('winner').textContent=w;
-  if($('rmPick').checked){setTimeout(()=>{names.splice(i,1);try{localStorage.setItem('subst-wheel-names',JSON.stringify(names))}catch(e){}$('names').value=names.join('\n');drawWheel()},1400)}};
+  if($('rmPick').checked){setTimeout(()=>{names.splice(i,1);try{localStorage.setItem('subst-wheel-names-'+wCls,JSON.stringify(names))}catch(e){}$('names').value=names.join('\n');drawWheel()},1400)}};
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;setTimeout(done,reduce?50:4300)});
 
 /* ===== تحدي الصف: خادم رسائل مجاني (مثل سباق الأسئلة)، مستقل عن السبورة ===== */
@@ -994,16 +998,16 @@ if(location.hash==='#join')setTimeout(()=>$('openJoin').click(),300);
   if(!d||!Array.isArray(d.a)||d.a.length!==HW.length||!Array.isArray(d.v))return;
   RES[P][id]={n:String(d.n||'').slice(0,30),v:d.v.map(x=>(Array.isArray(x)?x:[]).map(y=>String(y).slice(0,12))),a:d.a.map(Boolean),t:+d.t||Date.now()};saveRes(P);if(P===cur)renderRes()}});
  const herAns=(e,v)=>e.p[0]&&e.p[0].pair?pairTxt((v||[])[0]??'',(v||[])[1]??''):e.p.map((q,j)=>vTxt(q,(v||[])[j]??'')).join(' ، ');
- function renderRes(){const P=cur,HW=HWS[P].HW,L=Object.values(RES[P]).sort((x,y)=>x.n.localeCompare(y.n,'ar')||x.t-y.t);
+ function renderRes(){const P=cur,HW=HWS[P].HW,L=Object.values(RES[P]).sort((x,y)=>{const k=n=>(n.split(' · ')[1]||'ي')+n;return k(x.n).localeCompare(k(y.n),'ar')||x.t-y.t});
   $('hwResTitle').textContent='نتائج واجب '+(P==='1'?'الحصة الأولى':'الحصة الثانية');
-  $('hwResInfo').textContent=(NET.up?'متصل · ':'')+`سلّمت ${AR(new Set(L.map(x=>x.n).filter(n=>CLASS.includes(n))).size)} من ${AR(CLASS.length)} طالبة`+(L.some(x=>!CLASS.includes(x.n))?' (ومعهن أسماء من خارج الفصل)':'')+(L.length?'':'. تظهر النتائج هنا تلقائيًا عندما تسلّم الطالبات.');
+  $('hwResInfo').textContent=(NET.up?'متصل · ':'')+'سلّمت: '+CLS.map(c=>`${c} ${AR(new Set(L.map(x=>x.n).filter(n=>n.endsWith(' · '+c))).size)} من ${AR(CLASSES[c].length)}`).join(' · ')+(L.some(x=>!CLASS.includes(x.n))?' (ومعهن أسماء من خارج الفصل)':'')+(L.length?'':'. تظهر النتائج هنا تلقائيًا عندما تسلّم الطالبات.');
   const miss=HW.map((e,i)=>L.filter(x=>!x.a[i]).length),mx=Math.max(...miss);
   $('hwResSum').innerHTML=L.length?`<p style="margin:8px 0 0;font-weight:700">عدد الأخطاء في كل سؤال:</p><div class="qbar">${HW.map((e,i)=>`<span class="${miss[i]&&miss[i]===mx?'hi':''}">${e.n}: ${AR(miss[i])}</span>`).join('')}</div>`:'';
   const done=new Set(L.map(x=>x.n)),notYet=CLASS.filter(n=>!done.has(n));
   $('hwResTab').innerHTML=L.length?`<tr><th>الطالبة</th><th>الدرجة</th><th>الأخطاء (إجابتها ← الصحيحة)</th><th>الوقت</th></tr>`+L.map(x=>{const s=x.a.filter(Boolean).length;
    const er=HW.map((e,i)=>x.a[i]?'':`${e.n}: ${esc(herAns(e,x.v[i]))} ← ${esc(eAns(e))}`).filter(Boolean).join('<br>')||'<span style="color:var(--ok);font-weight:700">لا أخطاء</span>';
    return `<tr><td><b>${esc(x.n)}</b>${CLASS.includes(x.n)?'':'<br><small style="color:var(--muted)">من خارج الفصل</small>'}</td><td style="white-space:nowrap;font-weight:800">${AR(s)} من ${AR(HW.length)}</td><td>${er}</td><td style="white-space:nowrap;color:var(--muted)">${hwDate(x.t)}</td></tr>`}).join('')
-   +(notYet.length?`<tr><td colspan="4" style="color:var(--muted)">لم تسلّم بعد: ${notYet.map(esc).join('، ')}</td></tr>`:''):''}
+   +CLS.map(c=>{const ny=CLASSES[c].filter(n=>!done.has(full(n,c)));return ny.length?`<tr><td colspan="4" style="color:var(--muted)">لم تسلّم بعد (${c}): ${ny.map(esc).join('، ')}</td></tr>`:''}).join(''):''}
  for(const P of ['1','2']){
   try{const r=JSON.parse(localStorage.getItem(HWS[P].key)||'null');if(r&&r.a)send(P,r)}catch(e){}
   $('hwSec'+P).querySelector('[data-res]').addEventListener('click',()=>{cur=P;$('hwRes').showModal();if(!tOn[P]){tOn[P]=true;sub(HNS(P)+'/+');netStart()}renderRes()})}
