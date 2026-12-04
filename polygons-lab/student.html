@@ -272,7 +272,7 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 <section class="band"><div class="wrap">
 <h2>واجباتي · الحصة الأولى: تأكّد وتدرّب</h2>
 <p class="tOnly" style="margin:6px 0 10px"><button type="button" class="main" id="hwOpenRes">نتائج الطالبات وأخطاؤهن</button></p>
-<div class="box key" id="hwStart"><p><b>٩ أسئلة</b> من تأكّد (١–٣، صفحة ١٨٩) وتدرّب (٥–١٠، صفحة ١٩٠). أوجدي مجموع قياسات الزوايا الداخلية لكل مضلع، ثم اضغطي «سلّمي الواجب» في الأسفل لتظهر نتيجتكِ وشهادتكِ.</p>
+<div class="box key" id="hwStart"><p><b>٦ أسئلة</b>: ٣ من تأكّد (١ و٢ و٣، صفحة ١٨٩) و٣ من تدرّب (٦ و٨ و١٠، صفحة ١٩٠). أوجدي مجموع قياسات الزوايا الداخلية لكل مضلع، ثم اضغطي «سلّمي الواجب» في الأسفل لتظهر نتيجتكِ وشهادتكِ.</p>
 <div class="row" style="margin-top:10px"><label for="hwName"><b>اسمكِ:</b></label><select id="hwName" style="max-width:260px"></select><input type="text" id="hwOther" maxlength="30" placeholder="اكتبي اسمكِ" hidden style="width:220px;text-align:start"></div></div>
 <div class="ex" id="hw1"></div>
 <div class="box" id="hwFoot" style="text-align:center"><p class="idea" id="hwLeft" style="margin:0 auto 10px"></p><button type="button" class="main" id="hwSubmit" style="font-size:20px;padding:12px 28px">سلّمي الواجب</button><p class="note bad" id="hwErr" hidden style="margin-top:10px"></p></div>
@@ -490,7 +490,7 @@ steps('s1',[['جـ = (ن − ٢) × ١٨٠°','اكتبي المعادلة.'],['
 const mk=(tag,n)=>({n:tag,f:polyFig(n,{W:260,H:150,r:56}),q:`أوجدي مجموع قياسات الزوايا الداخلية للمضلع ${pname(n)}.`,p:[{l:'جـ =',a:sumOf(n)}],s:solOf(n)});
 renderEx('th1',[['أ',6],['ب',8],['جـ',15]].map(([t,n])=>({...mk('فقرة '+t+' · صفحة ١٨٨',n),f:polyFig(n,{W:260,H:170,r:62})})));
 const TA1=[['١',4],['٢',9],['٣',12]].map(([t,n])=>mk(t,n));
-const TD1=[['٥',5],['٦',7],['٧',11],['٨',14],['٩',19],['١٠',24]].map(([t,n])=>mk(t,n));
+const TD1=[['٦',7],['٨',14],['١٠',24]].map(([t,n])=>mk(t,n));
 /* ===== واجب الحصة الأولى ===== */
 const HW=[...TA1.map(e=>Object.assign({},e,{n:'تأكّد '+e.n+' (ص ١٨٩)'})),...TD1.map(e=>Object.assign({},e,{n:'تدرّب '+e.n+' (ص ١٩٠)'}))];
 $('hw1').innerHTML=HW.map((e,i)=>`<article class="exc" data-i="${i}"><span class="tag">${AR(i+1)}. ${e.n}</span>${e.f||''}${e.q?`<p class="q">${e.q}</p>`:''}<div class="row"><label for="hw-${i}">جـ =</label><input type="text" id="hw-${i}" inputmode="decimal" autocomplete="off"><span class="mk" style="font-weight:800"></span></div><p class="sol" hidden>${e.s}</p></article>`).join('');
