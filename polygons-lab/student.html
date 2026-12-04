@@ -691,9 +691,9 @@ const SETS={
  p2:[{t:'بطاقة خروج: ما قياس الزاوية الداخلية للمضلع المنتظم ذي ١٢ ضلعًا؟',f:'p12',ty:'mc',o:['١٥٠°','١٤٤°','١٦٠°','١٨٠٠°'],k:0}]};
 
 /* teacher */
-const TC=Object.assign({pin:randPin(),g:'',s:'lobby',ty:'tf',opts:['صح','خطأ'],k:-1,text:'',f:'',set:'',idx:-1,rv:false,pts:{},done:[]},st('al_tc')||{});
+const TC=Object.assign({pin:randPin(),g:'',s:'lobby',ty:'tf',opts:['صح','خطأ'],k:-1,text:'',f:'',set:'',idx:-1,rv:false,pts:{},done:[]},st('pg_tc')||{});
 TC.show=false;TC.names=false;TC.pl={};TC.arr={};let tcOn=false;
-const saveTC=()=>st('al_tc',{pin:TC.pin,g:TC.g,s:TC.s,ty:TC.ty,opts:TC.opts,k:TC.k,text:TC.text,f:TC.f,set:TC.set,idx:TC.idx,rv:TC.rv,pts:TC.pts,done:TC.done,arr:TC.arr});
+const saveTC=()=>st('pg_tc',{pin:TC.pin,g:TC.g,s:TC.s,ty:TC.ty,opts:TC.opts,k:TC.k,text:TC.text,f:TC.f,set:TC.set,idx:TC.idx,rv:TC.rv,pts:TC.pts,done:TC.done,arr:TC.arr});
 const board=()=>Object.entries(TC.pts).sort((a,b)=>b[1]-a[1]);
 function drawEditor(){document.querySelectorAll('[data-ty]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ty===TC.ty));
  if(TC.ty==='tf')TC.opts=['صح','خطأ'];else if(TC.opts.length!==4)TC.opts=['','','',''];
@@ -744,7 +744,7 @@ $('chNext').addEventListener('click',()=>{TC.s='lobby';TC.f='';TC.rv=false;TC.te
 $('chResetPts').addEventListener('click',()=>{TC.pts={};TC.done=[];saveTC();renderBoard()});
 $('chNewPin').addEventListener('click',()=>{const old=TC.pin;pub(NS+'/'+old+'/host',{s:'closed',t:Date.now()});unsub(NS+'/'+old+'/p/+');TC.pin=randPin();TC.pl={};TC.s='lobby';TC.g='';saveTC();tcSubscribe();pushHost();chView()});
 /* student */
-const SJ=Object.assign({pin:'',n:'',g:'',ans:'',id:randId(10)},st('al_join')||{});st('al_join',SJ);let jHost=null,jOn=false;
+const SJ=Object.assign({pin:'',n:'',g:'',ans:'',id:randId(10)},st('pg_join')||{});st('pg_join',SJ);let jHost=null,jOn=false;
 bindName('jName','jOther');
 const jPush=()=>{if(SJ.pin&&SJ.n)pub(NS+'/'+SJ.pin+'/p/'+SJ.id,{n:SJ.n,g:SJ.g,ans:SJ.ans,t:Date.now()})};
 NET.handlers.push((topic,d)=>{if(topic!==NS+'/'+SJ.pin+'/host')return;jHost=d;jRender()});
@@ -756,20 +756,20 @@ function jRender(){const h=jHost,A=$('jAns'),Q=$('jQ'),fb=$('jFb');$('jHello').t
  if(!NET.up){Q.textContent='جارٍ الاتصال…';A.innerHTML='';fb.hidden=true;return}
  if(!h||h.s==='closed'){Q.textContent=h?'انتهى هذا التحدي. اكتبي الرمز الجديد الظاهر على شاشة المعلمة.':'لا يوجد تحدٍّ بهذا الرمز. تأكّدي من الرمز.';A.innerHTML='';fb.hidden=true;return}
  if(h.s!=='live'){Q.textContent='انتظري سؤال المعلمة…';A.innerHTML='';fb.hidden=true;return}
- if(h.g!==SJ.g){SJ.g=h.g;SJ.ans='';st('al_join',SJ);jPush()}
+ if(h.g!==SJ.g){SJ.g=h.g;SJ.ans='';st('pg_join',SJ);jPush()}
  Q.textContent=h.q;const opts=Array.isArray(h.o)?h.o:[],k=typeof h.k==='number'?h.k:-1;
  A.innerHTML=opts.map((o,i)=>`<button type="button" data-a="${i}" aria-pressed="${SJ.ans===String(i)}" ${SJ.ans!==''||k>=0?'disabled':''} style="${k===i?'background:#DDF3E7;border-color:#5FC79A':''}">${esc(o)}</button>`).join('');
  fb.hidden=false;const top=Array.isArray(h.top)?h.top:[],pos=top.indexOf(SJ.n);
  if(SJ.ans===''){if(k<0)fb.hidden=true;else{fb.className='note';fb.textContent='الإجابة الصحيحة: '+(opts[k]||'')}}
  else if(k<0){fb.className='note';fb.textContent='وصلت إجابتكِ ✓ انتظري حتى تُظهر المعلمة الإجابة الصحيحة.'}
  else{const r=+SJ.ans===k;fb.className='note '+(r?'ok':'bad');fb.textContent=r?'أحسنتِ! إجابتكِ صحيحة'+(pos>=0?' وأنتِ '+ORD[pos]+'!':'.'):'الإجابة الصحيحة: '+(opts[k]||'')}}
-$('jAns').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||SJ.ans!=='')return;SJ.ans=b.dataset.a;st('al_join',SJ);jPush();jRender()});
+$('jAns').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||SJ.ans!=='')return;SJ.ans=b.dataset.a;st('pg_join',SJ);jPush();jRender()});
 function jConnect(){jOn=true;const ht=NS+'/'+SJ.pin+'/host';[...NS_subs()].forEach(t=>{if(t.endsWith('/host')&&t!==ht)unsub(t)});if(!NET.subs.has(ht)){jHost=null;sub(ht)}if(!NET.onUp.includes(jPush))NET.onUp.push(jPush);netStart();if(NET.up)jPush();jRender()}
 function jShow(n){$('jStep1').hidden=n!==1;$('jStep2').hidden=n!==2}
 $('openJoin').addEventListener('click',()=>{$('join').showModal();$('jErr').hidden=true;if(SJ.pin&&SJ.n){jShow(2);jConnect()}else{jShow(1);$('jPin').value=SJ.pin?AR(SJ.pin):'';setName('jName','jOther',SJ.n)}});
 $('jGo').addEventListener('click',()=>{const p=EN($('jPin').value),n=getName('jName','jOther'),x=$('jErr');
  if(!/^\d{4}$/.test(p)){x.hidden=false;x.textContent='اكتبي رمز التحدي (٤ أرقام).';return}if(!n){x.hidden=false;x.textContent='اختاري اسمك.';return}x.hidden=true;
- if(SJ.pin!==p){SJ.g='';SJ.ans=''}if(SJ.pin&&SJ.pin!==p)pub(NS+'/'+SJ.pin+'/p/'+SJ.id,null);SJ.pin=p;SJ.n=n;st('al_join',SJ);jShow(2);jConnect()});
+ if(SJ.pin!==p){SJ.g='';SJ.ans=''}if(SJ.pin&&SJ.pin!==p)pub(NS+'/'+SJ.pin+'/p/'+SJ.id,null);SJ.pin=p;SJ.n=n;st('pg_join',SJ);jShow(2);jConnect()});
 $('jLeave').addEventListener('click',()=>{jShow(1);$('jPin').value=AR(SJ.pin);setName('jName','jOther',SJ.n)});
 if(location.hash==='#join')setTimeout(()=>$('openJoin').click(),300);
 /* tools: calculator */
