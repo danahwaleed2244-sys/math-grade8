@@ -206,6 +206,9 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 .tb td{border-top:1px solid #DDE7F3;padding:4px 6px}
 .tb svg{width:120px;height:auto;display:block;margin:auto}
 .polyfig svg{width:100%;height:auto;max-height:300px}
+.reg4{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.reg4 figure{margin:0;text-align:center;font-size:14px;background:#fff;border-radius:12px;padding:6px;flex:1 1 140px;max-width:200px}
+.reg4 svg{width:100%;height:auto}
 </style>
 </head>
 <body class="stu">
@@ -213,13 +216,13 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 <h1>المضلعات والزوايا</h1>
 <p class="who">المعلمة: لطفيه الطلحي · متوسطة السيل الصغير · الصف الثاني المتوسط</p>
 <p class="idea"><b>فكرة الدرس:</b> أجد مجموع قياسات زوايا مضلع، وقياس الزاوية الداخلية لمضلع منتظم.</p>
-<nav class="tabs" aria-label="الحصص"><a href="#p1" aria-current="page">الحصة الأولى<small>مجموع الزوايا الداخلية لمضلع</small></a></nav>
-<p style="margin-top:12px">مجموع نقاطكِ في هذه الحصة: <span class="score" id="score">٠ من ٠</span></p>
+<nav class="tabs" aria-label="الحصص"><a href="#p1" id="tab1">الحصة الأولى<small>مجموع الزوايا الداخلية لمضلع</small></a><a href="#p2" id="tab2">الحصة الثانية<small>الزاوية الداخلية لمضلع منتظم</small></a></nav>
+<p style="margin-top:12px">مجموع نقاطكِ في الحصتين: <span class="score" id="score">٠ من ٠</span></p>
 <p class="idea" style="margin-top:4px;font-size:15px">تحصلين على نقطة عن كل سؤال تدريب تجيبين عنه صحيحًا من أول محاولة. والرقم الثاني هو عدد الأسئلة التي أنهيتِها.</p>
 </div></header>
 
 <main id="p1">
-<section class="band" style="padding-bottom:0"><div class="wrap"><div class="toc" id="toc"></div></div></section>
+<section class="band" style="padding-bottom:0"><div class="wrap"><div class="toc" data-toc="p1"></div></div></section>
 
 <section class="band"><div class="wrap">
 <h2>نشاط</h2>
@@ -285,6 +288,65 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 <div class="sheet card" style="max-width:640px;margin-top:12px" id="gen1"></div>
 </div></section>
 </main>
+<main id="p2" hidden>
+<section class="band" style="padding-bottom:0"><div class="wrap"><div class="toc" data-toc="p2"></div></div></section>
+
+<section class="band"><div class="wrap">
+<h2>المفردات</h2>
+<p class="idea">خمّني معنى المصطلح، ثم اضغطي على البطاقة.</p>
+<div class="grid" id="v2"></div>
+<p class="idea" style="margin-top:12px">وبما أن جميع زوايا المضلع المنتظم متطابقة، فإن قياساتها متساوية.</p>
+<div class="reg4" id="reg4"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>مفهوم: قياس الزاوية الداخلية لمضلع منتظم</h2>
+<div class="box key">
+<p><span class="hl">الخطوة ١:</span> أجد مجموع قياسات الزوايا الداخلية: جـ = (ن − ٢) × ١٨٠°.</p>
+<p style="margin-top:8px"><span class="hl">الخطوة ٢:</span> أقسم المجموع على عدد الزوايا الداخلية (ن) لأجد قياس إحداها، لأن جميع زوايا المضلع المنتظم متساوية.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>المختبر: جرّبي بنفسك</h2>
+<div class="two">
+<div class="sheet card polyfig" id="labFig2"></div>
+<div class="sheet card">
+<div class="ctl"><label for="nR2">عدد الأضلاع ن = <output id="nO2"></output></label><input type="range" id="nR2" min="3" max="20" value="6"></div>
+<div class="seg" id="labSeg2"><button type="button" aria-pressed="true">الزوايا الداخلية</button></div>
+<p class="eq" id="eqA" style="font-size:22px"></p>
+<p class="eq" id="eqB" style="font-size:22px"></p>
+<p class="note" id="nT"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>مثال: قياس الزاوية الداخلية لمضلع منتظم</h2>
+<div class="box"><p class="kicker">مثال ٢ · صفحة ١٨٩</p><div class="exbox"><div><p class="q"><b>فن العمارة:</b> استُعمل في تصميم البناء أشكال رباعية، والواجهة الأمامية للبناء مكوّنة من تكرار لمضلعات رباعية منتظمة (مربعات). أوجدي قياس الزاوية الداخلية للمربع.</p><div class="steps" id="s2"></div></div><div class="polyfig" id="fE2"></div></div></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>تحقّق من فهمك · صفحة ١٨٩</h2>
+<p class="idea">أوجدي قياس الزاوية الداخلية في المضلعات المنتظمة الآتية، وقرّبي الناتج إلى أقرب جزء من عشرة إذا لزم الأمر (الفقرات د، هـ، و):</p>
+<div class="ex" id="th2"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>واجباتي · الحصة الثانية: تأكّد وتدرّب</h2>
+<div id="hwSec2"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>مهارات التفكير العليا · صفحة ١٩٠</h2>
+<div class="ex" id="hot"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>تدرّبي أكثر</h2>
+<div class="sheet card" style="max-width:640px;margin-top:12px" id="gen2"></div>
+</div></section>
+</main>
 
 <footer class="band"><div class="wrap">الدرس ٥-٣ · الفصل ٥: الهندسة والاستدلال المكاني · رياضيات الصف الثاني المتوسط<br>إعداد المعلمة: لطفيه الطلحي · متوسطة السيل الصغير</div></footer>
 
@@ -329,12 +391,18 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 <div id="hwResSum"></div>
 <div class="scroll"><table id="hwResTab" style="width:100%;border-collapse:collapse;font-size:15px"></table></div>
 <div class="row"><button type="button" id="hwResCopy">نسخ النتائج</button><button type="button" id="hwResClear">مسح القائمة من هذا الجهاز</button></div>
+</div></dialog><dialog id="hwResG" style="max-width:min(96vw,980px)"><div class="dlg">
+<header><h3 id="hwResTitleG">نتائج واجب الحصة الثانية</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
+<p class="idea" id="hwResInfoG" style="margin:0">جارٍ الاتصال…</p>
+<div id="hwResSumG"></div>
+<div class="scroll"><table id="hwResTabG" style="width:100%;border-collapse:collapse;font-size:15px"></table></div>
+<div class="row"><button type="button" id="hwResCopyG">نسخ النتائج</button><button type="button" id="hwResClearG">مسح القائمة من هذا الجهاز</button></div>
 </div></dialog><dialog id="chal"><div class="dlg">
 <header><h3>تحدي الصف · شاشة المعلمة</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
 <div class="chHead"><div><small>رمز التحدي</small><div class="pinBig" id="chPin">----</div></div>
 <div><p>تفتح الطالبات رابط الدرس، ثم يضغطن «انضمي للتحدي» ويكتبن الرمز.</p><p style="direction:ltr;text-align:right;font-weight:700;word-break:break-all" id="chLink"></p><p><b id="chJoined">٠</b> طالبة في التحدي · <span id="chConn">جارٍ الاتصال…</span></p></div></div>
 <div id="chReady"><h3>بطاقة الخروج</h3><p class="idea" style="margin:2px 0 8px">سؤال واحد تختمين به الحصة. بعد أن تُجيب الطالبات اضغطي «إنهاء وعرض الترتيب».</p>
-<div class="row"><button type="button" class="main" data-set="p1">بطاقة خروج الحصة الأولى</button></div></div>
+<div class="row"><button type="button" class="main" data-set="p1">بطاقة خروج الحصة الأولى</button><button type="button" class="main" data-set="p2">بطاقة خروج الحصة الثانية</button></div></div>
 <div id="chEnd" hidden><p class="chQ">ترتيب الإجابات الصحيحة 🎉</p><ol class="read" id="chPodium" style="font-size:22px"></ol><div class="row"><button type="button" id="chAgain">رجوع</button></div></div>
 <div id="chEdit">
 <details id="chOwn"><summary>أو اكتبي سؤالًا بنفسكِ</summary>
@@ -446,10 +514,13 @@ function polyFig(n,o={}){
  h+=`<polygon points="${P(V)}" fill="none" stroke="#1E2B45" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
  return h}
 
-/* toc */
-{const hs=[...document.querySelectorAll('#p1 h2')];
- $('toc').innerHTML=hs.map((h,i)=>`<button type="button" data-i="${i}">${h.textContent.split(':')[0].split('(')[0].trim()}</button>`).join('');
- $('toc').addEventListener('click',e=>{const b=e.target.closest('button');if(b)hs[+b.dataset.i].scrollIntoView({behavior:'smooth',block:'start'})})}
+/* periods */
+function route(){const p=location.hash==='#p2'?'p2':'p1';$('p1').hidden=p!=='p1';$('p2').hidden=p!=='p2';
+ $('tab1').removeAttribute('aria-current');$('tab2').removeAttribute('aria-current');$(p==='p1'?'tab1':'tab2').setAttribute('aria-current','page')}
+addEventListener('hashchange',()=>{route();scrollTo({top:0})});route();
+document.querySelectorAll('[data-toc]').forEach(t=>{const hs=[...$(t.dataset.toc).querySelectorAll('h2')];
+ t.innerHTML=hs.map((h,i)=>`<button type="button" data-i="${i}">${h.textContent.split(':')[0].split('(')[0].split('·')[0].trim()}</button>`).join('');
+ t.addEventListener('click',e=>{const b=e.target.closest('button');if(b)hs[+b.dataset.i].scrollIntoView({behavior:'smooth',block:'start'})})});
 
 /* activity table */
 $('actTb').querySelector('tbody').innerHTML=[[3,1,'١ × ١٨٠° = ١٨٠°'],[4,2,'٢ × ١٨٠° = ٣٦٠°'],[5,'؟','؟'],[6,'؟','؟'],[8,'؟','؟']].map(([n,t,s])=>
@@ -537,6 +608,45 @@ try{const r=JSON.parse(localStorage.getItem(hwKey)||'null');if(r&&r.a&&r.a.lengt
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 
+/* ===== الحصة الثانية ===== */
+const rnd1=v=>Math.round(v*10)/10;
+const angOf=n=>sumOf(n)/n;
+const isEx=n=>sumOf(n)%n===0;
+const solA=n=>`جـ = (${AR(n)} − ٢) × ١٨٠° = ${AR(sumOf(n))}°، ثم ${AR(sumOf(n))} ÷ ${AR(n)} ${isEx(n)?'=':'≈'} ${AR(rnd1(angOf(n)))}°`;
+const mkA=(tag,n,q,pg)=>({n:tag,pg,f:polyFig(n,{W:260,H:150,r:56}),q:q||`أوجدي قياس الزاوية الداخلية للمضلع المنتظم ${pname(n)}${isEx(n)?'':'، وقرّبي الناتج إلى أقرب جزء من عشرة'}.`,p:[{l:'القياس =',a:rnd1(angOf(n)),tol:isEx(n)?1e-9:.05}],s:solA(n)});
+$('v2').innerHTML=[['المضلع المنتظم','هو المضلع المتطابق الأضلاع (الذي جميع أضلاعه متطابقة) والمتطابق الزوايا (الذي جميع زواياه متطابقة).']].map(([t,d])=>`<button type="button" class="flip" aria-expanded="false"><span class="t">${t}</span><span class="h">اضغطي لإظهار المعنى</span><span class="d">${d}</span></button>`).join('');
+$('v2').addEventListener('click',e=>{const b=e.target.closest('.flip');if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
+$('reg4').innerHTML=[[3,'مثلث متطابق الأضلاع'],[4,'مربع'],[5,'خماسي منتظم'],[6,'سداسي منتظم']].map(([n,t])=>`<figure>${polyFig(n,{ang:true,W:180,H:140,r:52})}<figcaption>${t}</figcaption></figure>`).join('');
+{let ang=true;
+ function lab2(){const n=+$('nR2').value,s=sumOf(n),v=angOf(n);$('nO2').textContent=AR(n);
+  $('labFig2').innerHTML=polyFig(n,{ang,W:400,H:280,r:110});
+  $('eqA').textContent=`جـ = (ن − ٢) × ١٨٠° = ${AR(n-2)} × ١٨٠° = ${AR(s)}°`;
+  $('eqB').textContent=`${AR(s)} ÷ ${AR(n)} ${isEx(n)?'=':'≈'} ${AR(rnd1(v))}°`;
+  $('nT').textContent=`المضلع المنتظم الذي له ${AR(n)} ${n<=10?'أضلاع':'ضلعًا'} فيه ${AR(n)} زوايا داخلية متساوية، قياس كل منها ${isEx(n)?'':'تقريبًا '}${AR(rnd1(v))}°.`}
+ $('nR2').addEventListener('input',lab2);
+ $('labSeg2').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ang=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',ang);lab2()});
+ lab2()}
+$('fE2').innerHTML=polyFig(4,{ang:true,W:320,H:230,r:80});
+steps('s2',[['جـ = (ن − ٢) × ١٨٠°','الخطوة ١: أوجدي مجموع قياسات الزوايا الداخلية للمربع. اكتبي المعادلة.'],['جـ = (٤ − ٢) × ١٨٠°','عوّضي عن ن بـ ٤.'],['جـ = ٢ × ١٨٠ = ٣٦٠°','بسّطي. فيكون مجموع قياسات الزوايا الداخلية هو ٣٦٠°.'],['٣٦٠ ÷ ٤ = ٩٠°','الخطوة ٢: لإيجاد قياس إحدى الزوايا الداخلية اقسمي ٣٦٠° على ٤ (عدد الزوايا الداخلية).'],['قياس إحدى الزوايا الداخلية للمضلع الرباعي المنتظم هو ٩٠°','']]);
+renderEx('th2',[['فقرة د · صفحة ١٨٩',8],['فقرة هـ · صفحة ١٨٩',7],['فقرة و · صفحة ١٨٩',20]].map(([t,n])=>({...mkA(t,n),f:polyFig(n,{W:260,H:170,r:62})})));
+const HW2=[
+ {...mkA('تأكّد ٤ · زخرفة',3,'زخرفة: يتكوّن نمط الزخرفة من تكرار مثلثات متطابقة الأضلاع. ما قياس الزاوية الداخلية لأحد هذه المثلثات؟','١٨٩'),s:'المثلث المتطابق الأضلاع مضلع منتظم: جـ = (٣ − ٢) × ١٨٠ = ١٨٠°، وقياس كل زاوية ١٨٠ ÷ ٣ = ٦٠°.'},
+ mkA('تدرّب ١١ · فن',5,'فن: هذا التشكيل مركّب من قطع زجاجية على شكل مثلثات ومضلعات خماسية منتظمة. ما قياس الزاوية الداخلية للمضلع الخماسي؟','١٩٠'),
+ mkA('تدرّب ١٣',9,null,'١٩٠'),
+ mkA('تدرّب ١٥',13,null,'١٩٠')];
+renderEx('hot',[
+ {n:'١٩ · تحدٍّ',q:'ما عدد أضلاع مضلع منتظم، قياس زاويته الداخلية ١٦٠°؟ برّري إجابتك.',p:[{l:'ن =',a:18}],s:'قياس الزاوية الداخلية = (ن − ٢) × ١٨٠ ÷ ن = ١٦٠. فـ ١٨٠ن − ٣٦٠ = ١٦٠ن، أي ٢٠ن = ٣٦٠، إذن ن = ١٨. ويمكن التحقق: (١٨ − ٢) × ١٨٠ ÷ ١٨ = ١٦٠°.'},
+ {n:'٢٠ · اكتب',q:'فسّري العلاقة بين عدد أضلاع المضلع المنتظم وقياس كل زاوية داخلية فيه.',p:[],s:'كلما زاد عدد أضلاع المضلع المنتظم زاد قياس كل زاوية داخلية فيه. مثال: المثلث ٦٠°، والمربع ٩٠°، والخماسي ١٠٨°، والسداسي ١٢٠°. فمجموع الزوايا (ن − ٢) × ١٨٠° يزداد مع ن، ثم يُقسم على ن زوايا متساوية.'}]);
+{const B=$('gen2');
+ B.innerHTML=`<h3>تدرّبي</h3><p class="q"></p><form class="row"><label for="g2in">القياس =</label><input type="text" id="g2in" inputmode="decimal" autocomplete="off"><button class="main" type="submit">تحقّقي</button><button type="button" class="tOnly" data-s>الحل</button></form><p class="note" hidden></p><button type="button" data-n>سؤال جديد</button>`;
+ const Q=B.querySelector('.q'),I=B.querySelector('input'),S=B.querySelector('[type=submit]'),F=B.querySelector('.note');let xq,last=0;
+ const nx=()=>{let n;do{n=rnd(5,30)}while(n===last||n===9||n===13);last=n;xq={a:rnd1(angOf(n)),w:solA(n),done:false,t:0};Q.textContent=`أوجدي قياس الزاوية الداخلية للمضلع المنتظم ${pname(n)}${isEx(n)?'':'، وقرّبي الناتج إلى أقرب جزء من عشرة'}.`;I.value='';F.hidden=true;I.disabled=S.disabled=false};
+ B.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(xq.done)return;const v=EN(I.value);F.hidden=false;if(v===''){F.className='note';F.textContent='أكملي الإجابة أولًا.';return}const r=Math.abs(Number(v)-xq.a)<=.0501;xq.t++;
+  if(r||xq.t>=TRIES){xq.done=true;I.disabled=S.disabled=true;tried++;if(r&&xq.t===1)ok++;sc();F.className='note '+(r?'ok':'bad');F.textContent=(r?'أحسنتِ! ':`ليست صحيحة. الإجابة الصحيحة: ${AR(xq.a)}°. `)+xq.w;return}
+  F.className='note bad';F.textContent='ليست صحيحة. راجعي حلّكِ، بقيت لكِ محاولة واحدة.'});
+ B.querySelector('[data-s]').addEventListener('click',()=>{F.hidden=false;F.className='note';F.textContent=xq.w});
+ B.querySelector('[data-n]').addEventListener('click',nx);nx()}
+
 /* ===== تحدي الصف: خادم رسائل مجاني (مثل سباق الأسئلة)، مستقل عن السبورة ===== */
 const NS='polygons-lab-chal-v1';
 const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
@@ -568,12 +678,17 @@ const BANK=[
  {t:'ما مجموع قياسات الزوايا الداخلية للمضلع الخماسي؟',ty:'mc',o:['٣٦٠°','٥٤٠°','٧٢٠°','٩٠٠°'],k:1},
  {t:'ما مجموع قياسات الزوايا الداخلية للمضلع السداسي؟',ty:'mc',o:['٥٤٠°','٧٢٠°','٨٥٠°','١٠٨٠°'],k:1},
  {t:'كم مثلثًا ينقسم إليه مضلع عدد أضلاعه ١٠ برسم قطور من رأس واحد؟',ty:'mc',o:['٨','١٠','١٢','٧'],k:0},
- {t:'ما مجموع قياسات الزوايا الداخلية للمضلع العشاري؟',ty:'mc',o:['١٤٤٠°','١٨٠٠°','١٦٢٠°','٣٦٠°'],k:0}];
+ {t:'ما مجموع قياسات الزوايا الداخلية للمضلع العشاري؟',ty:'mc',o:['١٤٤٠°','١٨٠٠°','١٦٢٠°','٣٦٠°'],k:0},
+ {t:'جميع زوايا المضلع المنتظم متطابقة.',ty:'tf',k:0},
+ {t:'ما قياس الزاوية الداخلية للمثلث المتطابق الأضلاع؟',ty:'mc',o:['٦٠°','٩٠°','١٢٠°','١٨٠°'],k:0},
+ {t:'ما قياس الزاوية الداخلية للمضلع الخماسي المنتظم؟',ty:'mc',o:['١٠٠°','١٠٨°','١٢٠°','٥٤٠°'],k:1},
+ {t:'ما قياس الزاوية الداخلية للمضلع السداسي المنتظم؟',ty:'mc',o:['٧٢٠°','١٠٨°','١٢٠°','١٣٥°'],k:2}];
 const ORD=['الأولى','الثانية','الثالثة'],BONUS=[5,3,2];
 const CH3T=['متبادلتان داخليًا','متبادلتان خارجيًا','متناظرتان'];
-const QF={p13:polyFig(13,{W:320,H:200,r:80})};
+const QF={p13:polyFig(13,{W:320,H:200,r:80}),p18:polyFig(18,{W:320,H:200,r:80})};
 const SETS={
- p1:[{t:'بطاقة خروج: ما مجموع قياسات الزوايا الداخلية للمضلع ذي ١٣ ضلعًا؟',f:'p13',ty:'mc',o:['١٩٨٠°','٢١٦٠°','٢٣٤٠°','١٨٠٠°'],k:0}]};
+ p1:[{t:'بطاقة خروج: ما مجموع قياسات الزوايا الداخلية للمضلع ذي ١٣ ضلعًا؟',f:'p13',ty:'mc',o:['١٩٨٠°','٢١٦٠°','٢٣٤٠°','١٨٠٠°'],k:0}],
+ p2:[{t:'بطاقة خروج: ما عدد أضلاع المضلع المنتظم الذي قياس زاويته الداخلية ١٦٠°؟',f:'p18',ty:'mc',o:['١٨','١٦','٢٠','٩'],k:0}]};
 
 /* teacher */
 const TC=Object.assign({pin:randPin(),g:'',s:'lobby',ty:'tf',opts:['صح','خطأ'],k:-1,text:'',f:'',set:'',idx:-1,rv:false,pts:{},done:[]},st('al_tc')||{});
@@ -891,6 +1006,99 @@ $('spin').addEventListener('click',()=>{if(spinning)return;if(!names.length){$('
  $('hwResCopy').addEventListener('click',async()=>{const L=Object.values(RES).sort((x,y)=>x.n.localeCompare(y.n,'ar'));
   const txt=L.map(x=>`${x.n}\t${x.a.filter(Boolean).length}/${HW.length}\t${HW.map((e,i)=>x.a[i]?'':e.n+' ('+x.v[i]+')').filter(Boolean).join('، ')}`).join('\n');
   try{await navigator.clipboard.writeText(txt);$('hwResCopy').textContent='تم النسخ ✓'}catch(e){$('hwResCopy').textContent='تعذّر النسخ'}setTimeout(()=>$('hwResCopy').textContent='نسخ النتائج',2000)})}
+
+/* ===== واجب الحصة الثانية ===== */
+{const sysHTML=s=>`<div class="sys">${s.map(x=>`<span>${x}</span>`).join('')}</div>`;
+const strip=t=>String(t).replace(/<[^>]*>/g,'');
+function partsHTML(id,P){if(P.length===2&&P[0].pair){const box=j=>`<span class="part" data-j="${j}"><input type="text" id="${id}-${j}" inputmode="decimal" autocomplete="off" aria-label="${P[j].l}" placeholder="${P[j].l}"></span>`;
+ return `<div class="parts pair"><span class="pp">الحل:</span><span class="pb">(</span>${box(0)}<span class="pb">،</span>${box(1)}<span class="pb">)</span></div>`}
+ return `<div class="parts">${P.map((q,j)=>q.c?`<div class="part c" data-j="${j}">${q.l?`<b>${q.l}</b>`:''}<div class="seg">${q.c.map((c,k)=>`<button type="button" data-k="${k}" aria-pressed="false">${c}</button>`).join('')}</div></div>`:`<div class="part row" data-j="${j}"><label for="${id}-${j}">${q.l||'س ='}</label><input type="text" id="${id}-${j}" inputmode="${q.time?'text':'decimal'}" autocomplete="off" ${q.time?'placeholder="١:٥٠"':''}></div>`).join('')}</div>`}
+
+const valOf=(card,j,q)=>{const part=card.querySelector(`[data-j="${j}"]`);if(q.c){const b=part.querySelector('[aria-pressed=true]');return b?b.dataset.k:''}return EN(part.querySelector('input').value)};
+function numOf(v,q){if(q.time&&v.includes(':')){const t=v.split(':').map(Number);return t.length===3?Math.round(t[0]*60+t[1]+t[2]/60):t[0]*60+t[1]}return Number(v)}
+const isRight=(q,v)=>v!==''&&(q.c?+v===q.a:Math.abs(numOf(v,q)-q.a)<=(q.tol||1e-9));
+const tm=m=>AR(Math.floor(m/60))+':'+AR(String(m%60).padStart(2,'0'));
+const pairTxt=(a,b)=>`(${AR(a)} ، ${AR(b)})`;
+const eAns=e=>e.p[0]&&e.p[0].pair?pairTxt(e.p[0].a,e.p[1].a):e.p.map(ansTxt).join(' ، ');
+const ansTxt=q=>q.c?strip(q.c[q.a]):(q.l?q.l+' ':'')+(q.time?tm(q.a):AR(q.a));
+const vTxt=(q,v)=>q.c?strip(q.c[+v]||'—'):AR(v);
+const cardTop=e=>`${e.f||''}${e.q?`<p class="q">${e.q}</p>`:''}${e.sys?sysHTML(e.sys):''}`;
+document.addEventListener('click',ev=>{const ch=ev.target.closest('.parts .seg button');if(!ch||ch.disabled)return;for(const b of ch.parentElement.children)b.setAttribute('aria-pressed',b===ch)});
+const HWSg={};
+function makeHWg(P,HW,intro){
+ const S=$('hwSec'+P),key='polygons-hw'+P,nm='hwName'+P,ot='hwOther'+P;HWSg[P]={HW,key};
+ S.innerHTML=`<p class="tOnly" style="margin:6px 0 10px"><button type="button" class="main" data-res>نتائج الطالبات وأخطاؤهن</button></p>
+ <div class="box key" data-start><p><b>${AR(HW.length)} أسئلة</b> ${intro} ثم اضغطي «سلّمي الواجب» في الأسفل لتظهر نتيجتكِ وشهادتكِ. يُسلَّم الواجب مرة واحدة فقط.</p>
+ <div class="row" style="margin-top:10px"><label for="${nm}"><b>اسمكِ:</b></label><select id="${nm}" style="max-width:260px"></select><input type="text" id="${ot}" maxlength="30" placeholder="اكتبي اسمكِ" hidden style="width:220px;text-align:start"></div></div>
+ <div class="ex" data-list>${HW.map((e,i)=>`<article class="exc" data-i="${i}"><span class="tag">${AR(i+1)}. ${e.n}${e.pg?' · صفحة '+e.pg:''}</span>${cardTop(e)}${partsHTML('hw'+P+'-'+i,e.p)}<p class="mk" style="font-weight:800" hidden></p><p class="sol" hidden>${e.s}</p></article>`).join('')}</div>
+ <div class="box" data-foot style="text-align:center"><p class="idea" data-left style="margin:0 auto 10px"></p><button type="button" class="main" data-submit style="font-size:20px;padding:12px 28px">سلّمي الواجب</button><p class="note bad" data-err hidden style="margin-top:10px"></p></div>
+ <div data-result hidden></div>
+ <p style="text-align:center;margin-top:12px"><button type="button" data-reset class="tOnly" hidden>إعادة الواجب من البداية (يظهر للمعلمة فقط)</button></p>`;
+ const q=s=>S.querySelector(s),cards=[...q('[data-list]').children];
+ bindName(nm,ot);
+ const vals=()=>HW.map((e,i)=>e.p.map((p,j)=>valOf(cards[i],j,p)));
+ const left=()=>{const n=vals().filter(v=>v.some(x=>x==='')).length;q('[data-left]').textContent=n?`بقي ${AR(n)} من ${AR(HW.length)} أسئلة بدون إجابة كاملة`:'أجبتِ عن كل الأسئلة 👍'};
+ q('[data-list]').addEventListener('input',left);q('[data-list]').addEventListener('click',()=>setTimeout(left));left();
+ function show(r){
+  HW.forEach((e,i)=>{const c=cards[i],good=r.a[i];
+   e.p.forEach((p,j)=>{const part=c.querySelector(`[data-j="${j}"]`),v=(r.v[i]||[])[j]??'';if(p.c)part.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.k===v);b.disabled=true});else{const inp=part.querySelector('input');inp.value=AR(v);inp.disabled=true}});
+   c.classList.add(good?'hw-ok':'hw-no');const mk=c.querySelector('.mk');mk.hidden=false;mk.textContent=good?'✓ صحيحة':'✗ الإجابة: '+eAns(e);mk.style.color=good?'var(--ok)':'var(--bad)';c.querySelector('.sol').hidden=good});
+  setName(nm,ot,r.n);$(nm).disabled=true;$(ot).disabled=true;q('[data-foot]').hidden=true;
+  const s=r.a.filter(Boolean).length,T=HW.length,pc=s/T;
+  const msg=pc===1?'أداء كامل! أنتِ مبدعة 🌟':pc>=.83?'رائع! عمل متميّز':pc>=.58?'جيد جدًا، راجعي الأسئلة الخاطئة':'بداية جيدة، راجعي الأمثلة ثم الأسئلة الخاطئة';
+  const stars=Math.max(1,Math.round(pc*5)),R=q('[data-result]');R.hidden=false;
+  R.innerHTML=`<div class="note ${pc>=.58?'ok':'bad'}" style="text-align:center;font-size:19px;margin-top:14px">نتيجتكِ: ${AR(s)} من ${AR(T)}. الأسئلة الخاطئة ملوّنة بالأحمر وتحتها الحل.</div>
+  <div class="cert"><h3>شهادة شكر وتقدير</h3><p>تتقدّم معلمة الرياضيات بالشكر والتقدير للطالبة</p><p class="nm"></p>
+  <p>لإنجازها واجب درس <b>المضلعات والزوايا</b> (${P==='1'?'الحصة الأولى':'الحصة الثانية'})</p><div class="sc">${AR(s)} من ${AR(T)}</div><p class="stars" aria-label="${stars} من ٥ نجوم">${'★'.repeat(stars)}${'☆'.repeat(5-stars)}</p><p style="font-weight:700">${msg}</p>
+  ${s<T?`<p style="font-size:15px;color:var(--bad);margin-top:6px">أسئلة تحتاج مراجعة: ${HW.map((e,i)=>r.a[i]?null:e.n).filter(Boolean).join('، ')}</p>`:''}<div class="meta"><span>المعلمة: لطفيه الطلحي</span><span>متوسطة السيل الصغير · الصف الثاني المتوسط</span><span>${hwDate(r.t)}</span></div></div>
+  <p class="idea" style="text-align:center;margin:12px auto 0">📸 صوّري الشهادة وأرسليها لمعلمتكِ.</p><p class="note" data-sent style="text-align:center;margin-top:8px">جارٍ إرسال نتيجتكِ لمعلمتكِ…</p>`;
+  R.querySelector('.nm').textContent=r.n;q('[data-reset]').hidden=false;document.dispatchEvent(new CustomEvent('hwg-done',{detail:{P,r}}))}
+ q('[data-reset]').addEventListener('click',()=>{try{localStorage.removeItem(key)}catch(e){}location.reload()});
+ q('[data-submit]').addEventListener('click',()=>{const n=getName(nm,ot),x=q('[data-err]');
+  if(!n){x.hidden=false;x.textContent=$(nm).value===OTHER?'اكتبي اسمكِ في أعلى الواجب.':'اختاري اسمكِ في أعلى الواجب.';q('[data-start]').scrollIntoView({behavior:'smooth'});return}
+  const v=vals(),miss=v.filter(a=>a.some(t=>t==='')).length;
+  if(miss){x.hidden=false;x.textContent=`بقي ${AR(miss)} أسئلة بدون إجابة كاملة. أجيبي عنها كلها ثم سلّمي.`;return}x.hidden=true;
+  const r={n,v,a:HW.map((e,i)=>e.p.every((p,j)=>isRight(p,v[i][j]))),t:Date.now()};
+  try{localStorage.setItem(key,JSON.stringify(r))}catch(e){}show(r);q('[data-result]').scrollIntoView({behavior:'smooth'})});
+ try{const r=JSON.parse(localStorage.getItem(key)||'null');if(r&&r.a&&r.a.length===HW.length)show(r)}catch(e){}
+}
+
+makeHWg('2',HW2,'من تأكّد (٤، صفحة ١٨٩) وتدرّب (١١ و١٣ و١٥، صفحة ١٩٠). أوجدي قياس الزاوية الداخلية، وقرّبي الناتج إلى أقرب جزء من عشرة إذا لزم الأمر،');
+/* ===== إرسال نتائج الواجب للمعلمة ===== */
+{let sid=null;try{sid=localStorage.getItem('polygons-hwg-id')||null;if(!sid){sid=Math.random().toString(36).slice(2,12);localStorage.setItem('polygons-hwg-id',sid)}}catch(e){sid=Math.random().toString(36).slice(2,12)}
+ const HNS=P=>'polygons-lab-hw-v1/hw'+P;
+ const sentMsg=(P,ok)=>{const e=$('hwSec'+P).querySelector('[data-sent]');if(!e)return;e.className='note '+(ok?'ok':'');e.textContent=ok?'✓ وصلت نتيجتكِ لمعلمتكِ.':'لم تصل النتيجة بعد (تحقّقي من الإنترنت). صوّري الشهادة وأرسليها لمعلمتكِ.'};
+ function send(P,r){if(r.sent){sentMsg(P,true);return}const key=HWSg[P].key;
+  const go=()=>{if(!NET.client)return;NET.client.publish(HNS(P)+'/'+sid,JSON.stringify({n:r.n,v:r.v,a:r.a,t:r.t}),{qos:1,retain:true},err=>{sentMsg(P,!err);if(!err){r.sent=1;try{const x=JSON.parse(localStorage.getItem(key));if(x){x.sent=1;localStorage.setItem(key,JSON.stringify(x))}}catch(e){}}})};
+  if(NET.up)go();else{NET.onUp.push(go);netStart();setTimeout(()=>{if(!NET.up)sentMsg(P,false)},15000)}}
+ document.addEventListener('hwg-done',e=>send(e.detail.P,e.detail.r));
+ const RES={},tOn={};let cur='2';
+ for(const P of ['2']){try{RES[P]=JSON.parse(localStorage.getItem('polygons-hw'+P+'-results')||'{}')||{}}catch(e){RES[P]={}}}
+ const saveRes=P=>{try{localStorage.setItem('polygons-hw'+P+'-results',JSON.stringify(RES[P]))}catch(e){}};
+ NET.handlers.push((topic,d)=>{for(const P of ['2']){if(!tOn[P]||!topic.startsWith(HNS(P)+'/'))continue;const id=topic.slice(HNS(P).length+1),HW=HWSg[P].HW;
+  if(!d||!Array.isArray(d.a)||d.a.length!==HW.length||!Array.isArray(d.v))return;
+  RES[P][id]={n:String(d.n||'').slice(0,30),v:d.v.map(x=>(Array.isArray(x)?x:[]).map(y=>String(y).slice(0,12))),a:d.a.map(Boolean),t:+d.t||Date.now()};saveRes(P);if(P===cur)renderRes()}});
+ const herAns=(e,v)=>e.p[0]&&e.p[0].pair?pairTxt((v||[])[0]??'',(v||[])[1]??''):e.p.map((q,j)=>vTxt(q,(v||[])[j]??'')).join(' ، ');
+ function renderRes(){const P=cur,HW=HWSg[P].HW,L=Object.values(RES[P]).sort((x,y)=>x.n.localeCompare(y.n,'ar')||x.t-y.t);
+  $('hwResTitleG').textContent='نتائج واجب الحصة الثانية';
+  $('hwResInfoG').textContent=(NET.up?'متصل · ':'')+`سلّمت ${AR(new Set(L.map(x=>x.n).filter(n=>CLASS.includes(n))).size)} من ${AR(CLASS.length)} طالبة`+(L.some(x=>!CLASS.includes(x.n))?' (ومعهن أسماء من خارج الفصل)':'')+(L.length?'':'. تظهر النتائج هنا تلقائيًا عندما تسلّم الطالبات.');
+  const miss=HW.map((e,i)=>L.filter(x=>!x.a[i]).length),mx=Math.max(...miss);
+  $('hwResSumG').innerHTML=L.length?`<p style="margin:8px 0 0;font-weight:700">عدد الأخطاء في كل سؤال:</p><div class="qbar">${HW.map((e,i)=>`<span class="${miss[i]&&miss[i]===mx?'hi':''}">${e.n}: ${AR(miss[i])}</span>`).join('')}</div>`:'';
+  const done=new Set(L.map(x=>x.n)),notYet=CLASS.filter(n=>!done.has(n));
+  $('hwResTabG').innerHTML=L.length?`<tr><th>الطالبة</th><th>الدرجة</th><th>الأخطاء (إجابتها ← الصحيحة)</th><th>الوقت</th></tr>`+L.map(x=>{const s=x.a.filter(Boolean).length;
+   const er=HW.map((e,i)=>x.a[i]?'':`${e.n}: ${esc(herAns(e,x.v[i]))} ← ${esc(eAns(e))}`).filter(Boolean).join('<br>')||'<span style="color:var(--ok);font-weight:700">لا أخطاء</span>';
+   return `<tr><td><b>${esc(x.n)}</b>${CLASS.includes(x.n)?'':'<br><small style="color:var(--muted)">من خارج الفصل</small>'}</td><td style="white-space:nowrap;font-weight:800">${AR(s)} من ${AR(HW.length)}</td><td>${er}</td><td style="white-space:nowrap;color:var(--muted)">${hwDate(x.t)}</td></tr>`}).join('')
+   +(notYet.length?`<tr><td colspan="4" style="color:var(--muted)">لم تسلّم بعد: ${notYet.map(esc).join('، ')}</td></tr>`:''):''}
+ for(const P of ['2']){
+  try{const r=JSON.parse(localStorage.getItem(HWSg[P].key)||'null');if(r&&r.a)send(P,r)}catch(e){}
+  $('hwSec'+P).querySelector('[data-res]').addEventListener('click',()=>{cur=P;$('hwResG').showModal();if(!tOn[P]){tOn[P]=true;sub(HNS(P)+'/+');netStart()}renderRes()})}
+ NET.onUp.push(()=>{if($('hwResG').open)renderRes()});
+ $('hwResClearG').addEventListener('click',()=>{RES[cur]={};saveRes(cur);renderRes()});
+ $('hwResCopyG').addEventListener('click',async()=>{const HW=HWSg[cur].HW,L=Object.values(RES[cur]).sort((x,y)=>x.n.localeCompare(y.n,'ar'));
+  const txt=L.map(x=>`${x.n}\t${x.a.filter(Boolean).length}/${HW.length}\t${HW.map((e,i)=>x.a[i]?'':e.n+' ('+herAns(e,x.v[i])+')').filter(Boolean).join('، ')}`).join('\n');
+  try{await navigator.clipboard.writeText(txt);$('hwResCopyG').textContent='تم النسخ ✓'}catch(e){$('hwResCopyG').textContent='تعذّر النسخ'}setTimeout(()=>$('hwResCopyG').textContent='نسخ النتائج',2000)})}
+
+}
 
 }
 </script>
