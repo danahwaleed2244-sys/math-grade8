@@ -711,30 +711,29 @@ function elimList(S,op){const{a1,b1,c1,a2,b2,c2,v}=S,sg=op==='add'?1:-1,A=rd6(a1
  L.push([`${TM(ocoef,other,true)} = ${AR(R)}`,'بسّطي']);
  if(ocoef!==1)L.push([`${other} = ${AR(oval)}`,'اقسمي كلا الطرفين على '+AR(ocoef)]);
  L.push(['#',`إذن الحل هو: <b>(${AR(x)} ، ${AR(y)})</b>.`]);return L}
-function makeLab(box,list){const B=$(box),sid=box+'S';
- B.innerHTML=`<h3>جرّبي بنفسكِ</h3><p class="idea">اختاري نظامًا من الدرس أو غيّري الأعداد، ثم قرّري: هل تجمعين المعادلتين أم تطرحينهما؟ المطلوب أن يختفي أحد المتغيرين.</p>
- <div class="row" style="margin-top:8px;max-width:520px"><label for="${box}-sel"><b>النظام:</b></label><select id="${box}-sel">${list.map((p,k)=>`<option value="${k}">${p.name}</option>`).join('')}</select></div>
- <div class="eqin-wrap" data-rows></div>
- <div class="seg" style="margin-top:10px"><button type="button" class="main" data-op="add">اجمعي المعادلتين (+)</button><button type="button" data-op="sub">اطرحي المعادلتين (−)</button></div>
- <div data-res style="margin-top:10px"></div><p class="note" data-msg hidden></p><div id="${sid}"></div>`;
- const sel=$(box+'-sel'),rows=B.querySelector('[data-rows]'),res=B.querySelector('[data-res]'),msg=B.querySelector('[data-msg]'),out=$(sid);let S;
- const clear=()=>{res.innerHTML='';msg.hidden=true;out.innerHTML=''};
- function load(){S=Object.assign({},list[+sel.value]);const v=S.v;clear();
-  const eq=n=>`<div class="eqin"><input type="text" inputmode="decimal" autocomplete="off" data-f="a${n}" value="${AR(S['a'+n])}" aria-label="معامل ${v[0]}"><b>${v[0]}</b><b>+</b><input type="text" inputmode="decimal" autocomplete="off" data-f="b${n}" value="${AR(S['b'+n])}" aria-label="معامل ${v[1]}"><b>${v[1]}</b><b>=</b><input type="text" inputmode="decimal" autocomplete="off" data-f="c${n}" value="${AR(S['c'+n])}" aria-label="الطرف الأيمن"></div>`;
-  rows.innerHTML=eq(1)+eq(2);
-  rows.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>{const n=Number(EN(i.value));if(i.value!==''&&!isNaN(n))S[i.dataset.f]=n;clear()}))}
- function go(op){const{a1,b1,c1,a2,b2,c2,v}=S,sg=op==='add'?1:-1,A=rd6(a1+sg*a2),Bc=rd6(b1+sg*b2),C=rd6(c1+sg*c2);
-  res.innerHTML=sysHTML([EQ(a1,b1,c1,v),(op==='add'?'(+) ':'(−) ')+EQ(a2,b2,c2,v),'<i style="display:block;border-top:2px solid var(--ink);width:100%"></i>',EQ(A,Bc,C,v)]);
-  const eA=Math.abs(A)<1e-9,eB=Math.abs(Bc)<1e-9;msg.hidden=false;out.innerHTML='';
-  if(eA&&eB){msg.className='note bad';msg.textContent='اختفى المتغيران معًا، فلا يمكن حل هذا النظام بهذه الطريقة هنا. غيّري الأعداد.'}
-  else if(eA||eB){msg.className='note ok';msg.innerHTML=`أحسنتِ! حُذف المتغير ${eA?v[0]:v[1]} ✓ <button type="button" data-cont style="margin-inline-start:8px">أكملي الحل خطوة خطوة</button>`;
-   msg.querySelector('[data-cont]').addEventListener('click',()=>{steps(sid,elimList(S,op));out.scrollIntoView({behavior:'smooth',block:'nearest'})})}
-  else{msg.className='note bad';msg.textContent='لم يُحذف أي متغير، جرّبي العملية الأخرى.'}}
- B.querySelectorAll('[data-op]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.op)));
+const N=n=>(n<0?'−':'')+AR(Math.abs(n));
+const HL=(a,b,c,v,t)=>{const x=TM(a,v[0],true),y=TM(b,v[1],false);return (t===0?`<mark class="hl">${x}</mark>`:x)+(t===1?`<mark class="hl">${y}</mark>`:y)+' = '+AR(c)};
+function walk(S){const{a1,b1,c1,a2,b2,c2,v}=S,eX=(a1+a2===0)||(a1===a2),add=eX?a1+a2===0:b1+b2===0,op=add?'add':'sub',t=eX?0:1,ev=v[t],p=eX?a1:b1,q=eX?a2:b2;
+ const det=a1*b2-a2*b1,x=rd6((c1*b2-c2*b1)/det),y=rd6((a1*c2-a2*c1)/det),L=elimList(S,op);
+ L.splice(3,0,[`${N(p)}${ev} ${add?'+':'−'} (${N(q)}${ev}) = ٠`,`اختفى المتغير ${ev} ✓`]);
+ const last=L.pop();
+ L.push(['#','<b>تحقّقي:</b> عوّضي القيمتين في المعادلة الثانية.'],[`${PM(a2,x,true)}${PM(b2,y,false)} = ${AR(rd6(a2*x+b2*y))}`,`✓ تساوي ${AR(c2)}`],last);
+ return [['#','<b>ابدئي:</b> انظري إلى معاملات المتغيرين. أيّ متغير معاملاه متساويان أو متعاكسان؟'],[`${HL(a1,b1,c1,v,t)}<br>${HL(a2,b2,c2,v,t)}`,`معاملا ${ev}: ${N(p)} و ${N(q)}`],['#',`❓ <b>فكّري:</b> هل نجمع المعادلتين أم نطرحهما لنحذف ${ev}؟`],[add?'نجمع (+)':'نطرح (−)',add?`لأن المعاملين متعاكسان: ${N(p)} + (${N(q)}) = ٠`:`لأن المعاملين متساويان: ${N(p)} − (${N(q)}) = ٠`]].concat(L)}
+function newSys(kind){const v=['س','ص'];for(;;){const x=rnd(-5,8),y=rnd(-5,8),k=rnd(2,6)*(Math.random()<.4?-1:1);let a1=rnd(1,6),a2=rnd(1,6)*(Math.random()<.4?-1:1);
+  if(kind==='add'){if(a1+a2===0||a1===a2)continue;const S={a1,b1:k,a2,b2:-k,v};S.c1=a1*x+S.b1*y;S.c2=a2*x+S.b2*y;if(Math.abs(S.c1)>60||Math.abs(S.c2)>60)continue;S.name='نظام جديد';return S}
+  if(a1===a2||a1+a2===0)continue;const S={a1,b1:k,a2,b2:k,v};S.c1=a1*x+k*y;S.c2=a2*x+k*y;if(Math.abs(S.c1)>60||Math.abs(S.c2)>60)continue;S.name='نظام جديد';return S}}
+function makeLab(box,list,kind){const B=$(box),sid=box+'S';
+ B.innerHTML=`<h3>حلّ معي خطوة بخطوة</h3><p class="idea">اختاري نظامًا من الكتاب أو اضغطي «نظام جديد»، ثم اضغطي «الخطوة التالية». قبل كل خطوة يظهر سؤال: فكّري في إجابتكِ ثم اكشفي.</p>
+ <div class="row" style="margin-top:8px;max-width:620px"><label for="${box}-sel"><b>النظام:</b></label><select id="${box}-sel">${list.map((p,k)=>`<option value="${k}">${p.name}</option>`).join('')}<option value="r">نظام جديد (عشوائي)</option></select><button type="button" class="main" data-new>نظام جديد</button></div>
+ <div data-res style="margin:10px 0"></div><div id="${sid}"></div>`;
+ const sel=$(box+'-sel'),res=B.querySelector('[data-res]');let S;
+ function show(){res.innerHTML=sysHTML([EQ(S.a1,S.b1,S.c1,S.v),EQ(S.a2,S.b2,S.c2,S.v)]);steps(sid,walk(S))}
+ function load(){S=sel.value==='r'?newSys(kind):Object.assign({},list[+sel.value]);show()}
+ B.querySelector('[data-new]').addEventListener('click',()=>{sel.value='r';load()});
  sel.addEventListener('change',load);load()}
 const SYS=(a1,b1,c1,a2,b2,c2,v,name)=>({a1,b1,c1,a2,b2,c2,v,name});
-makeLab('lab1',[SYS(4,6,32,3,-6,3,['س','ص'],'مثال ١: ٤س + ٦ص = ٣٢ ، ٣س − ٦ص = ٣'),SYS(-3,5,-11,3,7,-1,['س','ص'],'مثال ٢: −٣س + ٥ص = −١١ ، ٣س + ٧ص = −١'),SYS(8,5,38,-8,2,4,['س','ص'],'تأكّد ٢: ٨س + ٥ص = ٣٨ ، −٨س + ٢ص = ٤'),SYS(-1,1,7,1,1,1,['ف','و'],'تدرّب ٦: −ف + و = ٧ ، ف + و = ١'),SYS(9,6,78,3,-6,-30,['س','ص'],'تدرّب ١٠: ٩س + ٦ص = ٧٨ ، ٣س − ٦ص = −٣٠')]);
-makeLab('lab2',[SYS(5,2,6,9,2,22,['ر','ت'],'مثال ٣: ٥ر + ٢ت = ٦ ، ٩ر + ٢ت = ٢٢'),SYS(8.5,7.5,299.5,8.5,15,412,['جـ','د'],'مثال ٤: ٨٫٥جـ + ٧٫٥د = ٢٩٩٫٥ ، ٨٫٥جـ + ١٥د = ٤١٢'),SYS(5,-1,7,7,-1,11,['م','ب'],'تأكّد ١: ٥م − ب = ٧ ، ٧م − ب = ١١'),SYS(7,3,-6,7,-2,-31,['ف','جـ'],'تأكّد ٣: ٧ف + ٣جـ = −٦ ، ٧ف − ٢جـ = −٣١'),SYS(1,4,-4,1,10,-16,['أ','ب'],'تدرّب ٩: أ + ٤ب = −٤ ، أ + ١٠ب = −١٦'),SYS(6,-2,1,10,-2,5,['س','ص'],'تدرّب ١١: ٦س − ٢ص = ١ ، ١٠س − ٢ص = ٥')]);
+makeLab('lab1',[SYS(4,6,32,3,-6,3,['س','ص'],'مثال ١: ٤س + ٦ص = ٣٢ ، ٣س − ٦ص = ٣'),SYS(-3,5,-11,3,7,-1,['س','ص'],'مثال ٢: −٣س + ٥ص = −١١ ، ٣س + ٧ص = −١'),SYS(8,5,38,-8,2,4,['س','ص'],'تأكّد ٢: ٨س + ٥ص = ٣٨ ، −٨س + ٢ص = ٤'),SYS(-1,1,7,1,1,1,['ف','و'],'تدرّب ٦: −ف + و = ٧ ، ف + و = ١'),SYS(9,6,78,3,-6,-30,['س','ص'],'تدرّب ١٠: ٩س + ٦ص = ٧٨ ، ٣س − ٦ص = −٣٠')],'add');
+makeLab('lab2',[SYS(5,2,6,9,2,22,['ر','ت'],'مثال ٣: ٥ر + ٢ت = ٦ ، ٩ر + ٢ت = ٢٢'),SYS(8.5,7.5,299.5,8.5,15,412,['جـ','د'],'مثال ٤: ٨٫٥جـ + ٧٫٥د = ٢٩٩٫٥ ، ٨٫٥جـ + ١٥د = ٤١٢'),SYS(5,-1,7,7,-1,11,['م','ب'],'تأكّد ١: ٥م − ب = ٧ ، ٧م − ب = ١١'),SYS(7,3,-6,7,-2,-31,['ف','جـ'],'تأكّد ٣: ٧ف + ٣جـ = −٦ ، ٧ف − ٢جـ = −٣١'),SYS(1,4,-4,1,10,-16,['أ','ب'],'تدرّب ٩: أ + ٤ب = −٤ ، أ + ١٠ب = −١٦'),SYS(6,-2,1,10,-2,5,['س','ص'],'تدرّب ١١: ٦س − ٢ص = ١ ، ١٠س − ٢ص = ٥')],'sub');
 
 
 /* tools: calculator */
