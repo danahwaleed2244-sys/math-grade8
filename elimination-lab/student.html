@@ -309,6 +309,8 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 
 <section class="band"><div class="wrap">
 <h2>تدرّبي أكثر</h2>
+<p class="idea">باقي تمارين الكتاب من تأكّد وتدرّب للتدرّب فقط (بدون تسليم)، ثم أسئلة جديدة كل مرة.</p>
+<div class="ex" id="more1"></div>
 <div class="sheet card" style="max-width:640px;margin-top:12px" id="gen1"></div>
 </div></section>
 </main>
@@ -370,6 +372,8 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 
 <section class="band"><div class="wrap">
 <h2>تدرّبي أكثر</h2>
+<p class="idea">باقي تمارين الكتاب من تأكّد وتدرّب للتدرّب فقط (بدون تسليم)، ثم أسئلة جديدة كل مرة.</p>
+<div class="ex" id="more2"></div>
 <div class="sheet card" style="max-width:640px;margin-top:12px" id="gen2"></div>
 </div></section>
 </main>
@@ -607,18 +611,21 @@ renderEx('th2',[
  {n:'٣',pg:'١٧٣',q:'حلّي النظام: ٨ب + ٣جـ = ١١ ، ٨ب + ٧جـ = ٧. اختاري الحل الصحيح:',p:[{c:['أ) (١٫٥ ، −١)','ب) (١٫٧٥ ، −١)','جـ) (١٫٧٥ ، ١)','د) (١٫٥ ، ١)'],a:1}],s:'معاملا ب متساويان، إذن نطرح: −٤جـ = ٤ ← جـ = −١. ثم ٨ب + ٣(−١) = ١١ ← ٨ب = ١٤ ← ب = ١٫٧٥. الحل (١٫٧٥ ، −١)، الإجابة ب.'},
  {n:'٤ · حفلات',pg:'١٧٤',q:'أقام مسفر ومحمود حفلًا بمناسبة نجاحهما، فإذا كان عدد الأصدقاء الذين دعاهم مسفر يقل بـ ٥ عن الذين دعاهم محمود، وكان مجموع الأصدقاء المدعوين ٤٧، فكم شخصًا دعا كل منهما؟',p:[{l:'عدد أصدقاء مسفر =',a:21},{l:'عدد أصدقاء محمود =',a:26}],
   s:'لتكن س عدد أصدقاء مسفر، ص عدد أصدقاء محمود: س + ص = ٤٧ ، ص − س = ٥. نجمع: ٢ص = ٥٢ ← ص = ٢٦. ثم س = ٤٧ − ٢٦ = ٢١. مسفر ٢١ شخصًا، ومحمود ٢٦ شخصًا.'}]);
-const HW1=[
+const BK1=[
  {n:'تأكّد ٢',pg:'١٧٤',sys:['٨س + ٥ص = ٣٨','−٨س + ٢ص = ٤'],p:XY(1,6),s:'نجمع المعادلتين فيُحذف س: ٧ص = ٤٢ ← ص = ٦. ثم ٨س + ٥(٦) = ٣٨ ← ٨س = ٨ ← س = ١. الحل: (١ ، ٦).'},
  {n:'تأكّد ٤',pg:'١٧٤',q:'ما العددان اللذان مجموعهما ٢٤، وخمسة أمثال الأول ناقص الثاني يساوي ١٢؟',p:[{l:'العدد الأول =',a:6},{l:'العدد الثاني =',a:18}],s:'لتكن س الأول، ص الثاني: س + ص = ٢٤ ، ٥س − ص = ١٢. نجمع: ٦س = ٣٦ ← س = ٦. ثم ٦ + ص = ٢٤ ← ص = ١٨. العددان: ٦ و ١٨.'},
  {n:'تدرّب ٦',pg:'١٧٥',sys:['−ف + و = ٧','ف + و = ١'],p:XYL('ف','و',-3,4),s:'نجمع فيُحذف ف: ٢و = ٨ ← و = ٤. ثم ف + ٤ = ١ ← ف = −٣. الحل: (−٣ ، ٤).'},
  {n:'تدرّب ١٠',pg:'١٧٥',sys:['٩س + ٦ص = ٧٨','٣س − ٦ص = −٣٠'],p:XY(4,7),s:'نجمع فيُحذف ص: ١٢س = ٤٨ ← س = ٤. ثم ٩(٤) + ٦ص = ٧٨ ← ٦ص = ٤٢ ← ص = ٧. الحل: (٤ ، ٧).'},
  {n:'تدرّب ١٢',pg:'١٧٥',q:'ما العددان اللذان مجموعهما ٢٢ والفرق بينهما ١٢؟',p:[{l:'العدد الأكبر =',a:17},{l:'العدد الأصغر =',a:5}],s:'لتكن س الأكبر، ص الأصغر: س + ص = ٢٢ ، س − ص = ١٢. نجمع: ٢س = ٣٤ ← س = ١٧. ثم ١٧ + ص = ٢٢ ← ص = ٥. العددان: ١٧ و ٥.'}];
-const HW2=[
+const BK2=[
  {n:'تأكّد ١',pg:'١٧٤',sys:['٥م − ب = ٧','٧م − ب = ١١'],p:XYL('م','ب',2,3),s:'معاملا ب متساويان، نطرح: −٢م = −٤ ← م = ٢. ثم ٥(٢) − ب = ٧ ← ب = ٣. الحل: (٢ ، ٣).'},
  {n:'تأكّد ٣',pg:'١٧٤',sys:['٧ف + ٣جـ = −٦','٧ف − ٢جـ = −٣١'],p:XYL('ف','جـ',-3,5),s:'معاملا ف متساويان، نطرح: ٥جـ = ٢٥ ← جـ = ٥. ثم ٧ف + ٣(٥) = −٦ ← ٧ف = −٢١ ← ف = −٣. الحل: (−٣ ، ٥).'},
  {n:'تدرّب ٩',pg:'١٧٥',sys:['أ + ٤ب = −٤','أ + ١٠ب = −١٦'],p:XYL('أ','ب',4,-2),s:'معاملا أ متساويان، نطرح: −٦ب = ١٢ ← ب = −٢. ثم أ + ٤(−٢) = −٤ ← أ = ٤. الحل: (٤ ، −٢).'},
  {n:'تدرّب ١١',pg:'١٧٥',sys:['٦س − ٢ص = ١','١٠س − ٢ص = ٥'],p:XY(1,2.5),s:'معاملا ص متساويان، نطرح: −٤س = −٤ ← س = ١. ثم ٦(١) − ٢ص = ١ ← −٢ص = −٥ ← ص = ٢٫٥. الحل: (١ ، ٢٫٥).'},
  {n:'تدرّب ١٨ · فن العمارة',pg:'١٧٥',q:'يبلغ مجموع ارتفاعي برجي المملكة والفيصلية معًا ٥٦٧ مترًا، ويزيد ارتفاع برج المملكة على برج الفيصلية بـ ٣٣ مترًا. ما ارتفاع كل برج؟',p:[{l:'برج المملكة (م) =',a:300},{l:'برج الفيصلية (ف) =',a:267}],s:'م + ف = ٥٦٧ ، م − ف = ٣٣. نجمع: ٢م = ٦٠٠ ← م = ٣٠٠. ثم ٣٠٠ + ف = ٥٦٧ ← ف = ٢٦٧. ارتفاع برج المملكة ٣٠٠ م، والفيصلية ٢٦٧ م.'}];
+const HW1=[BK1[0],BK1[4]],MORE1=[BK1[1],BK1[2],BK1[3]];
+const HW2=[BK2[0],BK2[4]],MORE2=[BK2[1],BK2[2],BK2[3]];
+renderEx('more1',MORE1);renderEx('more2',MORE2);
 
 /* ===== نشاط سريع ===== */
 renderEx('quick1',[
@@ -639,7 +646,7 @@ const HWS={};
 function makeHW(P,HW,intro){
  const S=$('hwSec'+P),key='elim-hw'+P,nm='hwName'+P,ot='hwOther'+P;HWS[P]={HW,key};
  S.innerHTML=`<p class="tOnly" style="margin:6px 0 10px"><button type="button" class="main" data-res>نتائج الطالبات وأخطاؤهن</button></p>
- <div class="box key" data-start><p><b>${AR(HW.length)} أسئلة</b> ${intro} ثم اضغطي «سلّمي الواجب» في الأسفل لتظهر نتيجتكِ وشهادتكِ. يُسلَّم الواجب مرة واحدة فقط.</p>
+ <div class="box key" data-start><p><b>${HW.length===2?'سؤالان':AR(HW.length)+' أسئلة'}</b> ${intro} ثم اضغطي «سلّمي الواجب» في الأسفل لتظهر نتيجتكِ وشهادتكِ. يُسلَّم الواجب مرة واحدة فقط.</p>
  <div class="row" style="margin-top:10px"><label for="${nm}"><b>اسمكِ:</b></label><select id="${nm}" style="max-width:260px"></select><input type="text" id="${ot}" maxlength="30" placeholder="اكتبي اسمكِ" hidden style="width:220px;text-align:start"></div></div>
  <div class="ex" data-list>${HW.map((e,i)=>`<article class="exc" data-i="${i}"><span class="tag">${AR(i+1)}. ${e.n} · صفحة ${e.pg||'١٧٤'}</span>${cardTop(e)}${partsHTML('hw'+P+'-'+i,e.p)}<p class="mk" style="font-weight:800" hidden></p><p class="sol" hidden>${e.s}</p></article>`).join('')}</div>
  <div class="box" data-foot style="text-align:center"><p class="idea" data-left style="margin:0 auto 10px"></p><button type="button" class="main" data-submit style="font-size:20px;padding:12px 28px">سلّمي الواجب</button><p class="note bad" data-err hidden style="margin-top:10px"></p></div>
@@ -648,7 +655,7 @@ function makeHW(P,HW,intro){
  const q=s=>S.querySelector(s),cards=[...q('[data-list]').children];
  bindName(nm,ot);
  const vals=()=>HW.map((e,i)=>e.p.map((p,j)=>valOf(cards[i],j,p)));
- const left=()=>{const n=vals().filter(v=>v.some(x=>x==='')).length;q('[data-left]').textContent=n?`بقي ${AR(n)} من ${AR(HW.length)} أسئلة بدون إجابة كاملة`:'أجبتِ عن كل الأسئلة 👍'};
+ const left=()=>{const n=vals().filter(v=>v.some(x=>x==='')).length;q('[data-left]').textContent=n?`بقي ${n===1?'سؤال':n===2?'سؤالان':AR(n)+' أسئلة'} بدون إجابة كاملة`:'أجبتِ عن كل الأسئلة 👍'};
  q('[data-list]').addEventListener('input',left);q('[data-list]').addEventListener('click',()=>setTimeout(left));left();
  function show(r){
   HW.forEach((e,i)=>{const c=cards[i],good=r.a[i];
@@ -668,13 +675,13 @@ function makeHW(P,HW,intro){
  q('[data-submit]').addEventListener('click',()=>{const n=getName(nm,ot),x=q('[data-err]');
   if(!n){x.hidden=false;x.textContent=$(nm).value===OTHER?'اكتبي اسمكِ في أعلى الواجب.':'اختاري اسمكِ في أعلى الواجب.';q('[data-start]').scrollIntoView({behavior:'smooth'});return}
   const v=vals(),miss=v.filter(a=>a.some(t=>t==='')).length;
-  if(miss){x.hidden=false;x.textContent=`بقي ${AR(miss)} أسئلة بدون إجابة كاملة. أجيبي عنها كلها ثم سلّمي.`;return}x.hidden=true;
+  if(miss){x.hidden=false;x.textContent=`بقي ${miss===1?'سؤال':miss===2?'سؤالان':AR(miss)+' أسئلة'} بدون إجابة كاملة. أجيبي عنها كلها ثم سلّمي.`;return}x.hidden=true;
   const r={n,v,a:HW.map((e,i)=>e.p.every((p,j)=>isRight(p,v[i][j]))),t:Date.now()};
   try{localStorage.setItem(key,JSON.stringify(r))}catch(e){}show(r);q('[data-result]').scrollIntoView({behavior:'smooth'})});
  try{const r=JSON.parse(localStorage.getItem(key)||'null');if(r&&r.a&&r.a.length===HW.length)show(r)}catch(e){}
 }
-makeHW('1',HW1,'من تأكّد (٢، ٤) وتدرّب (٦، ١٠، ١٢). حلّي كل سؤال بالحذف واكتبي الإجابة،');
-makeHW('2',HW2,'من تأكّد (١، ٣) وتدرّب (٩، ١١، ١٨). حلّي كل سؤال بالحذف واكتبي الإجابة،');
+makeHW('1',HW1,'هما تأكّد ٢ وتدرّب ١٢ (مسألة لفظية). حلّي كل سؤال بالحذف واكتبي الإجابة،');
+makeHW('2',HW2,'هما تأكّد ١ وتدرّب ١٨ (مسألة لفظية). حلّي كل سؤال بالحذف واكتبي الإجابة،');
 
 /* ===== تدرّبي أكثر ===== */
 function gen1(){for(;;){const x=rnd(-5,5),y=rnd(-5,5),a=pick([2,3,4,5,-2,-3]),d=pick([1,2,3,4,-1,-2,-3]),b=pick([2,3,4,5,6,-2,-3]);
