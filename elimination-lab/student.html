@@ -715,7 +715,7 @@ const N=n=>(n<0?'−':'')+AR(Math.abs(n));
 const HL=(a,b,c,v,t)=>{const x=TM(a,v[0],true),y=TM(b,v[1],false);return (t===0?`<mark class="hl">${x}</mark>`:x)+(t===1?`<mark class="hl">${y}</mark>`:y)+' = '+AR(c)};
 function walk(S){const{a1,b1,c1,a2,b2,c2,v}=S,eX=(a1+a2===0)||(a1===a2),add=eX?a1+a2===0:b1+b2===0,op=add?'add':'sub',t=eX?0:1,ev=v[t],p=eX?a1:b1,q=eX?a2:b2;
  const det=a1*b2-a2*b1,x=rd6((c1*b2-c2*b1)/det),y=rd6((a1*c2-a2*c1)/det),L=elimList(S,op);
- L.splice(3,0,[`${N(p)}${ev} ${add?'+':'−'} (${N(q)}${ev}) = ٠`,`اختفى المتغير ${ev} ✓`]);
+ L.splice(1,2);
  const last=L.pop();
  L.push(['#','<b>تحقّقي:</b> عوّضي القيمتين في المعادلة الثانية.'],[`${PM(a2,x,true)}${PM(b2,y,false)} = ${AR(rd6(a2*x+b2*y))}`,`✓ تساوي ${AR(c2)}`],last);
  return [['#','<b>ابدئي:</b> انظري إلى معاملات المتغيرين. أيّ متغير معاملاه متساويان أو متعاكسان؟'],[`${HL(a1,b1,c1,v,t)}<br>${HL(a2,b2,c2,v,t)}`,`معاملا ${ev}: ${N(p)} و ${N(q)}`],['#',`❓ <b>فكّري:</b> هل نجمع المعادلتين أم نطرحهما لنحذف ${ev}؟`],[add?'نجمع (+)':'نطرح (−)',add?`لأن المعاملين متعاكسان: ${N(p)} + (${N(q)}) = ٠`:`لأن المعاملين متساويان: ${N(p)} − (${N(q)}) = ٠`]].concat(L)}
