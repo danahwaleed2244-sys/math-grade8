@@ -275,12 +275,18 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 <section class="band"><div class="wrap">
 <h2>واجباتي · الحصة الأولى: تأكّد وتدرّب</h2>
 <p class="tOnly" style="margin:6px 0 10px"><button type="button" class="main" id="hwOpenRes">نتائج الطالبات وأخطاؤهن</button></p>
-<div class="box key" id="hwStart"><p><b>٦ أسئلة</b>: ٣ من تأكّد (١ و٢ و٣، صفحة ١٨٩) و٣ من تدرّب (٦ و٨ و١٠، صفحة ١٩٠). أوجدي مجموع قياسات الزوايا الداخلية لكل مضلع، ثم اضغطي «سلّمي الواجب» في الأسفل لتظهر نتيجتكِ وشهادتكِ.</p>
+<div class="box key" id="hwStart"><p><b>٤ أسئلة فقط</b>: ٢ من تأكّد (١ و٣، صفحة ١٨٩) و٢ من تدرّب (٦ و١٠، صفحة ١٩٠). أوجدي مجموع قياسات الزوايا الداخلية لكل مضلع، ثم اضغطي «سلّمي الواجب» في الأسفل لتظهر نتيجتكِ وشهادتكِ.</p>
 <div class="row" style="margin-top:10px"><label for="hwName"><b>اسمكِ:</b></label><select id="hwName" style="max-width:260px"></select><input type="text" id="hwOther" maxlength="30" placeholder="اكتبي اسمكِ" hidden style="width:220px;text-align:start"></div></div>
 <div class="ex" id="hw1"></div>
 <div class="box" id="hwFoot" style="text-align:center"><p class="idea" id="hwLeft" style="margin:0 auto 10px"></p><button type="button" class="main" id="hwSubmit" style="font-size:20px;padding:12px 28px">سلّمي الواجب</button><p class="note bad" id="hwErr" hidden style="margin-top:10px"></p></div>
 <div id="hwResult" hidden></div>
 <p style="text-align:center;margin-top:12px"><button type="button" id="hwReset" class="tOnly" hidden>إعادة الواجب من البداية (يظهر للمعلمة فقط)</button></p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>تدريب على اختبار ★</h2>
+<div class="box key" style="border-color:#E2574C"><p><span class="hl">مهم للاختبار:</span> اختاري الإجابة الصحيحة. هذه أسئلة بصيغة الاختبار على فكرة الحصة الأولى، فأتقنيها قبل الاختبار.</p></div>
+<div class="ex" id="tst1"></div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -340,6 +346,12 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 <section class="band"><div class="wrap">
 <h2>مهارات التفكير العليا · صفحة ١٩٠</h2>
 <div class="ex" id="hot"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>تدريب على اختبار ★</h2>
+<div class="box key" style="border-color:#E2574C"><p><span class="hl">مهم للاختبار:</span> اختاري الإجابة الصحيحة. هذه أسئلة بصيغة الاختبار على فكرة الحصة الثانية، فأتقنيها قبل الاختبار.</p></div>
+<div class="ex" id="tst2"></div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -560,8 +572,8 @@ steps('s1',[['جـ = (ن − ٢) × ١٨٠°','اكتبي المعادلة.'],['
 /* exercises from the book */
 const mk=(tag,n)=>({n:tag,f:polyFig(n,{W:260,H:150,r:56}),q:`أوجدي مجموع قياسات الزوايا الداخلية للمضلع ${pname(n)}.`,p:[{l:'جـ =',a:sumOf(n)}],s:solOf(n)});
 renderEx('th1',[['أ',6],['ب',8],['جـ',15]].map(([t,n])=>({...mk('فقرة '+t+' · صفحة ١٨٨',n),f:polyFig(n,{W:260,H:170,r:62})})));
-const TA1=[['١',4],['٢',9],['٣',12]].map(([t,n])=>mk(t,n));
-const TD1=[['٦',7],['٨',14],['١٠',24]].map(([t,n])=>mk(t,n));
+const TA1=[['١',4],['٣',12]].map(([t,n])=>mk(t,n));
+const TD1=[['٦',7],['١٠',24]].map(([t,n])=>mk(t,n));
 /* ===== واجب الحصة الأولى ===== */
 const HW=[...TA1.map(e=>Object.assign({},e,{n:'تأكّد '+e.n+' (ص ١٨٩)'})),...TD1.map(e=>Object.assign({},e,{n:'تدرّب '+e.n+' (ص ١٩٠)'}))];
 $('hw1').innerHTML=HW.map((e,i)=>`<article class="exc" data-i="${i}"><span class="tag">${AR(i+1)}. ${e.n}</span>${e.f||''}${e.q?`<p class="q">${e.q}</p>`:''}<div class="row"><label for="hw-${i}">جـ =</label><input type="text" id="hw-${i}" inputmode="decimal" autocomplete="off"><span class="mk" style="font-weight:800"></span></div><p class="sol" hidden>${e.s}</p></article>`).join('');
@@ -593,6 +605,14 @@ $('hwSubmit').addEventListener('click',()=>{const n=getName('hwName','hwOther'),
  try{localStorage.setItem(hwKey,JSON.stringify(r))}catch(e){}hwShow(r);$('hwResult').scrollIntoView({behavior:'smooth'})});
 try{const r=JSON.parse(localStorage.getItem(hwKey)||'null');if(r&&r.a&&r.a.length===HW.length)hwShow(r)}catch(e){}
 
+
+
+/* تدريب على اختبار: الحصة الأولى */
+renderEx('tst1',[
+ {n:'سؤال ١',q:'ما مجموع قياسات الزوايا الداخلية للمضلع السداسي؟',p:[{l:'الإجابة:',c:['٥٤٠°','٧٢٠°','١٠٨٠°','٣٦٠°'],a:1}],s:'جـ = (٦ − ٢) × ١٨٠° = ٤ × ١٨٠° = ٧٢٠°.'},
+ {n:'سؤال ٢',q:'أي عبارة تمثّل مجموع قياسات الزوايا الداخلية لمضلع عدد أضلاعه ن؟',p:[{l:'الإجابة:',c:['ن × ١٨٠°','(ن − ٢) × ١٨٠°','(ن + ٢) × ١٨٠°','(ن − ٢) + ١٨٠°'],a:1}],s:'المضلع ينقسم إلى (ن − ٢) مثلثًا، ومجموع زوايا كل مثلث ١٨٠°.'},
+ {n:'سؤال ٣',q:'ما مجموع قياسات الزوايا الداخلية للمضلع ذي ١٦ ضلعًا؟',p:[{l:'الإجابة:',c:['٢٥٢٠°','٢٦٨٠°','٢٨٨٠°','٢٣٤٠°'],a:0}],s:'جـ = (١٦ − ٢) × ١٨٠° = ١٤ × ١٨٠° = ٢٥٢٠°.'},
+ {n:'سؤال ٤',q:'مضلع مجموع قياسات زواياه الداخلية ١٤٤٠°. كم ضلعًا له؟',p:[{l:'الإجابة:',c:['٨','٩','١٠','١١'],a:2}],s:'(ن − ٢) × ١٨٠ = ١٤٤٠، إذن ن − ٢ = ٨، أي ن = ١٠.'}]);
 
 /* random practice */
 {const B=$('gen1');
@@ -632,11 +652,18 @@ renderEx('th2',[['فقرة د · صفحة ١٨٩',8],['فقرة هـ · صفحة
 const HW2=[
  {...mkA('تأكّد ٤ · زخرفة',3,'زخرفة: يتكوّن نمط الزخرفة من تكرار مثلثات متطابقة الأضلاع. ما قياس الزاوية الداخلية لأحد هذه المثلثات؟','١٨٩'),s:'المثلث المتطابق الأضلاع مضلع منتظم: جـ = (٣ − ٢) × ١٨٠ = ١٨٠°، وقياس كل زاوية ١٨٠ ÷ ٣ = ٦٠°.'},
  mkA('تدرّب ١١ · فن',5,'فن: هذا التشكيل مركّب من قطع زجاجية على شكل مثلثات ومضلعات خماسية منتظمة. ما قياس الزاوية الداخلية للمضلع الخماسي؟','١٩٠'),
- mkA('تدرّب ١٣',9,null,'١٩٠'),
  mkA('تدرّب ١٥',13,null,'١٩٠')];
 renderEx('hot',[
  {n:'١٩ · تحدٍّ',q:'ما عدد أضلاع مضلع منتظم، قياس زاويته الداخلية ١٦٠°؟ برّري إجابتك.',p:[{l:'ن =',a:18}],s:'قياس الزاوية الداخلية = (ن − ٢) × ١٨٠ ÷ ن = ١٦٠. فـ ١٨٠ن − ٣٦٠ = ١٦٠ن، أي ٢٠ن = ٣٦٠، إذن ن = ١٨. ويمكن التحقق: (١٨ − ٢) × ١٨٠ ÷ ١٨ = ١٦٠°.'},
  {n:'٢٠ · اكتب',q:'فسّري العلاقة بين عدد أضلاع المضلع المنتظم وقياس كل زاوية داخلية فيه.',p:[],s:'كلما زاد عدد أضلاع المضلع المنتظم زاد قياس كل زاوية داخلية فيه. مثال: المثلث ٦٠°، والمربع ٩٠°، والخماسي ١٠٨°، والسداسي ١٢٠°. فمجموع الزوايا (ن − ٢) × ١٨٠° يزداد مع ن، ثم يُقسم على ن زوايا متساوية.'}]);
+
+/* تدريب على اختبار: الحصة الثانية */
+renderEx('tst2',[
+ {n:'سؤال ١',q:'ما قياس الزاوية الداخلية للمضلع السداسي المنتظم؟',p:[{l:'الإجابة:',c:['١٠٨°','١٢٠°','١٣٥°','٧٢٠°'],a:1}],s:'مجموع الزوايا ٧٢٠°، و٧٢٠ ÷ ٦ = ١٢٠°.'},
+ {n:'سؤال ٢',q:'أي عبارة تمثّل قياس الزاوية الداخلية للمضلع المنتظم الذي عدد أضلاعه ن؟',p:[{l:'الإجابة:',c:['(ن − ٢) × ١٨٠°','(ن − ٢) × ١٨٠° ÷ ن','ن × ١٨٠° ÷ (ن − ٢)','١٨٠° ÷ ن'],a:1}],s:'أجد مجموع الزوايا (ن − ٢) × ١٨٠°، ثم أقسمه على عدد الزوايا ن.'},
+ {n:'سؤال ٣',q:'ما قياس الزاوية الداخلية للمضلع المنتظم ذي ١٢ ضلعًا؟',p:[{l:'الإجابة:',c:['١٤٤°','١٥٠°','١٦٠°','١٨٠٠°'],a:1}],s:'مجموع الزوايا ١٠ × ١٨٠ = ١٨٠٠°، و١٨٠٠ ÷ ١٢ = ١٥٠°.'},
+ {n:'سؤال ٤',q:'مضلع منتظم قياس كل زاوية داخلية فيه ١٤٠°. كم ضلعًا له؟',p:[{l:'الإجابة:',c:['٨','٩','١٠','١٢'],a:1}],s:'جرّبي: التساعي ذو ٩ أضلاع، مجموع زواياه ٧ × ١٨٠ = ١٢٦٠°، و١٢٦٠ ÷ ٩ = ١٤٠°. إذن ن = ٩.'}]);
+
 {const B=$('gen2');
  B.innerHTML=`<h3>تدرّبي</h3><p class="q"></p><form class="row"><label for="g2in">القياس =</label><input type="text" id="g2in" inputmode="decimal" autocomplete="off"><button class="main" type="submit">تحقّقي</button><button type="button" class="tOnly" data-s>الحل</button></form><p class="note" hidden></p><button type="button" data-n>سؤال جديد</button>`;
  const Q=B.querySelector('.q'),I=B.querySelector('input'),S=B.querySelector('[type=submit]'),F=B.querySelector('.note');let xq,last=0;
@@ -1063,7 +1090,7 @@ function makeHWg(P,HW,intro){
  try{const r=JSON.parse(localStorage.getItem(key)||'null');if(r&&r.a&&r.a.length===HW.length)show(r)}catch(e){}
 }
 
-makeHWg('2',HW2,'من تأكّد (٤، صفحة ١٨٩) وتدرّب (١١ و١٣ و١٥، صفحة ١٩٠). أوجدي قياس الزاوية الداخلية، وقرّبي الناتج إلى أقرب جزء من عشرة إذا لزم الأمر،');
+makeHWg('2',HW2,'من تأكّد (٤، صفحة ١٨٩) وتدرّب (١١ و١٥، صفحة ١٩٠). أوجدي قياس الزاوية الداخلية، وقرّبي الناتج إلى أقرب جزء من عشرة إذا لزم الأمر،');
 /* ===== إرسال نتائج الواجب للمعلمة ===== */
 {let sid=null;try{sid=localStorage.getItem('polygons-hwg-id')||null;if(!sid){sid=Math.random().toString(36).slice(2,12);localStorage.setItem('polygons-hwg-id',sid)}}catch(e){sid=Math.random().toString(36).slice(2,12)}
  const HNS=P=>'polygons-lab-hw-v1/hw'+P;
