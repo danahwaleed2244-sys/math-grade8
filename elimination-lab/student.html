@@ -232,6 +232,19 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 #wb .wbBar button{touch-action:manipulation}
 .eqin{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0;font:800 22px 'Cairo',sans-serif}
 .eqin input[type=text]{width:84px}
+.cmw{overflow-x:auto;margin-top:12px;border-radius:16px}
+.cm{position:relative;aspect-ratio:960/600;min-width:720px;background:#fff;border:1px solid #DDE7F3;border-radius:16px;container-type:inline-size;overflow:hidden}
+.cm svg{position:absolute;inset:0;width:100%;height:100%}
+.cm .nd{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:Cairo,Tajawal,sans-serif;font-weight:700;font-size:2.2cqw;line-height:1.35;color:#14213D;border:.25cqw solid #3A86C4;border-radius:1.7cqw;background:#fff;opacity:0;transform:scale(.8);transition:opacity .5s ease,transform .5s ease}
+.cm .nd.on{opacity:1;transform:none;transition-delay:.35s}
+.cm .ed{opacity:0;stroke:#3A86C4;stroke-width:3;fill:none;stroke-dasharray:1;stroke-dashoffset:1;marker-end:url(#cmArr);transition:stroke-dashoffset .7s ease}
+.cm .ed.on{opacity:1;stroke-dashoffset:0}
+.cm .root{background:#1F5F8B;color:#fff;border-color:#1F5F8B;font-size:2.7cqw}
+.cm .idea{background:#E6F2FF}
+.cm .rule{background:#FDECEC;border-color:#E2574C;color:#B03A2E;border-width:.3cqw}
+.cm .exm{background:#FFF6D6;border-color:#E0B84C}
+.cm .el{background:none;border:0;color:#1F5F8B;font-size:1.9cqw;justify-content:flex-end}
+@media (prefers-reduced-motion:reduce){.cm .nd,.cm .ed{transition:none!important}}
 </style>
 </head>
 <body class="stu">
@@ -376,6 +389,12 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 <p class="idea">باقي تمارين الكتاب من تأكّد وتدرّب للتدرّب فقط (بدون تسليم)، ثم أسئلة جديدة كل مرة.</p>
 <div class="ex" id="more2"></div>
 <div class="sheet card" style="max-width:640px;margin-top:12px" id="gen2"></div>
+</div></section>
+<section class="band"><div class="wrap">
+<h2>خريطة المفاهيم</h2>
+<p class="idea tOnly">اضغطي «ابني الخريطة» لتُبنى الخريطة أمام الطالبات فكرة بعد فكرة، أو «الخطوة التالية» لتعرضيها بنفسكِ، و«إعادة» لتبدئي من جديد.</p>
+<div class="row"><button type="button" class="main" id="cmBuild">ابني الخريطة</button><button type="button" id="cmNext">الخطوة التالية</button><button type="button" id="cmReset">إعادة</button></div>
+<div class="cmw"><div class="cm" id="cmBox"><svg id="cmSvg" viewBox="0 0 960 600" preserveAspectRatio="none" role="img" aria-label="خريطة مفاهيم الحذف بالجمع والطرح"></svg></div></div>
 </div></section>
 </main>
 
@@ -1130,6 +1149,40 @@ if(location.hash==='#join')setTimeout(()=>$('openJoin').click(),300);
  W.querySelector('[data-a="side"]').addEventListener('click',e=>{if(W.classList.contains('free')){e.currentTarget.dataset.wasFree=1;W.classList.remove('free');W.style.left=W.style.top=W.style.width=W.style.height='';try{localStorage.removeItem(KP)}catch(e){}}},true)}
 
 }
+(function(){const cq=id=>document.getElementById(id);
+{const W=340,node=(id,x,y,cls,lines)=>({id,x,y,cls,lines,h:26+lines.length*30});
+ const N=[
+  node('n0',480,52,'root',['حل النظام بالحذف']),
+  node('n1',740,172,'idea',['الفكرة ١','الحذف بالجمع']),
+  node('n2',740,292,'step',['معاملا أحد المتغيرين','متعاكسان']),
+  node('n3',740,412,'rule',['نجمع المعادلتين','فيُحذف أحد المتغيرين']),
+  node('n4',740,532,'exm',['مثال: ٧س = ٣٥ ← س = ٥','ثم ص = ٢ ، الحل (٥ ، ٢)']),
+  node('m1',220,172,'idea',['الفكرة ٢','الحذف بالطرح']),
+  node('m2',220,292,'step',['معاملا أحد المتغيرين','متساويان']),
+  node('m3',220,412,'rule',['نطرح المعادلتين','فيُحذف أحد المتغيرين']),
+  node('m4',220,532,'exm',['مثال: ٤ر = ١٦ ← ر = ٤','ثم ت = −٧ ، الحل (٤ ، −٧)'])];
+ const by=Object.fromEntries(N.map(n=>[n.id,n]));
+ const bot=n=>[n.x,n.y+n.h/2],top=n=>[n.x,n.y-n.h/2];
+ const E=[['e1','n0','n1'],['e2','n1','n2'],['e3','n2','n3'],['e4','n3','n4'],['f1','n0','m1'],['f2','m1','m2'],['f3','m2','m3'],['f4','m3','m4']]
+  .map(([id,a,b])=>({id,a:bot(by[a]),b:top(by[b])}));
+ E.push({id:'x1',a:[by.n3.x-W/2,by.n3.y],b:[by.m3.x+W/2,by.m3.y],label:'ثم نعوّض ونكتب الزوج'});
+ const STEPS=[['n0'],['e1','n1'],['e2','n2'],['e3','n3'],['e4','n4'],['f1','m1'],['f2','m2'],['f3','m3'],['x1'],['f4','m4']];
+ const F=a=>a.map(v=>Math.round(v)).join(' '),px=v=>(v/960*100).toFixed(2)+'%',py=v=>(v/600*100).toFixed(2)+'%';
+ let svg=`<defs><marker id="cmArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3A86C4"/></marker></defs>`;
+ let html='';
+ E.forEach(e=>{svg+=`<path class="ed" id="cm_${e.id}" pathLength="1" d="M${F(e.a)}L${F(e.b)}"/>`;
+  if(e.label)html+=`<div class="nd el" id="cm_${e.id}t" style="left:${px((e.a[0]+e.b[0])/2-100)};top:${py(e.a[1]-40)};width:${px(200)}">${e.label}</div>`});
+ N.forEach(n=>{html+=`<div class="nd ${n.cls}" id="cm_${n.id}" style="left:${px(n.x-W/2)};top:${py(n.y-n.h/2)};width:${px(W)};height:${py(n.h)}">`+n.lines.map(l=>`<span>${l}</span>`).join('')+`</div>`});
+ cq('cmSvg').innerHTML=svg;cq('cmSvg').insertAdjacentHTML('afterend',html);
+ let i=0,timer=null;
+ const show=ids=>ids.forEach(id=>{const a=cq('cm_'+id);if(a)a.classList.add('on');const t=cq('cm_'+id+'t');if(t)t.classList.add('on')});
+ const next=()=>{if(i>=STEPS.length){stop();return false}show(STEPS[i++]);if(i>=STEPS.length)stop();return true};
+ const stop=()=>{if(timer){clearInterval(timer);timer=null}cq('cmBuild').textContent='ابني الخريطة'};
+ const reset=()=>{stop();i=0;cq('cmBox').querySelectorAll('.on').forEach(e=>e.classList.remove('on'))};
+ cq('cmBuild').addEventListener('click',()=>{if(timer){stop();return}if(i>=STEPS.length)reset();cq('cmBuild').textContent='إيقاف مؤقت';next();timer=setInterval(next,1500)});
+ cq('cmNext').addEventListener('click',()=>{stop();if(i>=STEPS.length)return;next()});
+ cq('cmReset').addEventListener('click',reset)}
+})();
 </script>
 </body>
 </html>
