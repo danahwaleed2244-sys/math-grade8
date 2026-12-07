@@ -215,8 +215,8 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 <div class="ctl"><label for="a2">حرّكي الشعاع <output id="a2O"></output></label><input type="range" id="a2" min="20" max="160" value="55"></div>
 <p class="eq" id="eq2"></p>
 <p class="note" id="n2"></p>
-<div class="qz"><button type="button" id="q1on" aria-pressed="false">🎯 جرّب: أوجدي الزاوية المجهولة</button>
-<div id="q1p" hidden><p class="q" id="q1q"></p><form class="row" id="q1f"><label for="q1in">س =</label><input type="text" id="q1in" inputmode="decimal" autocomplete="off"><button class="main" type="submit">تحقّقي</button><button type="button" id="q1new">سؤال جديد</button></form><p class="note" id="q1fb" hidden></p></div></div>
+<div class="qz"><button type="button" id="q1on" aria-pressed="false">🎯 أوجد</button>
+<div id="q1p" hidden><p class="q" id="q1q"></p><form class="row" id="q1f"><label for="q1t">النوع</label><select id="q1t" style="width:auto;min-width:160px"></select><label for="q1in">س =</label><input type="text" id="q1in" inputmode="decimal" autocomplete="off"><button class="main" type="submit">تحقّقي</button><button type="button" id="q1new">سؤال جديد</button></form><p class="note" id="q1fb" hidden></p></div></div>
 </div>
 </div>
 </div></section>
@@ -232,8 +232,8 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 <div class="chips" id="chips"></div>
 <ul class="read" id="read"></ul>
 <p class="note" id="concl"></p>
-<div class="qz"><button type="button" id="q2on" aria-pressed="false">🎯 جرّب: أوجدي الزاوية المجهولة</button>
-<div id="q2p" hidden><p class="q" id="q2q"></p><form class="row" id="q2f"><label for="q2in">س =</label><input type="text" id="q2in" inputmode="decimal" autocomplete="off"><button class="main" type="submit">تحقّقي</button><button type="button" id="q2new">سؤال جديد</button></form><p class="note" id="q2fb" hidden></p></div></div>
+<div class="qz"><button type="button" id="q2on" aria-pressed="false">🎯 أوجد</button>
+<div id="q2p" hidden><p class="q" id="q2q"></p><form class="row" id="q2f"><label for="q2t">النوع</label><select id="q2t" style="width:auto;min-width:160px"></select><label for="q2in" id="q2lab">س =</label><input type="text" id="q2in" inputmode="decimal" autocomplete="off"><button class="main" type="submit">تحقّقي</button><button type="button" id="q2new">سؤال جديد</button></form><p class="note" id="q2fb" hidden></p></div></div>
 </div>
 </div>
 <ol class="tasks">
@@ -259,7 +259,7 @@ let m2='ras';
 const Q1={on:false,done:false};
 const Q1N={ras:'متقابلتان بالرأس',tam:'متتامتان',kam:'متكاملتان'};
 function q1Ans(){const a=+$('a2').value;return m2==='ras'?a:m2==='tam'?90-a:180-a}
-function q1Text(){const a=+$('a2').value;$('q1q').textContent=`انظري إلى الشكل. قياس إحدى الزاويتين ${AR(a)}°. ما قياس الزاوية الأخرى س؟`}
+function q1Text(){const a=+$('a2').value;$('q1q').textContent=`انظري إلى الشكل. حدّدي نوع الزاويتين، ثم أوجدي قيمة س علمًا أن إحداهما ${AR(a)}°.`}
 function l2(){
  const a=+$('a2').value;let h='',eq='',note='';
  const T=(V,ang,r,txt,role)=>{if(Q1.on){if(!role)return '';if(role==='u')txt='س°'}const[x,y]=pt(V,ang,r);return `<text class="sm" x="${f(x)}" y="${f(y+8)}" text-anchor="middle" style="${Q1.on&&role==='u'?'fill:#E2574C;font-size:26px':''}">${txt}</text>`};
@@ -328,32 +328,50 @@ $('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('th').addEventListener('input',lab);$('tt').addEventListener('input',lab);$('reset').addEventListener('click',()=>{$('tt').value=0;lab()});
 lab();
 
-/* جرّب: أوجدي المجهول (المختبر الأول) */
-{const rnd1=()=>{const r=$('a2'),lo=+r.min,hi=+r.max;let v;do{v=lo+Math.floor(Math.random()*(hi-lo+1))}while((m2!=='ras'&&v%5!==0&&Math.random()<.5)||v===90||(m2==='tam'&&v===45));r.value=v};
- const fresh=()=>{const ks=['ras','tam','kam'];m2=ks[Math.floor(Math.random()*3)];const r=$('a2');r.min=m2==='ras'?20:5;r.max=m2==='tam'?85:m2==='kam'?175:160;document.querySelectorAll('[data-m2]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m2===m2));$('a2').parentElement.parentElement.querySelector('[data-m2]').parentElement.hidden=true;rnd1();Q1.done=false;$('q1in').value='';$('q1fb').hidden=true;l2()};
- $('q1on').addEventListener('click',()=>{Q1.on=!Q1.on;$('q1on').setAttribute('aria-pressed',Q1.on);$('q1p').hidden=!Q1.on;$('a2').disabled=Q1.on;if(Q1.on)fresh();else{document.querySelector('[data-m2]').parentElement.hidden=false;l2()}});
+/* أوجد: المختبر الأول */
+{const T1=['ras','tam','kam'];
+ const rnd1=()=>{const r=$('a2'),lo=+r.min,hi=+r.max;let v;do{v=lo+Math.floor(Math.random()*(hi-lo+1))}while((m2!=='ras'&&v%5!==0&&Math.random()<.5)||v===90||(m2==='tam'&&v===45));r.value=v};
+ const seg=()=>document.querySelector('[data-m2]').parentElement;
+ const fresh=()=>{m2=T1[Math.floor(Math.random()*3)];const r=$('a2');r.min=m2==='ras'?20:5;r.max=m2==='tam'?85:m2==='kam'?175:160;
+  document.querySelectorAll('[data-m2]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m2===m2));seg().hidden=true;
+  rnd1();Q1.done=false;$('q1in').value='';$('q1t').value='';$('q1fb').hidden=true;
+  $('q1t').innerHTML='<option value="">اختاري النوع</option>'+[...T1].sort(()=>Math.random()-.5).map(k=>`<option value="${k}">${Q1N[k]}</option>`).join('');
+  l2()};
+ $('q1on').addEventListener('click',()=>{Q1.on=!Q1.on;$('q1on').setAttribute('aria-pressed',Q1.on);$('q1p').hidden=!Q1.on;$('a2').disabled=Q1.on;if(Q1.on)fresh();else{seg().hidden=false;l2()}});
  $('q1new').addEventListener('click',fresh);
  document.querySelectorAll('[data-m2]').forEach(b=>b.addEventListener('click',()=>{if(Q1.on)setTimeout(fresh,0)}));
- $('q1f').addEventListener('submit',e=>{e.preventDefault();const v=EN($('q1in').value);if(v==='')return;const ans=q1Ans(),ok1=Math.abs(Number(v)-ans)<1e-9,fb=$('q1fb');fb.hidden=false;
-  if(!Q1.done){tried++;if(ok1)ok++;Q1.done=true;sc()}const a=+$('a2').value;
-  document.querySelector('[data-m2]').parentElement.hidden=false;document.querySelectorAll('[data-m2]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m2===m2));const why=m2==='ras'?`المتقابلتان بالرأس متطابقتان، إذن س = ${AR(a)}`:m2==='tam'?`مجموع المتتامتين ٩٠°: س = ٩٠ − ${AR(a)} = ${AR(ans)}`:`مجموع المتكاملتين ١٨٠°: س = ١٨٠ − ${AR(a)} = ${AR(ans)}`;
-  fb.className='note '+(ok1?'ok':'bad');fb.textContent=ok1?'أحسنتِ! '+why:'تلميح: انظري إلى الشكل وحدّدي العلاقة بين الزاويتين، ثم حاولي مرة أخرى.'})}
+ $('q1f').addEventListener('submit',e=>{e.preventDefault();const v=EN($('q1in').value),t=$('q1t').value;if(v===''||t==='')return;
+  const ans=q1Ans(),a=+$('a2').value,okV=Math.abs(Number(v)-ans)<1e-9,okT=t===m2,right=okV&&okT,fb=$('q1fb');fb.hidden=false;
+  if(!Q1.done){tried++;if(right)ok++;Q1.done=true;sc()}
+  if(right){seg().hidden=false;document.querySelectorAll('[data-m2]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m2===m2))}
+  const why=m2==='ras'?`المتقابلتان بالرأس متطابقتان، إذن س = ${AR(a)}`:m2==='tam'?`مجموع المتتامتين ٩٠°: س = ٩٠ − ${AR(a)} = ${AR(ans)}`:`مجموع المتكاملتين ١٨٠°: س = ١٨٠ − ${AR(a)} = ${AR(ans)}`;
+  fb.className='note '+(right?'ok':'bad');
+  fb.textContent=right?'أحسنتِ! '+why:'تأكدي من النوع والقيمة، وانظري إلى الشكل، ثم حاولي مرة أخرى.'})}
 
-/* جرّب: أوجدي المجهول (المختبر الثاني) */
-{const Q2={on:false,done:false,k:0,u:0,th:115};
- const show=()=>{const M=MODES[mode],hi={[Q2.k]:COLORS[0],[Q2.u]:COLORS[1]};$('th').value=Q2.th;$('thO').textContent=AR(Q2.th)+'°';$('ttO').textContent='';const g=drawLab($('labSvg'),Q2.th,0,hi);
-  $('chips').innerHTML=`<div class="chip" style="border-color:${COLORS[0]}">∠${AR(Q2.k)} = ${AR(g.m[Q2.k])}°</div><div class="chip" style="border-color:${COLORS[1]};color:#E2574C">∠${AR(Q2.u)} = س</div>`;
+/* أوجد: المختبر الثاني */
+{const TYPES=['corr','ai','ae','vert','lin'];const Q2={on:false,done:false,k:0,u:0,th:115,ask:'s'};
+ const show=()=>{const g=drawLab($('labSvg'),Q2.th,0,{[Q2.k]:COLORS[0],[Q2.u]:COLORS[1]});
+  $('th').value=Q2.th;$('thO').textContent=AR(Q2.th)+'°';$('ttO').textContent='';
+  $('chips').innerHTML=`<div class="chip" style="border-color:${COLORS[0]}">∠${AR(Q2.k)} = ${AR(g.m[Q2.k])}°</div><div class="chip" style="border-color:${COLORS[1]};color:#E2574C">∠${AR(Q2.u)} = ${Q2.ask==='s'?'س':'؟'}</div>`;
   $('read').innerHTML='';$('concl').hidden=true;Q2.ans=g.m[Q2.u];Q2.kv=g.m[Q2.k];
-  $('q2q').textContent=`انظري إلى الشكل. ق∠${AR(Q2.k)} = ${AR(Q2.kv)}°. ما قيمة س، حيث س = ق∠${AR(Q2.u)}؟`};
- const fresh=()=>{mode=Object.keys(MODES)[Math.floor(Math.random()*5)];const M=MODES[mode],pr=M.p[Math.floor(Math.random()*M.p.length)],sw=Math.random()<.5;Q2.k=sw?pr[1]:pr[0];Q2.u=sw?pr[0]:pr[1];
-  let th=50+Math.floor(Math.random()*81);if(th>84&&th<96)th+=15;Q2.th=th;Q2.done=false;$('q2in').value='';$('q2fb').hidden=true;$('modes').hidden=true;show()};
+  $('q2lab').textContent=Q2.ask==='s'?'س =':`∠${AR(Q2.u)} =`;
+  $('q2q').textContent=Q2.ask==='s'?`انظري إلى الشكل. ق∠${AR(Q2.k)} = ${AR(Q2.kv)}°. حدّدي نوع الزاويتين، ثم ما قيمة س، حيث س = ق∠${AR(Q2.u)}؟`:`انظري إلى الشكل. ق∠${AR(Q2.k)} = ${AR(Q2.kv)}°. حدّدي نوع الزاويتين، ثم ما قيمة الزاوية ${AR(Q2.u)}؟`};
+ const fresh=()=>{mode=TYPES[Math.floor(Math.random()*5)];const M=MODES[mode],pr=M.p[Math.floor(Math.random()*M.p.length)],sw=Math.random()<.5;
+  Q2.k=sw?pr[1]:pr[0];Q2.u=sw?pr[0]:pr[1];Q2.ask=Math.random()<.5?'s':'n';
+  let th=50+Math.floor(Math.random()*81);if(th>84&&th<96)th+=15;Q2.th=th;Q2.done=false;
+  $('q2in').value='';$('q2t').value='';$('q2fb').hidden=true;$('modes').hidden=true;
+  $('q2t').innerHTML='<option value="">اختاري النوع</option>'+[...TYPES].sort(()=>Math.random()-.5).map(k=>`<option value="${k}">${MODES[k].n}</option>`).join('');
+  show()};
  const setOn=v=>{Q2.on=v;$('q2on').setAttribute('aria-pressed',v);$('q2p').hidden=!v;$('th').disabled=v;$('tt').disabled=v;$('reset').disabled=v;$('modes').hidden=v;if(v){$('tt').value=0;fresh()}else{$('concl').hidden=false;lab()}};
  $('q2on').addEventListener('click',()=>setOn(!Q2.on));$('q2new').addEventListener('click',fresh);
  $('modes').addEventListener('click',e=>{if(Q2.on&&e.target.closest('button'))setTimeout(fresh,0)});
- $('q2f').addEventListener('submit',e=>{e.preventDefault();const v=EN($('q2in').value);if(v==='')return;const M=MODES[mode],ok2=Math.abs(Number(v)-Q2.ans)<1e-9,fb=$('q2fb');fb.hidden=false;
-  if(!Q2.done){tried++;if(ok2)ok++;Q2.done=true;sc()}
-  $('modes').hidden=false;$('modes').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===mode));const why=M.r==='eq'?`الزاويتان ${M.n} متطابقتان، إذن س = ${AR(Q2.kv)}`:`الزاويتان ${M.n} متكاملتان: س = ١٨٠ − ${AR(Q2.kv)} = ${AR(Q2.ans)}`;
-  fb.className='note '+(ok2?'ok':'bad');fb.textContent=ok2?'أحسنتِ! '+why:'تلميح: انظري إلى الشكل وحدّدي العلاقة بين الزاويتين، ثم حاولي مرة أخرى.'})}
+ $('q2f').addEventListener('submit',e=>{e.preventDefault();const v=EN($('q2in').value),t=$('q2t').value;if(v===''||t==='')return;
+  const M=MODES[mode],okV=Math.abs(Number(v)-Q2.ans)<1e-9,okT=t===mode,right=okV&&okT,fb=$('q2fb');fb.hidden=false;
+  if(!Q2.done){tried++;if(right)ok++;Q2.done=true;sc()}
+  if(right){$('modes').hidden=false;$('modes').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===mode))}
+  const why=M.r==='eq'?`الزاويتان ${M.n} متطابقتان، إذن القيمة = ${AR(Q2.kv)}`:`الزاويتان ${M.n} متكاملتان: ١٨٠ − ${AR(Q2.kv)} = ${AR(Q2.ans)}`;
+  fb.className='note '+(right?'ok':'bad');
+  fb.textContent=right?'أحسنتِ! '+why:'تأكدي من النوع والقيمة، وانظري إلى الشكل، ثم حاولي مرة أخرى.'})}
 
 </script>
 </body>
