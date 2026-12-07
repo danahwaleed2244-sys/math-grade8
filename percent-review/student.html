@@ -43,7 +43,7 @@ main{max-width:860px;margin:0 auto;padding:16px 14px 40px}
 /* نوافذ الأدوات */
 .panel{position:fixed;z-index:20;width:270px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.14);display:none}
 .panel.open{display:block}
-#board{width:340px}
+#board{width:min(50vw,760px);min-width:340px}
 .ph{background:var(--nav);color:#fff;border-radius:16px 16px 0 0;padding:7px 10px;display:flex;justify-content:space-between;align-items:center;font-size:14px;cursor:grab;touch-action:none;user-select:none}
 .ph button{background:rgba(255,255,255,.25);border:none;color:#fff;border-radius:8px;padding:2px 9px;cursor:pointer}
 .pb{padding:10px}
@@ -53,7 +53,7 @@ main{max-width:860px;margin:0 auto;padding:16px 14px 40px}
 .grid button{padding:10px 0;border:none;border-radius:10px;background:var(--navbg);color:var(--ink);font-size:17px;cursor:pointer}
 .grid button.op{background:var(--org);color:#fff}
 .grid button.z{grid-column:span 2}
-#bcanvas{width:100%;height:220px;border-radius:12px;background:#2f4a44;touch-action:none;display:block;cursor:crosshair}
+#bcanvas{width:100%;height:58vh;min-height:260px;border-radius:12px;background:#2f4a44;touch-action:none;display:block;cursor:crosshair}
 .tools{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
 .tools .sw{width:22px;height:22px;border-radius:50%;border:2px solid #fff;cursor:pointer;box-shadow:0 0 0 1px var(--line)}
 .tools button{border:1px solid var(--line);background:var(--navbg);color:var(--ink);border-radius:8px;padding:4px 8px;cursor:pointer;font-size:13px}
@@ -366,6 +366,7 @@ function openPanel(id){
   el.classList.toggle('open', open);
   document.getElementById('b-' + id).classList.toggle('on', open);
   if (open) { zTop++; el.style.zIndex = zTop; }
+  if (open && id === 'board') requestAnimationFrame(sizeBoard);
 }
 function makeDraggable(el, h){
   let sx = 0, sy = 0, ox = 0, oy = 0, on = false;
@@ -452,15 +453,25 @@ function setColor(c){ bcolor = c; erasing = false; }
 function setColorIdx(i){ setColor(BCOLORS[i]); }
 function setEraser(){ erasing = true; }
 function setSizeIdx(i){ bsize = [2,6][i]; }
-function clearBoard(){ if (!bctx) return; bctx.fillStyle = '#2f4a44'; bctx.fillRect(0,0,320,220); }
-function bpos(c,e){ const r = c.getBoundingClientRect(); return { x: (e.clientX - r.left) * 320 / r.width, y: (e.clientY - r.top) * 220 / r.height }; }
-function initBoard(){
+let bw = 320, bh = 220;
+function clearBoard(){ if (!bctx) return; bctx.fillStyle = '#2f4a44'; bctx.fillRect(0,0,bw,bh); }
+function bpos(c,e){ const r = c.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+function sizeBoard(){
   const c = document.getElementById('bcanvas');
+  const r = c.getBoundingClientRect();
+  if (!r.width || !r.height) return;
   const dpr = window.devicePixelRatio || 1;
-  c.width = 320 * dpr; c.height = 220 * dpr;
-  bctx = c.getContext('2d'); bctx.scale(dpr, dpr);
+  const snap = (bctx && c.width) ? c.toDataURL() : null;
+  bw = r.width; bh = r.height;
+  c.width = Math.round(bw * dpr); c.height = Math.round(bh * dpr);
+  bctx = c.getContext('2d'); bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   bctx.lineCap = 'round'; bctx.lineJoin = 'round';
   clearBoard();
+  if (snap) { const img = new Image(); img.onload = () => bctx.drawImage(img, 0, 0, bw, bh); img.src = snap; }
+}
+function initBoard(){
+  const c = document.getElementById('bcanvas');
+  window.addEventListener('resize', () => { if (document.getElementById('board').classList.contains('open')) sizeBoard(); });
   c.addEventListener('pointerdown', e => { drawing = true; last = bpos(c,e); c.setPointerCapture(e.pointerId); });
   c.addEventListener('pointermove', e => {
     if (!drawing) return;
@@ -520,7 +531,7 @@ function buildPanels(){
   cEl.style.left = Math.max(8, window.innerWidth - 300) + 'px';
   cEl.style.top = '150px';
   bEl.style.left = '16px';
-  bEl.style.top = Math.max(150, window.innerHeight - 360) + 'px';
+  bEl.style.top = '120px';
   wEl.style.left = Math.max(8, window.innerWidth - 300) + 'px';
   wEl.style.top = Math.max(330, window.innerHeight - 300) + 'px';
   makeDraggable(cEl, cEl.querySelector('.ph'));
