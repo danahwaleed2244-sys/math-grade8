@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مختبر التماثل · الدرس ٥-٥</title>
+<meta name="claude:search" content="مختبر تفاعلي عربي لدرس التماثل للصف الثاني المتوسط. يمكن فيه سحب الشكل وتحريك مستقيم الطيّ وتدويره، ومشاهدة الطيّ والدوران حول نقطة، ويعرض المحاور وزوايا الدوران التي ينطبق بها الشكل على نفسه. التصميم هادئ بألوان رمادية وزرقاء.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F3EE;--card:#fff;--ink:#2E3A46;--mute:#6B7685;--line:#E2DDD2;--acc:#3F6B8C;--ok:#4F7F62;--bad:#9A4F47}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;font-size:17px;line-height:1.8}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px;position:sticky;top:0;z-index:4}
+h1{margin:0 0 8px;font-size:20px}
+main{max-width:900px;margin:0 auto;padding:14px}
+button{font-family:inherit;font-size:15px;cursor:pointer;border:1px solid #C9D3DE;background:#fff;color:var(--ink);border-radius:10px;padding:6px 12px}
+button:hover{border-color:var(--acc)}
+button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.lb{font-size:14px;color:var(--mute);margin-inline-end:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}
+#stage{width:100%;height:auto;display:block;background:#FBFAF7;border:1px solid var(--line);border-radius:12px;touch-action:none;user-select:none}
+.ghost *{fill:none!important;stroke:#B0622F!important;stroke-width:2;stroke-dasharray:6 5}
+.shape{fill:#C9D8E6;stroke:#3F6B8C;stroke-width:2.5;stroke-linejoin:round;cursor:grab}
+.handle{fill:#fff;stroke:#3F6B8C;stroke-width:3;cursor:grab}
+.pivot{fill:#2E3A46;cursor:grab}
+.axis{stroke:#9A4F47;stroke-width:2;stroke-dasharray:10 6}
+.rad{stroke:#9A4F47;stroke-width:1.5;stroke-dasharray:4 4}
+.msg{font-weight:700;margin:8px 0 0;min-height:1.6em}
+.good{color:var(--ok)}
+.bad{color:var(--bad)}
+input[type=range]{width:min(360px,70vw)}
+.hint{font-size:15px;color:var(--mute);margin:4px 0}
+.list{font-size:16px;margin:6px 0}
+.list button{font-size:14px;padding:3px 9px;margin:2px}
+</style>
+</head>
+<body>
+<header>
+  <h1>مختبر التماثل · الدرس ٥-٥</h1>
+  <p class="hint" style="margin:0">المعلمة: لطفيه الطلحي · متوسطة السيل الصغير · الصف الثاني المتوسط</p>
+  <div class="row">
+    <span class="lb">النوع:</span>
+    <button type="button" data-mode="ref" class="on">التماثل حول محور</button>
+    <button type="button" data-mode="rot">التماثل الدوراني حول نقطة</button>
+  </div>
+  <div class="row">
+    <span class="lb">الشكل:</span>
+    <button type="button" data-shape="sq">مربع</button>
+    <button type="button" data-shape="rect">مستطيل</button>
+    <button type="button" data-shape="para">متوازي أضلاع</button>
+    <button type="button" data-shape="kite">طائرة ورقية</button>
+    <button type="button" data-shape="chev">سهم مفتوح</button>
+    <button type="button" data-shape="pent">خماسي منتظم</button>
+    <button type="button" data-shape="tri">مثلث متساوي الأضلاع</button>
+    <button type="button" data-shape="star">نجمة خماسية</button>
+    <button type="button" data-shape="flag">علم البحرين (مبسّط)</button>
+  </div>
+</header>
+
+<main>
+  <div class="card">
+    <svg id="stage" viewBox="0 0 600 400" aria-label="مساحة المختبر"></svg>
+    <p id="help-ref" class="hint">اسحبي الشكل لتحريكه. اسحبي النقطة الداكنة لنقل المستقيم، واسحبي الدائرة البيضاء عند طرف المستقيم لتدويره.</p>
+    <p id="help-rot" class="hint" hidden>اسحبي الشكل لتحريكه. اسحبي النقطة الداكنة لتغيير مركز الدوران، واسحبي الدائرة البيضاء لتغيير زاوية الدوران.</p>
+    <p id="msg" class="msg"></p>
+  </div>
+
+  <div class="card" id="panel-ref">
+    <div class="row">
+      <span class="lb">طيّ الشكل:</span>
+      <input type="range" id="fold" min="0" max="180" value="0">
+      <span id="foldv" class="lb"></span>
+      <button type="button" id="animFold">طيّ تلقائي</button>
+    </div>
+    <div class="row"><span class="lb">محاور تماثل الشكل:</span></div>
+    <div id="list-ref" class="list"></div>
+  </div>
+
+  <div class="card" id="panel-rot" hidden>
+    <div class="row">
+      <span class="lb">زاوية الدوران:</span>
+      <input type="range" id="ang" min="0" max="360" value="0">
+      <span id="angv" class="lb"></span>
+      <button type="button" id="animRot">دوران تلقائي</button>
+    </div>
+    <div class="row"><span class="lb">زوايا الدوران التي ينطبق بها الشكل على نفسه:</span></div>
+    <div id="list-rot" class="list"></div>
+  </div>
+
+  <div class="row" style="justify-content:center">
+    <button type="button" id="resetAll">إعادة الشكل</button>
+  </div>
+  <p class="hint" style="text-align:center">القوائم أعلاه تُحسب من مركز الشكل. اضغطي أي محور أو زاوية لوضع المستقيم أو الدوران عليها مباشرة.</p>
+<footer class="hint" style="text-align:center;margin:18px 0">الدرس ٥-٥ · الفصل ٥: الهندسة والاستدلال المكاني · رياضيات الصف الثاني المتوسط<br>إعداد المعلمة: لطفيه الطلحي · متوسطة السيل الصغير</footer>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const AR = '٠١٢٣٤٥٦٧٨٩';
+const ar = s => String(s).replace(/\d/g, d => AR[d]);
+const rad = d => d * Math.PI / 180;
+
+/* ---------- الأشكال (إحداثيات ٣٠٠×٢٠٠ ثم تُضاعف) ---------- */
+const pentB = [-90, -18, 54, 126, 198].map(d => [150 + 80 * Math.cos(rad(d)), 100 + 80 * Math.sin(rad(d))]);
+const triB  = [-90, 30, 150].map(d => [150 + 90 * Math.cos(rad(d)), 100 + 90 * Math.sin(rad(d))]);
+const starB = [];
+for (let k = 0; k < 10; k++) { const R = k % 2 ? 32 : 80; starB.push([150 + R * Math.cos(rad(-90 + 36 * k)), 100 + R * Math.sin(rad(-90 + 36 * k))]); }
+const SHAPES = {
+  sq:   ['مربع', [[90,40],[210,40],[210,160],[90,160]]],
+  rect: ['مستطيل', [[60,70],[240,70],[240,130],[60,130]]],
+  para: ['متوازي أضلاع', [[80,55],[230,55],[220,145],[70,145]]],
+  kite: ['طائرة ورقية', [[150,20],[200,110],[150,180],[100,110]]],
+  chev: ['سهم مفتوح', [[90,40],[210,40],[160,100],[210,160],[90,160]]],
+  pent: ['خماسي منتظم', pentB],
+  tri:  ['مثلث متساوي الأضلاع', triB],
+  star: ['نجمة خماسية', starB],
+  flag: ['علم البحرين (مبسّط)', [[60,20],[280,20],[280,180],[60,180],[120,180],[95,160],[120,140],[95,120],[120,100],[95,80],[120,60],[95,40],[120,20]]]
+};
+
+/* ---------- الهندسة ---------- */
+const cent = p => [p.reduce((s, q) => s + q[0], 0) / p.length, p.reduce((s, q) => s + q[1], 0) / p.length];
+const rotPt = (q, c, a) => { const x = q[0] - c[0], y = q[1] - c[1]; return [c[0] + x * Math.cos(a) - y * Math.sin(a), c[1] + x * Math.sin(a) + y * Math.cos(a)]; };
+// طيّ نقطة حول مستقيم يمر بـ P باتجاه th بزاوية phi (0 = الأصل، π = انعكاس)
+const foldPt = (q, P, th, phi) => {
+  const d = [Math.cos(th), Math.sin(th)], n = [-d[1], d[0]];
+  const r = [q[0] - P[0], q[1] - P[1]];
+  const u = r[0] * d[0] + r[1] * d[1];
+  const s = r[0] * n[0] + r[1] * n[1];
+  const k = Math.cos(phi);
+  return [P[0] + u * d[0] + s * k * n[0], P[1] + u * d[1] + s * k * n[1]];
+};
+const near = (A, B, tol) => A.every(a => B.some(b => Math.hypot(a[0] - b[0], a[1] - b[1]) < tol));
+const same = (A, B, tol = 1.5) => near(A, B, tol) && near(B, A, tol);
+const poly = p => p.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ');
+function axesOf(pts) {
+  const c = cent(pts), out = [];
+  for (let d = 0; d < 180; d++) if (same(pts.map(q => foldPt(q, c, rad(d), Math.PI)), pts)) out.push(d);
+  return out;
+}
+function anglesOf(pts) {
+  const c = cent(pts), out = [];
+  for (let d = 1; d < 360; d++) if (same(pts.map(q => rotPt(q, c, rad(d))), pts)) out.push(d);
+  return out;
+}
+
+/* ---------- الحالة ---------- */
+const st = { mode: 'ref', key: 'pent', pts: [], P: [300, 200], th: Math.PI / 2, fold: 0, rotP: [300, 200], ang: 0, drag: null };
+function reset(key) {
+  st.key = key;
+  st.pts = SHAPES[key][1].map(([x, y]) => [x * 2, y * 2]);
+  const c = cent(st.pts);
+  st.P = c; st.th = Math.PI / 2; st.fold = 0;
+  st.rotP = c; st.ang = 0;
+  $$('[data-shape]').forEach(b => b.classList.toggle('on', b.dataset.shape === key));
+  $$('#list-ref,#list-rot').forEach(() => {});
+  buildLists();
+  render();
+}
+
+/* ---------- الرسم ---------- */
+const svg = $('#stage');
+function render() {
+  let g = `<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#ECE8DE"/></pattern></defs><rect width="600" height="400" fill="url(#grid)"/>`;
+  let msg = '', cls = '';
+  if (st.mode === 'ref') {
+    const dx = Math.cos(st.th), dy = Math.sin(st.th), P = st.P;
+    const folded = st.pts.map(q => foldPt(q, P, st.th, rad(st.fold)));
+    g += `<line x1="${P[0] - dx * 900}" y1="${P[1] - dy * 900}" x2="${P[0] + dx * 900}" y2="${P[1] + dy * 900}" class="axis"/>`;
+    if (st.fold > 0) g += `<g class="ghost"><polygon points="${poly(st.pts)}"/></g>`;
+    g += `<polygon class="shape" data-drag="shape" points="${poly(folded)}"/>`;
+    g += `<circle class="handle" data-drag="axisR" cx="${P[0] + dx * 170}" cy="${P[1] + dy * 170}" r="11"/>`;
+    g += `<circle class="handle" data-drag="axisR" cx="${P[0] - dx * 170}" cy="${P[1] - dy * 170}" r="11"/>`;
+    g += `<circle class="pivot" data-drag="axisP" cx="${P[0]}" cy="${P[1]}" r="9"/>`;
+    const ok = same(st.pts.map(q => foldPt(q, P, st.th, Math.PI)), st.pts);
+    msg = ok ? '✓ هذا المستقيم محور تماثل للشكل: نصفاه ينطبقان عند طيّه.' : '✗ هذا المستقيم ليس محور تماثل: عند طيّه لا ينطبق النصفان.';
+    cls = ok ? 'good' : 'bad';
+    $('#foldv').textContent = ar(Math.round(st.fold)) + '°';
+    $('#fold').value = Math.round(st.fold);
+  } else {
+    const a = rad(st.ang), R = st.rotP;
+    const rotated = st.pts.map(q => rotPt(q, R, a));
+    g += `<g class="ghost"><polygon points="${poly(st.pts)}"/></g>`;
+    g += `<polygon class="shape" data-drag="shape" points="${poly(rotated)}"/>`;
+    g += `<line x1="${R[0]}" y1="${R[1]}" x2="${R[0] + Math.cos(a) * 170}" y2="${R[1] + Math.sin(a) * 170}" class="rad"/>`;
+    g += `<circle class="handle" data-drag="rotA" cx="${R[0] + Math.cos(a) * 170}" cy="${R[1] + Math.sin(a) * 170}" r="11"/>`;
+    g += `<circle class="pivot" data-drag="rotP" cx="${R[0]}" cy="${R[1]}" r="9"/>`;
+    const ok = same(rotated, st.pts);
+    const c = cent(st.pts);
+    const offCenter = Math.hypot(R[0] - c[0], R[1] - c[1]) > 3;
+    if (ok) { msg = `✓ بعد دوران ${ar(Math.round(st.ang))}° ينطبق الشكل على نفسه.`; cls = 'good'; }
+    else { msg = `✗ بعد دوران ${ar(Math.round(st.ang))}° لا ينطبق الشكل على نفسه.` + (offCenter ? ' النقطة الداكنة ليست في مركز الشكل.' : ''); cls = 'bad'; }
+    $('#angv').textContent = ar(Math.round(st.ang)) + '°';
+    $('#ang').value = Math.round(st.ang) % 361;
+  }
+  svg.innerHTML = g;
+  $('#msg').textContent = msg;
+  $('#msg').className = 'msg ' + cls;
+}
+
+/* ---------- القوائم (تُحسب من مركز الشكل) ---------- */
+function buildLists() {
+  const axes = axesOf(st.pts);
+  const angs = anglesOf(st.pts);
+  const dname = d => d === 0 ? 'أفقي' : d === 90 ? 'رأسي' : ar(d) + '°';
+  $('#list-ref').innerHTML = axes.length
+    ? `عدد محاور التماثل: ${ar(axes.length)}<br>` + axes.map(d => `<button type="button" data-axis="${d}">${dname(d)}</button>`).join('')
+    : 'لا يوجد للشكل محور تماثل.';
+  $('#list-rot').innerHTML = angs.length
+    ? `زوايا الدوران: ${angs.map(d => `<button type="button" data-ang="${d}">${ar(d)}°</button>`).join('')}`
+    : 'لا توجد زاوية دوران أقل من ٣٦٠° ينطبق بها الشكل على نفسه.';
+}
+
+/* ---------- الأحداث ---------- */
+function sp(e) {
+  const p = svg.createSVGPoint();
+  p.x = e.clientX; p.y = e.clientY;
+  const q = p.matrixTransform(svg.getScreenCTM().inverse());
+  return [q.x, q.y];
+}
+let last = null;
+svg.addEventListener('pointerdown', e => {
+  const t = e.target.dataset && e.target.dataset.drag;
+  if (!t) return;
+  st.drag = t; last = sp(e);
+  svg.setPointerCapture(e.pointerId);
+  e.preventDefault();
+});
+svg.addEventListener('pointermove', e => {
+  if (!st.drag) return;
+  const p = sp(e);
+  if (st.drag === 'shape') {
+    const dx = p[0] - last[0], dy = p[1] - last[1];
+    st.pts = st.pts.map(q => [q[0] + dx, q[1] + dy]);
+  } else if (st.drag === 'axisP') st.P = p;
+  else if (st.drag === 'axisR') st.th = Math.atan2(p[1] - st.P[1], p[0] - st.P[0]);
+  else if (st.drag === 'rotP') st.rotP = p;
+  else if (st.drag === 'rotA') st.ang = (Math.atan2(p[1] - st.rotP[1], p[0] - st.rotP[0]) * 180 / Math.PI + 360) % 360;
+  last = p;
+  render();
+});
+const endDrag = () => { st.drag = null; };
+svg.addEventListener('pointerup', endDrag);
+svg.addEventListener('pointercancel', endDrag);
+
+$$('[data-mode]').forEach(b => b.addEventListener('click', () => {
+  st.mode = b.dataset.mode;
+  $$('[data-mode]').forEach(x => x.classList.toggle('on', x === b));
+  $('#panel-ref').hidden = st.mode !== 'ref';
+  $('#panel-rot').hidden = st.mode !== 'rot';
+  $('#help-ref').hidden = st.mode !== 'ref';
+  $('#help-rot').hidden = st.mode !== 'rot';
+  render();
+}));
+$$('[data-shape]').forEach(b => b.addEventListener('click', () => reset(b.dataset.shape)));
+$('#fold').addEventListener('input', e => { st.fold = +e.target.value; render(); });
+$('#ang').addEventListener('input', e => { st.ang = +e.target.value; render(); });
+$('#resetAll').addEventListener('click', () => reset(st.key));
+
+document.addEventListener('click', e => {
+  const ax = e.target.closest('[data-axis]');
+  if (ax) { st.P = cent(st.pts); st.th = rad(+ax.dataset.axis); if (st.mode !== 'ref') { st.mode = 'ref'; $$('[data-mode]').forEach(x => x.classList.toggle('on', x.dataset.mode === 'ref')); $('#panel-ref').hidden = false; $('#panel-rot').hidden = true; $('#help-ref').hidden = false; $('#help-rot').hidden = true; } render(); return; }
+  const an = e.target.closest('[data-ang]');
+  if (an) { st.rotP = cent(st.pts); st.ang = +an.dataset.ang; if (st.mode !== 'rot') { st.mode = 'rot'; $$('[data-mode]').forEach(x => x.classList.toggle('on', x.dataset.mode === 'rot')); $('#panel-ref').hidden = true; $('#panel-rot').hidden = false; $('#help-ref').hidden = true; $('#help-rot').hidden = false; } render(); }
+});
+
+/* ---------- الحركة التلقائية ---------- */
+function animate(from, to, dur, set, done) {
+  const t0 = performance.now();
+  const step = now => {
+    const t = Math.min(1, (now - t0) / dur);
+    set(from + (to - from) * t);
+    render();
+    if (t < 1) requestAnimationFrame(step); else if (done) done();
+  };
+  requestAnimationFrame(step);
+}
+let busy = false;
+$('#animFold').addEventListener('click', () => {
+  if (busy) return; busy = true;
+  const to = st.fold > 90 ? 0 : 180;
+  animate(st.fold, to, 3000, v => { st.fold = v; }, () => { busy = false; });
+});
+$('#animRot').addEventListener('click', () => {
+  if (busy) return; busy = true;
+  animate(0, 360, 6000, v => { st.ang = v; }, () => { busy = false; });
+});
+
+reset('pent');
+</script>
+</body>
+</html>
