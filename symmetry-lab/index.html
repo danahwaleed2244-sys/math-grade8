@@ -214,7 +214,7 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 <header class="band" style="padding-bottom:6px"><div class="wrap">
 <h1>التماثل</h1>
 <p class="who">المعلمة: لطفيه الطلحي · متوسطة السيل الصغير · الصف الثاني المتوسط</p>
-<p class="idea"><b>فكرة الدرس:</b> أتعرّف الأشكال المتماثلة حول محور أو حول نقطة، وأجد محاور التماثل وزوايا الدوران.</p>
+<p class="idea"><b>فكرة الدرس:</b> أحدد التماثل حول محور، والتماثل الدوراني حول نقطة.</p>
 <nav class="tabs" aria-label="الحصص"><a href="#p1" id="tab1">الحصة الأولى<small>التماثل حول محور</small></a><a href="#p2" id="tab2">الحصة الثانية<small>التماثل الدوراني</small></a></nav>
 <p style="margin-top:12px">مجموع نقاطكِ في الحصتين: <span class="score" id="score">٠ من ٠</span></p>
 <p class="idea" style="margin-top:4px;font-size:15px">تحصلين على نقطة عن كل سؤال تدريب في الدرس تجيبين عنه صحيحًا من أول محاولة. والرقم الثاني هو عدد الأسئلة التي أنهيتِها. الواجب لا يدخل فيه، فله نتيجته وشهادته الخاصة.</p>
@@ -224,8 +224,20 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 <section class="band" style="padding-bottom:0"><div class="wrap"><div class="toc" data-toc="p1"></div></div></section>
 
 <section class="band"><div class="wrap">
-<h2>نشاط: اطوي الشكل</h2>
-<p class="idea">اختاري شكلًا من القائمة، ثم جرّبي طيّه على المستقيمات التي تتوقعين أنها محاور تماثل. ضعي المستقيم بسحبه، ثم اضغطي «طيّ تلقائي» لتري هل ينطبق النصفان.</p>
+<h2>نشاط</h2>
+<div class="box exbox"><div>
+<p class="q">زخرفة: يمثل الشكل المجاور عملًا فنيًا على شكل خماسي منتظم. انسخ الشكل على ورقة رسم شفافة.</p>
+<ol class="tasks" style="color:var(--ink)">
+<li>ارسمي مستقيمًا يمر بالمركز وأحد رؤوس المضلع. اطوي الورقة عند هذا المستقيم. ماذا تلاحظين على النصفين؟</li>
+<li>هل تستطيعين رسم مستقيمات أخرى تعطي النتيجة نفسها؟ إذا كانت الإجابة نعم، فما عددها؟</li>
+<li>انسخي المضلع مرة أخرى على شفافة، ثم ضعيها على ورقة الرسم ليتطابق الشكلان. ثبّتيها في مركز المضلع الخماسي وقومي بتدوير الشفافة. كم مرة تستطيعين تدوير الشفافة من موقعها الأصلي لإعطاء شكلين متطابقين؟</li>
+<li>أوجدي زاوية الدوران الأولى بقسمة ٣٦٠° على عدد المرات التي يتطابق فيها الشكلان.</li>
+<li>اكتبي زوايا الدوران الأخرى بزيادة مقياس زاوية الدوران الأولى في كل مرة. توقفي عندما تصلين ٣٦٠°.</li>
+</ol>
+</div>
+<div id="fPentAct"></div>
+</div>
+<p class="idea" style="margin:10px 0 4px"><b>المختبر:</b> جرّبي الخطوتين ١ و٢ بنفسكِ على الخماسي المنتظم.</p>
 <div id="slot-R1"></div>
 </div></section>
 
@@ -237,21 +249,25 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 
 <section class="band"><div class="wrap">
 <h2>مفهوم أساسي: التماثل حول محور</h2>
-<div class="box key"><div class="cols">
-<div><p><span class="hl">التماثل حول محور:</span> يكون الشكل متماثلًا حول مستقيم إذا انطبق نصفاه تمامًا عند طيّه على ذلك المستقيم.</p><div id="fConc1"></div><p>المستقيم المستعمل في الطيّ هو <b>محور التماثل</b>. وللمستطيل الذي ليس مربعًا محوران.</p></div>
-<div><p><span class="hl">قد يكون للشكل أكثر من محور:</span> الشكل الخماسي المنتظم له ٥ محاور تماثل.</p><div id="fConc2"></div><p>كل محور منها يمرّ برأس ومنتصف الضلع المقابل له.</p></div>
-</div></div>
+<div class="box key"><p>يقال: إن الشكل <span class="hl">متماثل حول محور</span> إذا أمكن طيه فوق مستقيم، ونتج عن ذلك نصفان متطابقان. ويسمى خط الطي في هذه الحالة <span class="hl">محور التماثل</span>.</p>
+<div class="cols">
+<div><div id="fPara"></div><p class="idea" style="margin:0">لا يوجد تماثل.</p></div>
+<div><div id="fChev"></div><p class="idea" style="margin:0">محور تماثل أفقي.</p></div>
+<div><div id="fKite"></div><p class="idea" style="margin:0">محور تماثل رأسي.</p></div>
+</div>
+<p style="margin-top:10px">بعض الأشكال مثل الخماسي في النشاط أعلاه له أكثر من محور تماثل. والشكل المجاور له عدة محاور تماثل: أفقي، ورأسي، وقطران.</p>
+<div id="fPlus" style="max-width:260px;margin-top:8px"></div>
+</div>
 </div></section>
 
 <section class="band"><div class="wrap">
-<h2>أمثلة</h2>
-<div class="box"><p class="kicker">مثال ١</p><div class="exbox"><div><p class="q">كم محور تماثل للمستطيل الذي ليس مربعًا؟</p><div class="steps" id="s1"></div></div><div id="fEx1"></div></div></div>
-<div class="box"><p class="kicker">مثال ٢</p><div class="exbox"><div><p class="q">كم محور تماثل للشكل الخماسي المنتظم؟</p><div class="steps" id="s2"></div></div><div id="fEx2"></div></div></div>
+<h2>مثال ١: تحديد محاور التماثل</h2>
+<div class="box"><p class="kicker">مثال ١</p><div class="exbox"><div><p class="q">حدد ما إذا كان للعلم محاور تماثل، وإذا وجد فانسخ الشكل، وارسم جميع محاور التماثل، وإلا فاكتب (لا يوجد).</p><div class="steps" id="s1"></div></div><div id="fBah"></div></div></div>
 </div></section>
 
 <section class="band"><div class="wrap">
 <h2>تحقّق من فهمك</h2>
-<p class="idea">اكتبي عدد محاور التماثل لكل شكل:</p>
+<p class="idea">حدد ما إذا كان للعلم محاور تماثل، وإذا وجد فانسخ الشكل، وارسم جميع محاور التماثل، وإلا فاكتب (لا يوجد).</p>
 <div class="ex" id="th1"></div>
 </div></section>
 
@@ -273,11 +289,20 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 </div></section>
 
 <section class="band"><div class="wrap">
-<h2>مفهوم أساسي: التماثل الدوراني</h2>
-<div class="box key"><div class="cols">
-<div><p><span class="hl">التماثل الدوراني:</span> يكون الشكل متماثلًا دورانيًا إذا انطبق على نفسه بعد دوران أقل من ٣٦٠° حول نقطة ثابتة.</p><div id="fConcS"></div><p>النجمة الخماسية المنتظمة تنطبق على نفسها كل ٧٢°.</p></div>
-<div><p><span class="hl">زاوية الدوران:</span> أصغر زاوية تعيد الشكل إلى نفسه، ومضاعفاتها تعيده أيضًا.</p><div id="fConcSq"></div><p>المربع ينطبق على نفسه كل ٩٠°، لذلك زاوية دورانه ٩٠°.</p></div>
-</div></div>
+<h2>مفهوم أساسي: التماثل الدوراني حول نقطة</h2>
+<div class="box key"><p>الشكل الذي له <span class="hl">تماثل دوراني حول نقطة</span> هو الذي يمكن تدويره حول هذه النقطة بزاوية أقل من ٣٦٠°، ليصبح كما كان في وضعه الأصلي تمامًا. ويُسمى قياس الزاوية التي تم تدوير الشكل بها <span class="hl">زاوية الدوران</span>.</p>
+<p style="margin-top:8px">لبعض الأشكال زاوية دوران واحدة، بينما لأشكال أخرى عدة زوايا دوران مثل الخماسي المنتظم.</p>
+<div class="cols">
+<div><div id="fSign0"></div></div>
+<div><div id="fSign90"></div></div>
+<div><div id="fSign180"></div></div>
+</div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>مثال ٢: تحديد التماثل الدوراني حول نقطة</h2>
+<div class="box"><p class="kicker">مثال ٢</p><div class="exbox"><div><p class="q">تصميم: حدد ما إذا كان للشكل المجاور تماثل دوراني حول نقطة، اكتب نعم أو لا. وإذا كانت الإجابة نعم فاذكر زاوية أو زوايا الدوران.</p><div class="steps" id="s2"></div></div><div id="fSign0b"></div></div></div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -287,17 +312,16 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 </div></section>
 
 <section class="band"><div class="wrap">
-<h2>أمثلة</h2>
-<div class="box"><p class="kicker">مثال ٣</p><div class="exbox"><div><p class="q">هل للحرف S تماثل دوراني؟ وإذا كان له، فما أصغر زاوية دوران تعيده إلى نفسه؟</p><div class="steps" id="s3"></div></div><div id="fEx3"></div></div></div>
-<div class="box"><p class="kicker">مثال ٤</p><div class="exbox"><div><p class="q">شكل يتكوّن من نسخ مدوّرة لمثلث حول نقطة واحدة. أكملي النمط بدوران المثلث ٩٠° و١٨٠° و٢٧٠°.</p><div class="steps" id="s4"></div></div>
-<div class="sheet lab"><div class="stage"><svg id="svg-P" viewBox="0 0 600 400" role="img" aria-label="نمط النسخ المدوّرة"></svg></div><div class="panel"><div><h3 style="margin-bottom:8px">أضيفي النسخ المدوّرة</h3><div class="seg" id="pa-btns"><button type="button" data-pa="90">دوران ٩٠°</button><button type="button" data-pa="180">دوران ١٨٠°</button><button type="button" data-pa="270">دوران ٢٧٠°</button></div></div><div class="seg"><button type="button" id="pa-reset">إعادة الشكل</button></div><p id="msg-P" class="note"></p></div></div>
-</div></div>
+<h2>مثال ٣: استعمال الدوران حول نقطة</h2>
+<div class="box"><p class="kicker">مثال ٣</p><p class="q">فن: انسخ، ثم أكمل الشعار المبين في كتابكِ (ص ٢٠١) ليصبح شكلًا كاملًا متماثلًا دورانيًا حول نقطة بزوايا دوران ٩٠°، ١٨٠°، ٢٧٠°.</p><p class="idea" style="margin-top:8px">زاوية الدوران ٩٠° مع اتجاه عقارب الساعة تساوي زاوية الدوران ٢٧٠° بعكس اتجاه عقارب الساعة.</p></div>
+<p class="idea" style="margin-top:10px"><b>الربط بالحياة:</b> تلوين الزجاج فن راقٍ وبسيط، وعندما يُذكر الزجاج الملون تُذكر العمارة الإسلامية العريقة.</p>
 </div></section>
 
 <section class="band"><div class="wrap">
 <h2>تحقّق من فهمك</h2>
-<p class="idea">أوجدي أصغر زاوية دوران تعيد كل شكل إلى نفسه:</p>
+<p class="idea">أجيبي عن كل شكل: هل له تماثل دوراني حول نقطة؟ اكتبي نعم أو لا. وإذا كانت الإجابة نعم فاذكري زاوية أو زوايا الدوران.</p>
 <div class="ex" id="th2"></div>
+<p class="idea" style="margin-top:12px">الشكل (د) في الكتاب هو شعار مؤسسة، ويُحل في الكتاب مع باقي أسئلة «تحقّق من فهمك». الشكل (ز) في الكتاب: انسخي وأكملي رمز إعادة التدوير ليصبح للشكل تماثل حول نقطة بزاوية دوران ١٢٠° و٢٤٠°.</p>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -306,13 +330,9 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 </div></section>
 
 <section class="band"><div class="wrap">
-<h2>مسائل مهارات التفكير العليا</h2>
+<h2>تدرّب وحل المسائل</h2>
+<p class="idea">الأشكال في هذا التدريب موجودة في كتابكِ (ص ٢٠١–٢٠٢)، وتُحل في الكتاب.</p>
 <div class="ex" id="hot"></div>
-</div></section>
-
-<section class="band"><div class="wrap">
-<h2>تدريب على الاختبار</h2>
-<div class="ex" id="tst"></div>
 </div></section>
 </main>
 
@@ -438,24 +458,51 @@ addEventListener('hashchange',()=>{route();scrollTo({top:0})});route();
 document.querySelectorAll('[data-toc]').forEach(t=>{const hs=[...$(t.dataset.toc).querySelectorAll('h2')];
  t.innerHTML=hs.map((h,i)=>`<button type="button" data-i="${i}">${h.textContent.split(':')[0]}</button>`).join('');
  t.addEventListener('click',e=>{const b=e.target.closest('button');if(b)hs[+b.dataset.i].scrollIntoView({behavior:'smooth',block:'start'})})});
-/* ===== أشكال الدرس (إحداثيات ٣٠٠×٢٠٠) ===== */
+/* ===== أشكال الكتاب (إحداثيات ٣٠٠×٢٠٠) ===== */
 const SV=b=>`<svg viewBox="0 0 300 200" role="img" aria-label="شكل">${b}</svg>`;
-const PLG=(pts,fill='#C9D8E6')=>`<polygon points="${pts.map(v=>v.map(x=>+x.toFixed(1)).join(',')).join(' ')}" fill="${fill}" stroke="#3F6B8C" stroke-width="2.5" stroke-linejoin="round"/>`;
-const AXV='<line x1="150" y1="0" x2="150" y2="200" class="axis"/>',AXH='<line x1="0" y1="100" x2="300" y2="100" class="axis"/>';
 const onC=(c,Rr,degs)=>degs.map(d=>[c[0]+Rr*Math.cos(d*R),c[1]+Rr*Math.sin(d*R)]);
-const PT_PENT=onC([150,100],80,[-90,-18,54,126,198]),PT_TRI=onC([150,100],90,[-90,30,150]);
+const PLGP=(pts,fill='#A9BCD9',stroke='#2F4F7F',sw=3)=>`<polygon points="${pts.map(v=>v[0].toFixed(1)+','+v[1].toFixed(1)).join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+const AXD=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#C2185B" stroke-width="2.5" stroke-dasharray="7 5"/>`;
+const AXH=AXD(20,100,280,100),AXV=AXD(150,8,150,192),AXDG1=AXD(80,30,220,170),AXDG2=AXD(80,170,220,30);
+const STARP=(cx,cy,ro,ri,a0=-90)=>{const o=[];for(let k=0;k<10;k++){const r=k%2?ri:ro,a=a0+36*k;o.push([cx+r*Math.cos(a*R),cy+r*Math.sin(a*R)])}return o};
+
+/* الأشكال الهندسية في الكتاب */
+const PT_PARA=[[80,55],[230,55],[220,145],[70,145]];
+const PT_KITE=[[150,20],[200,110],[150,180],[100,110]];
+const PT_CHEV=[[70,100],[210,30],[160,100],[210,170]];
+const PT_PENT=onC([150,100],80,[-90,-18,54,126,198]);
+const PT_PLUS=[[128,28],[172,28],[172,78],[222,78],[222,122],[172,122],[172,172],[128,172],[128,122],[78,122],[78,78],[128,78]];
 const PT_STAR=(()=>{const o=[];for(let k=0;k<10;k++){const Rr=k%2?32:80,a=-90+36*k;o.push([150+Rr*Math.cos(a*R),100+Rr*Math.sin(a*R)])}return o})();
-const PT_PARA=[[80,55],[230,55],[220,145],[70,145]],PT_CHEV=[[90,40],[210,40],[160,100],[210,160],[90,160]],PT_KITE=[[150,20],[200,110],[150,180],[100,110]],PT_RECT=[[60,70],[240,70],[240,130],[60,130]],PT_SQ=[[90,40],[210,40],[210,160],[90,160]],PT_FLAG=[[60,20],[280,20],[280,180],[60,180],[120,180],[95,160],[120,140],[95,120],[120,100],[95,80],[120,60],[95,40],[120,20]];
 const SIGNB='<circle cx="150" cy="100" r="80" fill="#B5473F"/><rect x="100" y="93" width="100" height="14" fill="#FFFFFF"/>';
-const FIG={
- para:SV(PLG(PT_PARA)),chev:SV(PLG(PT_CHEV)),kite:SV(PLG(PT_KITE)),
- rect:SV(PLG(PT_RECT)),rectAx:SV(PLG(PT_RECT)+AXV+AXH),
- pent:SV(PLG(PT_PENT)),star:SV(PLG(PT_STAR)),sq:SV(PLG(PT_SQ)),tri:SV(PLG(PT_TRI)),
- chevAx:SV(PLG(PT_CHEV)+AXH),
- sign:SV(SIGNB),
- rings:SV('<g fill="none" stroke-width="7"><circle cx="90" cy="70" r="26" stroke="#2E6FA7"/><circle cx="150" cy="70" r="26" stroke="#2E2E2E"/><circle cx="210" cy="70" r="26" stroke="#B5473F"/><circle cx="120" cy="120" r="26" stroke="#C9A227"/><circle cx="180" cy="120" r="26" stroke="#4F7F62"/></g>')
+
+const FLAGF=(bands,extra='')=>SV(`<rect x="60" y="40" width="180" height="120" fill="#FFFFFF"/>${bands}${extra}<rect x="60" y="40" width="180" height="120" fill="none" stroke="#6B7A90" stroke-width="1.5"/>`);
+const FLAG={
+ yemen:FLAGF('<rect x="60" y="40" width="180" height="40" fill="#CE1126"/><rect x="60" y="80" width="180" height="40" fill="#FFFFFF"/><rect x="60" y="120" width="180" height="40" fill="#111111"/>'),
+ egypt:FLAGF('<rect x="60" y="40" width="180" height="40" fill="#CE1126"/><rect x="60" y="80" width="180" height="40" fill="#FFFFFF"/><rect x="60" y="120" width="180" height="40" fill="#111111"/>','<path d="M150 84 l-10 10 l4 9 l-4 8 l10 2 l10 -2 l-4 -8 l4 -9z" fill="#C9A227"/>'),
+ algeria:FLAGF('<rect x="60" y="40" width="90" height="120" fill="#006233"/><rect x="150" y="40" width="90" height="120" fill="#FFFFFF"/>','<circle cx="142" cy="100" r="24" fill="#D21034"/><circle cx="150" cy="100" r="20" fill="#FFFFFF"/><polygon points="164,100 178,94 172,100 178,106" fill="#D21034"/>'),
+ bahrain:SV(`<rect x="60" y="40" width="180" height="120" fill="#CE1126"/><rect x="60" y="40" width="30" height="120" fill="#FFFFFF"/>${[0,1,2,3,4].map(k=>`<polygon points="90,${40+k*24} 108,${52+k*24} 90,${64+k*24}" fill="#FFFFFF"/>`).join('')}${AXH.replace('x1="20"','x1="40"').replace('x2="280"','x2="260"')}`)
 };
-const SIGN_AT=a=>SV(`<g transform="rotate(${a} 150 100)">${SIGNB}</g><text class="ftx" x="150" y="192" text-anchor="middle">${AR(a)}°</text>`);
+
+const FIG={
+ para:SV(PLGP(PT_PARA)),
+ chev:SV(PLGP(PT_CHEV)),
+ chevAx:SV(PLGP(PT_CHEV)+AXH),
+ kite:SV(PLGP(PT_KITE)),
+ kiteAx:SV(PLGP(PT_KITE)+AXV),
+ plus:SV(PLGP(PT_PLUS)),
+ plusAx:SV(PLGP(PT_PLUS)+AXH+AXV+AXDG1+AXDG2),
+ pent:SV(PLGP(PT_PENT,'#A9BCD9')),
+ pentAct:SV(PLGP(PT_PENT,'#3558A8','#1E2B45',3)+[0,1,2,3,4].map(k=>`<polygon points="${STARP(150+52*Math.cos((-90+72*k)*R),100+52*Math.sin((-90+72*k)*R),15,6).map(v=>v.map(x=>x.toFixed(1)).join(',')).join(' ')}" fill="#FFFFFF"/>`).join('')+`<polygon points="${STARP(150,100,26,11).map(v=>v.map(x=>x.toFixed(1)).join(',')).join(' ')}" fill="#C8102E"/>`),
+ star:SV(`<polygon points="${PT_STAR.map(v=>v.map(x=>x.toFixed(1)).join(',')).join(' ')}" fill="#FFFFFF" stroke="#2A3F8F" stroke-width="5" stroke-linejoin="round"/>`),
+ rings:SV('<g fill="none" stroke-width="7"><circle cx="90" cy="70" r="26" stroke="#2E6FA7"/><circle cx="150" cy="70" r="26" stroke="#2E2E2E"/><circle cx="210" cy="70" r="26" stroke="#C8102E"/><circle cx="120" cy="120" r="26" stroke="#C9A227"/><circle cx="180" cy="120" r="26" stroke="#4F7F62"/></g>'),
+ sign0:SV(SIGNB),
+ sign90:SV(`<g transform="rotate(90 150 100)">${SIGNB}</g><text class="ftx" x="150" y="194" text-anchor="middle">٩٠°</text>`),
+ sign180:SV(`<g transform="rotate(180 150 100)">${SIGNB}</g><text class="ftx" x="150" y="194" text-anchor="middle">١٨٠°</text>`),
+ letters:SV([...'MATHEMATICS'].map((ch,i)=>`<text x="${16+i*26}" y="112" text-anchor="middle" style="font:800 30px Cairo,Tahoma,sans-serif;fill:#1E2B45">${ch}</text>`).join('')),
+ flagYemen:FLAG.yemen,flagEgypt:FLAG.egypt,flagAlg:FLAG.algeria,flagBah:FLAG.bahrain
+};
+const LET=ch=>SV(`<text x="150" y="158" text-anchor="middle" style="font:800 150px Cairo,Tahoma,sans-serif;fill:#3F6B8C">${ch}</text>`);
+const LSH={pent:['خماسي منتظم',PT_PENT],plus:['الشكل الصليبي',PT_PLUS],kite:['طائرة ورقية',PT_KITE],chev:['سهم مفتوح',PT_CHEV],para:['متوازي أضلاع',PT_PARA],star:['نجمة خماسية',PT_STAR]};
 
 /* تكرار الأشكال للتجربة (حسابات تُعاد على الشكل الحالي) */
 const cent=p=>[p.reduce((s,q)=>s+q[0],0)/p.length,p.reduce((s,q)=>s+q[1],0)/p.length];
@@ -466,7 +513,6 @@ const same=(A,B,tol=1.5)=>near(A,B,tol)&&near(B,A,tol);
 function axesOf(pts){const c=cent(pts),out=[];for(let d=0;d<180;d++)if(same(pts.map(q=>foldPt(q,c,d*R,Math.PI)),pts))out.push(d);return out}
 function anglesOf(pts){const c=cent(pts),out=[];for(let d=1;d<360;d++)if(same(pts.map(q=>rotPt(q,c,d*R)),pts))out.push(d);return out}
 const QA=s=>[...document.querySelectorAll(s)];
-const LSH={para:['متوازي أضلاع',PT_PARA],chev:['سهم مفتوح',PT_CHEV],kite:['طائرة ورقية',PT_KITE],pent:['خماسي منتظم',PT_PENT],rect:['مستطيل',PT_RECT],flag:['علم البحرين (مبسّط)',PT_FLAG],sq:['مربع',PT_SQ],tri:['مثلث متساوي الأضلاع',PT_TRI],star:['نجمة خماسية',PT_STAR]};
 const ANIM=(a,b,d,set,done,draw)=>{const t0=performance.now();const step=now=>{const t=Math.min(1,(now-t0)/d);set(a+(b-a)*t);draw();if(t<1)requestAnimationFrame(step);else done()};requestAnimationFrame(step)};
 
 /* ===== المختبرات: تُبنى داخل الدرس بين الأمثلة والتمارين ===== */
@@ -536,20 +582,6 @@ function mkLab(p,o){
  setShape(o.start);
 }
 
-/* مختبر النسخ المدوّرة (مثال ٣) */
-function mkPattern(){
- const svg=$('svg-P'),T=[[300,200],[300,60],[420,200]],COL={90:['#D9E6D2','#4F7F62'],180:['#E6DCCB','#8A6A3E'],270:['#DCD5E8','#6A5A93']};
- let copies=[];
- const draw=()=>{const poly=q=>q.map(v=>v[0].toFixed(1)+','+v[1].toFixed(1)).join(' ');
-  svg.innerHTML=`<rect width="600" height="400" fill="#FBFAF7"/>`+copies.map(a=>`<g transform="rotate(${a} 300 200)"><polygon points="${poly(T)}" fill="${COL[a][0]}" stroke="${COL[a][1]}" stroke-width="2.5" stroke-linejoin="round"/></g>`).join('')+`<polygon points="${poly(T)}" fill="#C9D8E6" stroke="#3F6B8C" stroke-width="2.5" stroke-linejoin="round"/><circle cx="300" cy="200" r="6" fill="#1E2B45"/>`;
-  const n=copies.length,M=$('msg-P');
-  M.textContent=n===3?'✓ اكتمل الشكل: هو متماثل دورانيًا حول النقطة، وينطبق على نفسه كل ٩٠°.':n===0?'اضغطي زاوية لإضافة نسخة مدوّرة.':`أضيفي ${AR(3-n)} نسخة أخرى.`;
-  M.className='note '+(n===3?'ok':'');
- };
- $('pa-btns').addEventListener('click',e=>{const b=e.target.closest('[data-pa]');if(!b)return;const a=+b.dataset.pa;if(!copies.includes(a))copies.push(a);draw()});
- $('pa-reset').addEventListener('click',()=>{copies=[];draw()});
- draw();
-}
 
 function steps(box,list){const B=$(box);B.innerHTML=list.map(([e,w])=>`<div class="st" hidden><span class="e">${e}</span><span class="w">${w}</span></div>`).join('')+`<div class="row"><button type="button" class="main" data-n>الخطوة التالية</button><button type="button" data-a>أظهري الحل كاملًا</button></div>`;
  const S=[...B.querySelectorAll('.st')];
@@ -580,98 +612,84 @@ function renderEx(box,list){
    fb.className='note '+(all?'ok':'bad');fb.textContent=all?(t===1?'أحسنتِ! إجابة صحيحة.':'أحسنتِ! صحيحة في المحاولة الثانية.'):'ليست صحيحة. الإجابة الصحيحة: '+eAnsA(e)+'، وتحتها الحل.';card.classList.toggle('done-ok',all);return}
   fb.className='note bad';fb.textContent='ليست صحيحة. راجعي حلّكِ، بقيت لكِ محاولة واحدة.'});
 }
-/* ===== محتوى الدرس ===== */
-const LET=ch=>SV(`<text x="150" y="158" text-anchor="middle" style="font:800 150px Cairo,Tahoma,sans-serif;fill:#3F6B8C">${ch}</text>`);
-const V1=[['التماثل حول محور','الشكل متماثل حول مستقيم إذا أمكن طيّه عليه فينطبق نصفاه المتطابقان تمامًا على بعضهما.',''],
-['محور التماثل','المستقيم الذي يُطوى عليه الشكل بهذه الطريقة.','للمربع أربعة محاور تماثل، وللمستطيل الذي ليس مربعًا محوران.']];
-const V2=[['التماثل الدوراني','الشكل متماثل دورانيًا إذا انطبق على نفسه بدوران أقل من ٣٦٠° حول نقطة ثابتة.',''],
-['مركز الدوران','النقطة الثابتة التي يُدار الشكل حولها.',''],
-['زاوية الدوران','أصغر زاوية يُدار بها الشكل حتى ينطبق على نفسه.','المربع ينطبق على نفسه كل ٩٠°، فزاوية دورانه ٩٠°.']];
-const vHTML=V=>V.map(([t,d,r])=>`<button type="button" class="flip" aria-expanded="false"><span class="t">${t}</span><span class="h">اضغطي لإظهار المعنى</span><span class="d">${d}</span>${r?`<span class="d r"><b>مثال:</b> ${r}</span>`:''}</button>`).join('');
+/* ===== محتوى الدرس (من الكتاب ص ١٩٩–٢٠٢) ===== */
+const V1=[['التماثل حول محور','يقال: إن الشكل متماثل حول محور إذا أمكن طيه فوق مستقيم، ونتج عن ذلك نصفان متطابقان.'],
+['محور التماثل','خط الطي في هذه الحالة.']];
+const V2=[['التماثل الدوراني حول نقطة','الشكل الذي يمكن تدويره حول نقطة بزاوية أقل من ٣٦٠°، ليصبح كما كان في وضعه الأصلي تمامًا.'],
+['زاوية الدوران','قياس الزاوية التي تم تدوير الشكل بها.']];
+const vHTML=V=>V.map(([t,d])=>`<button type="button" class="flip" aria-expanded="false"><span class="t">${t}</span><span class="h">اضغطي لإظهار المعنى</span><span class="d">${d}</span></button>`).join('');
 $('v1').innerHTML=vHTML(V1);$('v2').innerHTML=vHTML(V2);
 for(const g of ['v1','v2'])$(g).addEventListener('click',e=>{const b=e.target.closest('.flip');if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
 
-/* الأشكال داخل الشرح */
-$('fConc1').innerHTML=FIG.rectAx;$('fConc2').innerHTML=FIG.pent;
-$('fConcS').innerHTML=FIG.star;$('fConcSq').innerHTML=FIG.sq;
-$('fEx1').innerHTML=FIG.rect;$('fEx2').innerHTML=FIG.pent;$('fEx3').innerHTML=LET('S');
+/* الأشكال داخل الشرح (من الكتاب) */
+$('fPentAct').innerHTML=FIG.pentAct;
+$('fPara').innerHTML=FIG.para;$('fChev').innerHTML=FIG.chevAx;$('fKite').innerHTML=FIG.kiteAx;
+$('fPlus').innerHTML=FIG.plusAx;
+$('fSign0').innerHTML=FIG.sign0;$('fSign90').innerHTML=FIG.sign90;$('fSign180').innerHTML=FIG.sign180;
+$('fSign0b').innerHTML=FIG.sign0;
+$('fBah').innerHTML=FIG.flagBah;
 
 /* المختبرات: تُبنى داخل الدرس */
-mkLab('R1',{mode:'ref',shapes:['kite','rect','sq','tri','pent','para'],start:'kite',
- tasks:'<li>اختاري الطائرة الورقية، ثم عدّي محاورها بالضغط على القائمة. أين يقع المحور؟</li><li>اختاري المستطيل، ثم أميلي المستقيم عن الوضع الرأسي: متى ينطبق النصفان؟</li><li>اختاري متوازي الأضلاع: هل وجدتِ له أي محور تماثل؟</li>'});
-mkLab('D1',{mode:'rot',shapes:['sq','tri','pent','star','rect','para'],start:'sq',
- tasks:'<li>اختاري المربع، ثم عدّي زوايا الدوران التي ينطبق بها على نفسه. ما أصغرها؟</li><li>اختاري المستطيل الذي ليس مربعًا: هل ينطبق على نفسه عند ٩٠°؟</li><li>اختاري النجمة الخماسية، ثم تأكّدي أن الزاوية الصغرى ٧٢°.</li>'});
-mkPattern();
+mkLab('R1',{mode:'ref',shapes:['pent','plus','kite','chev','para'],start:'pent',
+ tasks:'<li>اختاري الخماسي المنتظم، ثم ضعي المستقيم بحيث يمر بالمركز وأحد الرؤوس، واطويه: هل ينطبق النصفان؟</li><li>عدّي المحاور التي تجدينها للخماسي، ثم قارني العدد بما وجدتِه في الخطوة ٢.</li><li>اختاري الشكل الصليبي: ما المحاور التي يملكها؟</li>'});
+mkLab('D1',{mode:'rot',shapes:['pent','star','plus','para','chev'],start:'pent',
+ tasks:'<li>اختاري الخماسي المنتظم، ثم أوجدي زوايا الدوران التي ينطبق بها على نفسه. ما الزاوية الأولى؟</li><li>اختاري متوازي الأضلاع: ما أصغر زاوية دوران تعيده إلى نفسه؟</li><li>اختاري النجمة الخماسية وتحققي أن زاوية دورانها ٧٢°.</li>'});
 
 /* أمثلة: خطوة خطوة */
-steps('s1',[['المستطيل له محوران: أفقي ورأسي، يمرّان بمنتصفي كل ضلعين متقابلين.','اطوي على كل منهما وتحققي من الانطباق.'],['الخطان القطريان لا ينتجان انطباقًا للنصفين','لأن المستطيل ليس مربعًا.'],['عدد محاور تماثل المستطيل = ٢','']]);
-steps('s2',[['الخماسي المنتظم له ٥ رؤوس','ولكل رأس محور يمرّ به ومنتصف الضلع المقابل له.'],['عدد المحاور = عدد الرؤوس = ٥',''],['إذن للخماسي المنتظم ٥ محاور تماثل','']]);
-steps('s3',[['ندير الحرف S ٩٠° حول مركزه','لا ينطبق على نفسه.'],['ندوره ١٨٠° حول مركزه','ينطبق على نفسه تمامًا، فله تماثل دوراني.'],['إذن أصغر زاوية دوران = ١٨٠°','']]);
-steps('s4',[['٣٦٠° ÷ ٩٠° = ٤','يعود الشكل إلى نفسه كل ٩٠°، فيكون عدد النسخ المتطابقة ٤.'],['نضيف نسخًا مدوّرة بزوايا ٩٠° و١٨٠° و٢٧٠°','والنسخة الأصلية هي الرابعة.'],['الشكل الناتج ينطبق على نفسه عند كل دوران ٩٠°','']]);
+steps('s1',[['علم البحرين له محور تماثل أفقي.','نطوي العلم على الخط الأفقي المار بمنتصفه فينطبق النصفان.'],['نرسم محور التماثل الأفقي كما في الشكل.','']]);
+steps('s2',[['الشكل: دائرة حمراء فيها خط أبيض أفقي.',''],['ندوّره ١٨٠° حول مركزه: يعود كما كان تمامًا.',''],['نعم، زاوية الدوران ١٨٠°.','']]);
 
-/* تحقّق من فهمك */
+/* تحقّق من فهمك: الأعلام */
 renderEx('th1',[
- {n:'أ',q:'كم محور تماثل للمربع؟',f:FIG.sq,p:[{l:'عدد المحاور =',a:4}],s:'للمربع أربعة محاور: محوران يمرّان بمنتصفي كل ضلعين متقابلين، ومحوران قطريان.'},
- {n:'ب',q:'كم محور تماثل للمثلث متساوي الأضلاع؟',f:FIG.tri,p:[{l:'عدد المحاور =',a:3}],s:'كل محور يمرّ برأس المثلث ومنتصف الضلع المقابل له، فله ثلاثة محاور.'},
- {n:'جـ',q:'كم محور تماثل لمتوازي الأضلاع في الشكل؟',f:FIG.para,p:[{l:'عدد المحاور =',a:0}],s:'متوازي الأضلاع ليس له محور تماثل إلا إذا كان مستطيلًا أو معينًا، وهذا الشكل ليس أيًّا منهما.'}
+ {n:'أ',f:FIG.flagYemen,p:[{c:['أفقي','رأسي','لا يوجد'],a:1}],s:'للعلم محور تماثل رأسي؛ عند طيّه على المستقيم الرأسي المار بمنتصفه ينطبق النصفان.'},
+ {n:'ب',f:FIG.flagEgypt,p:[{c:['أفقي','رأسي','لا يوجد'],a:1}],s:'للعلم محور تماثل رأسي.'},
+ {n:'جـ',f:FIG.flagAlg,p:[{c:['أفقي','رأسي','لا يوجد'],a:0}],s:'للعلم محور تماثل أفقي.'}
 ]);
+
+/* تحقّق من فهمك: التماثل الدوراني */
 renderEx('th2',[
- {n:'أ',q:'أصغر زاوية دوران للمثلث متساوي الأضلاع؟',f:FIG.tri,p:[{l:'زاوية الدوران =',a:120}],s:'ينطبق المثلث على نفسه كل ١٢٠°، لأن ٣٦٠ ÷ ٣ = ١٢٠.'},
- {n:'ب',q:'أصغر زاوية دوران لمتوازي الأضلاع في الشكل؟',f:FIG.para,p:[{l:'زاوية الدوران =',a:180}],s:'ينطبق على نفسه بعد دوران ١٨٠° حول مركزه.'},
- {n:'جـ',q:'أصغر زاوية دوران للنجمة الخماسية المنتظمة؟',f:FIG.star,p:[{l:'زاوية الدوران =',a:72}],s:'٣٦٠ ÷ ٥ = ٧٢°.'},
- {n:'د',q:'أصغر زاوية دوران للمربع؟',f:FIG.sq,p:[{l:'زاوية الدوران =',a:90}],s:'٣٦٠ ÷ ٤ = ٩٠°.'}
+ {n:'و',f:FIG.star,p:[{l:'هل له تماثل دوراني؟',c:['نعم','لا'],a:0},{l:'زاوية الدوران الصغرى =',a:72}],s:'نعم، ينطبق على نفسه كل ٧٢°، فزواياه: ٧٢° و١٤٤° و٢١٦° و٢٨٨°.'},
+ {n:'هـ',f:FIG.rings,p:[{l:'هل له تماثل دوراني؟',c:['نعم','لا'],a:1}],s:'لا؛ لا ينطبق الشكل على نفسه بأي دوران أقل من ٣٦٠°.'}
 ]);
 
-/* مهارات التفكير العليا */
+/* تدرّب وحل المسائل: حروف (من الكتاب) وفقرة الأشكال الرباعية */
 renderEx('hot',[
- {n:'١',q:'هل كل شكل له محور تماثل له تماثل دوراني أيضًا؟',p:[{c:['نعم','لا'],a:1}],s:'لا. المثلث المتساوي الساقين له محور تماثل واحد، لكنه لا ينطبق على نفسه بأي دوران أقل من ٣٦٠°.'},
- {n:'٢',q:'إذا كان الشكل ينطبق على نفسه كل ٧٢°، فكم مرة ينطبق على نفسه في دورة كاملة (٣٦٠°)؟',p:[{c:['٤','٥','٦','٧'],a:1}],s:'٣٦٠ ÷ ٧٢ = ٥ مرات، وتشمل الدورة الكاملة.'}
-]);
-
-/* تدريب على الاختبار */
-renderEx('tst',[
- {n:'١',q:'كم محور تماثل للمربع؟',p:[{c:['١','٢','٤','٨'],a:2}],s:'للمربع أربعة محاور تماثل.'},
- {n:'٢',q:'أصغر زاوية دوران للمثلث متساوي الأضلاع:',p:[{c:['٦٠°','١٢٠°','١٨٠°','٣٦٠°'],a:1}],s:'٣٦٠ ÷ ٣ = ١٢٠°.'}
+ {n:'١٢',q:'أيُّ حروف كلمة MATHEMATICS يكرر نفسه بزاوية دوران قياسها ١٨٠°؟',f:FIG.letters,p:[{l:'M',c:['نعم','لا'],a:1},{l:'A',c:['نعم','لا'],a:1},{l:'T',c:['نعم','لا'],a:1},{l:'H',c:['نعم','لا'],a:0},{l:'E',c:['نعم','لا'],a:1},{l:'I',c:['نعم','لا'],a:0},{l:'C',c:['نعم','لا'],a:1},{l:'S',c:['نعم','لا'],a:0}],s:'الحروف H و I و S.'},
+ {n:'١١',q:'أيُّ الأشكال الرباعية متماثلة حول محور؟ وأيُّها له تماثل دوراني حول نقطة؟',p:[],s:'محور تماثل: المستطيل والمربع والمعين والطائرة الورقية وشبه المنحرف المتساوي الساقين. تماثل دوراني: المربع (٩٠°)، والمستطيل والمعين ومتوازي الأضلاع (١٨٠°).'}
 ]);
 
 /* ===== الواجبات (تُسلَّم مرة واحدة) ===== */
-const LETs=LET;
 const HW1=[
- {n:'تأكّد ١',q:'كم محور تماثل للمستطيل الذي ليس مربعًا؟',f:FIG.rect,p:[{l:'عدد المحاور =',a:2}],s:'محوراه: الأفقي والرأسي المارّان بمنتصفي الضلعين.'},
- {n:'تأكّد ٢',q:'كم محور تماثل للمربع؟',f:FIG.sq,p:[{l:'عدد المحاور =',a:4}],s:'للمربع أربعة محاور.'},
- {n:'تأكّد ٣',q:'كم محور تماثل للمثلث متساوي الأضلاع؟',f:FIG.tri,p:[{l:'عدد المحاور =',a:3}],s:'ثلاثة محاور، كل منها يمرّ برأس ومنتصف الضلع المقابل.'},
- {n:'تأكّد ٤',q:'كم محور تماثل للطائرة الورقية؟',f:FIG.kite,p:[{l:'عدد المحاور =',a:1}],s:'محورها الرأسي فقط.'},
- {n:'تدرّب ٥',q:'كم محور تماثل للخماسي المنتظم؟',f:FIG.pent,p:[{l:'عدد المحاور =',a:5}],s:'لكل رأس محور يمرّ به ومنتصف الضلع المقابل.'},
- {n:'تدرّب ٦',q:'كم محور تماثل لمتوازي الأضلاع في الشكل؟',f:FIG.para,p:[{l:'عدد المحاور =',a:0}],s:'ليس له محور تماثل لأنه ليس مستطيلًا ولا معينًا.'},
- {n:'تدرّب ٧',q:'كم محور تماثل للحرف A؟',f:LETs('A'),p:[{l:'عدد المحاور =',a:1}],s:'محوره رأسي يمرّ بمنتصفه.'},
- {n:'تدرّب ٨',q:'كم محور تماثل للحرف H؟',f:LETs('H'),p:[{l:'عدد المحاور =',a:2}],s:'محوراه: الرأسي والأفقي.'}
+ {n:'تأكّد ١',q:'كم محور تماثل للطائرة الورقية؟',f:FIG.kite,p:[{l:'عدد المحاور =',a:1}],s:'محورها الرأسي فقط.'},
+ {n:'تأكّد ٢',q:'كم محور تماثل للشكل الصليبي؟',f:FIG.plus,p:[{l:'عدد المحاور =',a:4}],s:'أفقي، ورأسي، وقطران.'},
+ {n:'تأكّد ٣',q:'كم محور تماثل لمتوازي الأضلاع؟',f:FIG.para,p:[{l:'عدد المحاور =',a:0}],s:'لا يوجد محور تماثل.'},
+ {n:'تأكّد ٤',q:'كم محور تماثل للخماسي المنتظم؟',f:FIG.pent,p:[{l:'عدد المحاور =',a:5}],s:'لكل رأس محور يمرّ به، ومنتصف الضلع المقابل له.'},
+ {n:'تدرّب ٥',q:'كم محور تماثل للسهم المفتوح؟',f:FIG.chev,p:[{l:'عدد المحاور =',a:1}],s:'محوره أفقي.'},
+ {n:'تدرّب ٦',q:'كم محور تماثل لشعار الحلقات الأولمبية؟',f:FIG.rings,p:[{l:'عدد المحاور =',a:1}],s:'محوره رأسي يمرّ بالحلقة الوسطى.'},
+ {n:'تدرّب ٧',q:'كم محور تماثل للنجمة الخماسية؟',f:FIG.star,p:[{l:'عدد المحاور =',a:5}],s:'خمسة محاور، كل منها يمرّ برأس ومنتصف الضلع المقابل.'}
 ];
 const HW2=[
- {n:'تأكّد ١',q:'ما أصغر زاوية دوران تُعيد المربع إلى نفسه؟',f:FIG.sq,p:[{l:'زاوية الدوران =',a:90}],s:'٣٦٠ ÷ ٤ = ٩٠°.'},
- {n:'تأكّد ٢',q:'ما أصغر زاوية دوران لمتوازي الأضلاع في الشكل؟',f:FIG.para,p:[{l:'زاوية الدوران =',a:180}],s:'ينطبق على نفسه بعد دوران ١٨٠°.'},
- {n:'تأكّد ٣',q:'ما أصغر زاوية دوران للمثلث متساوي الأضلاع؟',f:FIG.tri,p:[{l:'زاوية الدوران =',a:120}],s:'٣٦٠ ÷ ٣ = ١٢٠°.'},
- {n:'تأكّد ٤',q:'ما أصغر زاوية دوران للخماسي المنتظم؟',f:FIG.pent,p:[{l:'زاوية الدوران =',a:72}],s:'٣٦٠ ÷ ٥ = ٧٢°.'},
- {n:'تدرّب ٥',q:'ما أصغر زاوية دوران للحرف S؟',f:LETs('S'),p:[{l:'زاوية الدوران =',a:180}],s:'ينطبق على نفسه عند الدوران ١٨٠°.'},
- {n:'تدرّب ٦',q:'ما أصغر زاوية دوران للحرف H؟',f:LETs('H'),p:[{l:'زاوية الدوران =',a:180}],s:'ينطبق على نفسه عند الدوران ١٨٠°.'},
- {n:'تدرّب ٧',q:'ما أصغر زاوية دوران للمستطيل الذي ليس مربعًا؟',f:FIG.rect,p:[{l:'زاوية الدوران =',a:180}],s:'عند ٩٠° لا ينطبق، وعند ١٨٠° ينطبق.'},
- {n:'تدرّب ٨',q:'ما أصغر زاوية دوران للنجمة الخماسية المنتظمة؟',f:FIG.star,p:[{l:'زاوية الدوران =',a:72}],s:'٣٦٠ ÷ ٥ = ٧٢°.'}
+ {n:'تأكّد ١',q:'ما أصغر زاوية دوران للنجمة الخماسية؟',f:FIG.star,p:[{l:'زاوية الدوران =',a:72}],s:'٣٦٠ ÷ ٥ = ٧٢°.'},
+ {n:'تأكّد ٢',q:'ما أصغر زاوية دوران للخماسي المنتظم؟',f:FIG.pent,p:[{l:'زاوية الدوران =',a:72}],s:'٣٦٠ ÷ ٥ = ٧٢°.'},
+ {n:'تأكّد ٣',q:'ما أصغر زاوية دوران لمتوازي الأضلاع؟',f:FIG.para,p:[{l:'زاوية الدوران =',a:180}],s:'ينطبق على نفسه بعد دوران ١٨٠°.'},
+ {n:'تأكّد ٤',q:'ما أصغر زاوية دوران للشكل الصليبي؟',f:FIG.plus,p:[{l:'زاوية الدوران =',a:90}],s:'٣٦٠ ÷ ٤ = ٩٠°.'},
+ {n:'تدرّب ٥',q:'ما أصغر زاوية دوران للإشارة (الدائرة بالخط الأبيض)؟',f:FIG.sign0,p:[{l:'زاوية الدوران =',a:180}],s:'ينطبق على نفسه بعد دوران ١٨٠°.'},
+ {n:'تدرّب ٦',q:'ما أصغر زاوية دوران للحرف H؟',f:LET('H'),p:[{l:'زاوية الدوران =',a:180}],s:'ينطبق على نفسه بعد دوران ١٨٠°.'},
+ {n:'تدرّب ٧',q:'ما أصغر زاوية دوران للحرف S؟',f:LET('S'),p:[{l:'زاوية الدوران =',a:180}],s:'ينطبق على نفسه بعد دوران ١٨٠°.'}
 ];
 
-/* ===== تحدي الصف: بنك الأسئلة والأشكال ===== */
+/* ===== تحدي الصف: بنك الأسئلة والأشكال (من الكتاب) ===== */
 const BANK=[
- {t:'الشكل الذي له محور تماثل واحد على الأقل يُسمّى شكلًا متماثلًا.',ty:'tf',k:0},
- {t:'متوازي الأضلاع له محور تماثل دائمًا.',ty:'tf',k:1},
- {t:'للمربع أربعة محاور تماثل.',ty:'tf',k:0},
- {t:'كم محور تماثل للمثلث متساوي الأضلاع؟',ty:'mc',o:['صفر','واحد','ثلاثة','أربعة'],k:2},
- {t:'أصغر زاوية دوران تُعيد المربع إلى نفسه:',ty:'mc',o:['٩٠°','٤٥°','١٨٠°','٣٦٠°'],k:0},
- {t:'أصغر زاوية دوران تُعيد المستطيل الذي ليس مربعًا إلى نفسه:',ty:'mc',o:['٩٠°','١٨٠°','٢٧٠°','٣٦٠°'],k:1},
- {t:'عدد محاور تماثل الخماسي المنتظم:',ty:'mc',o:['صفر','ثلاثة','خمسة','عشرة'],k:2},
- {t:'أصغر زاوية دوران للنجمة الخماسية المنتظمة:',ty:'mc',o:['٣٦°','٧٢°','١٠٨°','١٨٠°'],k:1}];
+ {t:'متوازي الأضلاع له محور تماثل.',ty:'tf',k:1},
+ {t:'علم البحرين له محور تماثل أفقي.',ty:'tf',k:0},
+ {t:'أصغر زاوية دوران للشكل الخماسي المنتظم:',ty:'mc',o:['٣٦°','٧٢°','١٠٨°','١٨٠°'],k:1},
+ {t:'الإشارة (دائرة حمراء بخط أبيض أفقي) لها تماثل دوراني بزاوية ١٨٠°.',ty:'tf',k:0},
+ {t:'أي حرف من كلمة MATHEMATICS يكرر نفسه بزاوية دوران ١٨٠°؟',ty:'mc',o:['M','H','E','C'],k:1}];
 const ORD=['الأولى','الثانية','الثالثة'],BONUS=[5,3,2];
-const QF={sq:FIG.sq,tri:FIG.tri,kite:FIG.kite,para:FIG.para,pent:FIG.pent,rect:FIG.rect,star:FIG.star,S:LET('S')};
+const QF={flagE:FIG.flagEgypt,star:FIG.star,pent:FIG.pent,letters:FIG.letters};
 const SETS={
- p1:[{t:'بطاقة خروج: كم محور تماثل للمستطيل الذي ليس مربعًا؟',f:'rect',ty:'mc',o:['صفر','واحد','اثنان','أربعة'],k:2}],
- p2:[{t:'بطاقة خروج: أصغر زاوية دوران تُعيد متوازي الأضلاع إلى نفسه؟',f:'para',ty:'mc',o:['٩٠°','١٨٠°','٢٧٠°','٣٦٠°'],k:1}]};
+ p1:[{t:'بطاقة خروج: ما محور تماثل علم مصر؟',f:'flagE',ty:'mc',o:['أفقي','رأسي','لا يوجد'],k:1}],
+ p2:[{t:'بطاقة خروج: ما أصغر زاوية دوران للنجمة الخماسية المنتظمة؟',f:'star',ty:'mc',o:['٣٦°','٧٢°','١٠٨°','١٨٠°'],k:1}]};
 
 function hwDate(t){try{return new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-arab',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit'}).format(t)}catch(e){return new Date(t).toLocaleString()}}
 /* tools: calculator */
