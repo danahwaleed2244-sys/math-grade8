@@ -660,6 +660,16 @@ function flagInit(id,F){
  });
 }
 
+/* أزرار المحاور للمعلمة فقط: تُظهر خطوطًا متقطعة تمر بالمركز، وتُخفى بالزر نفسه */
+const AXC='#C2185B';
+function addAxes(el,angles){
+ if(!el||!angles.length)return;const svg=el.querySelector('svg');if(!svg)return;
+ const L=angles.map(d=>{const c=Math.cos(d*R),s=Math.sin(d*R);return `<line x1="${(150-170*c).toFixed(1)}" y1="${(100+170*s).toFixed(1)}" x2="${(150+170*c).toFixed(1)}" y2="${(100-170*s).toFixed(1)}" stroke="${AXC}" stroke-width="2.5" stroke-dasharray="7 5"/>`}).join('');
+ const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','axg');g.style.display='none';g.innerHTML=L;svg.appendChild(g);
+ const b=document.createElement('button');b.type='button';b.className='main tOnly axBtn';b.style.marginTop='6px';b.textContent='أظهري المحاور';
+ b.addEventListener('click',()=>{const on=g.style.display==='none';g.style.display=on?'':'none';b.textContent=on?'أخفي المحاور':'أظهري المحاور'});
+ el.appendChild(b);
+}
 /* ===== محتوى الدرس (من الكتاب ص ١٩٩–٢٠٢) ===== */
 const V1=[['التماثل حول محور','يقال: إن الشكل متماثل حول محور إذا أمكن طيه فوق مستقيم، ونتج عن ذلك نصفان متطابقان.'],
 ['محور التماثل','خط الطي في هذه الحالة.']];
@@ -671,8 +681,8 @@ for(const g of ['v1','v2'])$(g).addEventListener('click',e=>{const b=e.target.cl
 
 /* الأشكال داخل الشرح (من الكتاب) */
 $('fPentAct').innerHTML=FIG.pentAct;
-$('fPara').innerHTML=FIG.para;$('fChev').innerHTML=FIG.chevAx;$('fKite').innerHTML=FIG.kiteAx;
-$('fPlus').innerHTML=FIG.plusAx;
+$('fPara').innerHTML=FIG.para;$('fChev').innerHTML=FIG.chev;$('fKite').innerHTML=FIG.kite;
+$('fPlus').innerHTML=FIG.plus;
 $('fSign0').innerHTML=FIG.sign0;$('fSign90').innerHTML=FIG.sign90;$('fSign180').innerHTML=FIG.sign180;
 $('fSign0b').innerHTML=FIG.sign0;
 $('fBah').innerHTML=flagHTML('bah',FLAGP.bah);flagInit('bah',FLAGP.bah);
@@ -700,6 +710,10 @@ renderEx('th2',[
  {n:'و',f:FIG.star,p:[{l:'هل له تماثل دوراني؟',c:['نعم','لا'],a:0},{l:'زاوية الدوران الصغرى =',a:72}],s:'نعم، ينطبق على نفسه كل ٧٢°، فزواياه: ٧٢° و١٤٤° و٢١٦° و٢٨٨°.'},
  {n:'هـ',f:FIG.rings,p:[{l:'هل له تماثل دوراني؟',c:['نعم','لا'],a:1}],s:'لا؛ لا ينطبق الشكل على نفسه بأي دوران أقل من ٣٦٠°.'}
 ]);
+
+/* أزرار المحاور في التحقق */
+{const T2=document.querySelectorAll('#th2 .exc');addAxes(T2[0],[18,54,90,126,162]);addAxes(T2[1],[90]);}
+addAxes($('fPentAct'),[18,54,90,126,162]);addAxes($('fChev'),[0]);addAxes($('fKite'),[90]);addAxes($('fPlus'),[0,45,90,135]);addAxes($('fSign0b'),[0,90]);
 
 /* تدرّب وحل المسائل: حروف (من الكتاب) وفقرة الأشكال الرباعية */
 renderEx('hot',[
