@@ -612,6 +612,54 @@ function renderEx(box,list){
    fb.className='note '+(all?'ok':'bad');fb.textContent=all?(t===1?'أحسنتِ! إجابة صحيحة.':'أحسنتِ! صحيحة في المحاولة الثانية.'):'ليست صحيحة. الإجابة الصحيحة: '+eAnsA(e)+'، وتحتها الحل.';card.classList.toggle('done-ok',all);return}
   fb.className='note bad';fb.textContent='ليست صحيحة. راجعي حلّكِ، بقيت لكِ محاولة واحدة.'});
 }
+/* ===== مختبر صغير لكل علم: طيّ على المحور الرأسي أو الأفقي ومعرفة هل ينطبق النصفان ===== */
+const FLAGP={
+ yem:{inner:'<rect x="60" y="40" width="180" height="40" fill="#CE1126"/><rect x="60" y="80" width="180" height="40" fill="#FFFFFF"/><rect x="60" y="120" width="180" height="40" fill="#111111"/>',ax:['رأسي']},
+ egy:{inner:'<rect x="60" y="40" width="180" height="40" fill="#CE1126"/><rect x="60" y="80" width="180" height="40" fill="#FFFFFF"/><rect x="60" y="120" width="180" height="40" fill="#111111"/><path d="M150 84 l-10 10 l4 9 l-4 8 l10 2 l10 -2 l-4 -8 l4 -9z" fill="#C9A227"/>',ax:['رأسي']},
+ alg:{inner:'<rect x="60" y="40" width="90" height="120" fill="#006233"/><rect x="150" y="40" width="90" height="120" fill="#FFFFFF"/><circle cx="142" cy="100" r="24" fill="#D21034"/><circle cx="150" cy="100" r="20" fill="#FFFFFF"/><polygon points="164,100 178,94 172,100 178,106" fill="#D21034"/>',ax:['أفقي']},
+ bah:{inner:'<rect x="60" y="40" width="180" height="120" fill="#CE1126"/><rect x="60" y="40" width="30" height="120" fill="#FFFFFF"/>'+[0,1,2,3,4].map(k=>`<polygon points="90,${40+k*24} 108,${52+k*24} 90,${64+k*24}" fill="#FFFFFF"/>`).join(''),ax:['أفقي']}
+};
+
+function flagHTML(id,F){
+ return `<div class="flagLab" id="fw${id}">
+ <svg viewBox="0 0 300 200" role="img" aria-label="علم للتجربة" style="width:100%;max-width:340px;display:block;margin:0 auto;touch-action:none">
+  <defs><clipPath id="cL${id}"><rect x="0" y="0" width="150" height="200"/></clipPath><clipPath id="cR${id}"><rect x="150" y="0" width="150" height="200"/></clipPath><clipPath id="cT${id}"><rect x="0" y="0" width="300" height="100"/></clipPath><clipPath id="cB${id}"><rect x="0" y="100" width="300" height="100"/></clipPath></defs>
+  <g id="sK${id}" clip-path="url(#cL${id})">${F.inner}</g>
+  <g id="sM${id}" clip-path="url(#cR${id})"><g>${F.inner}</g></g>
+  <line id="ax${id}" x1="150" y1="0" x2="150" y2="200" stroke="#C2185B" stroke-width="2.5" stroke-dasharray="7 5" style="display:none"/>
+  <rect x="60" y="40" width="180" height="120" fill="none" stroke="#6B7A90" stroke-width="1.5"/>
+ </svg>
+ <div class="row" style="justify-content:center;margin-top:8px">
+  <button type="button" class="flagbtn" data-ax="رأسي">طيّ على المحور الرأسي</button>
+  <button type="button" class="flagbtn" data-ax="أفقي">طيّ على المحور الأفقي</button>
+  <button type="button" class="flagbtn" data-reset>إعادة</button>
+ </div>
+ <p class="note" id="fm${id}" style="margin-top:8px;text-align:center" aria-live="polite">اختاري محورًا لتجربي الطيّ.</p>
+ </div>`;
+}
+
+function flagInit(id,F){
+ const kept=$('sK'+id),mov=$('sM'+id),ax=$('ax'+id),msg=$('fm'+id),wrap=$('fw'+id);
+ let axis='رأسي',th=0,busy=false;
+ const apply=()=>{const s=Math.cos(th*R);
+  if(axis==='رأسي'){kept.setAttribute('clip-path',`url(#cL${id})`);mov.setAttribute('clip-path',`url(#cR${id})`);
+   mov.setAttribute('transform',`translate(150 0) scale(${s.toFixed(4)} 1) translate(-150 0)`);
+   ax.setAttribute('x1',150);ax.setAttribute('x2',150);ax.setAttribute('y1',0);ax.setAttribute('y2',200)}
+  else{kept.setAttribute('clip-path',`url(#cT${id})`);mov.setAttribute('clip-path',`url(#cB${id})`);
+   mov.setAttribute('transform',`translate(0 100) scale(1 ${s.toFixed(4)}) translate(0 -100)`);
+   ax.setAttribute('x1',0);ax.setAttribute('x2',300);ax.setAttribute('y1',100);ax.setAttribute('y2',100)}
+ };
+ apply();
+ wrap.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||busy)return;
+  if(b.dataset.reset!==undefined){th=0;apply();ax.style.display='none';msg.className='note';msg.textContent='اختاري محورًا لتجربي الطيّ.';return}
+  axis=b.dataset.ax;th=0;apply();ax.style.display='';msg.className='note';msg.textContent='…جارٍ الطيّ';busy=true;
+  ANIM(0,180,1100,v=>th=v,()=>{busy=false;const ok=F.ax.includes(axis);
+   msg.className='note '+(ok?'ok':'bad');
+   msg.textContent=ok?'✓ انطبق النصفان تمامًا: المحور '+axis+' محور تماثل للعلم.':'✗ لم ينطبق النصفان: جرّبي المحور الآخر.'},()=>apply());
+ });
+}
+
 /* ===== محتوى الدرس (من الكتاب ص ١٩٩–٢٠٢) ===== */
 const V1=[['التماثل حول محور','يقال: إن الشكل متماثل حول محور إذا أمكن طيه فوق مستقيم، ونتج عن ذلك نصفان متطابقان.'],
 ['محور التماثل','خط الطي في هذه الحالة.']];
@@ -627,7 +675,7 @@ $('fPara').innerHTML=FIG.para;$('fChev').innerHTML=FIG.chevAx;$('fKite').innerHT
 $('fPlus').innerHTML=FIG.plusAx;
 $('fSign0').innerHTML=FIG.sign0;$('fSign90').innerHTML=FIG.sign90;$('fSign180').innerHTML=FIG.sign180;
 $('fSign0b').innerHTML=FIG.sign0;
-$('fBah').innerHTML=FIG.flagBah;
+$('fBah').innerHTML=flagHTML('bah',FLAGP.bah);flagInit('bah',FLAGP.bah);
 
 /* المختبرات: تُبنى داخل الدرس */
 mkLab('R1',{mode:'ref',shapes:['pent','plus','kite','chev','para'],start:'pent',
@@ -641,10 +689,11 @@ steps('s2',[['الشكل: دائرة حمراء فيها خط أبيض أفقي.
 
 /* تحقّق من فهمك: الأعلام */
 renderEx('th1',[
- {n:'أ',f:FIG.flagYemen,p:[{c:['أفقي','رأسي','لا يوجد'],a:1}],s:'للعلم محور تماثل رأسي؛ عند طيّه على المستقيم الرأسي المار بمنتصفه ينطبق النصفان.'},
- {n:'ب',f:FIG.flagEgypt,p:[{c:['أفقي','رأسي','لا يوجد'],a:1}],s:'للعلم محور تماثل رأسي.'},
- {n:'جـ',f:FIG.flagAlg,p:[{c:['أفقي','رأسي','لا يوجد'],a:0}],s:'للعلم محور تماثل أفقي.'}
+ {n:'أ',f:flagHTML('yem',FLAGP.yem),p:[{c:['أفقي','رأسي','لا يوجد'],a:1}],s:'للعلم محور تماثل رأسي؛ عند طيّه على المستقيم الرأسي المار بمنتصفه ينطبق النصفان.'},
+ {n:'ب',f:flagHTML('egy',FLAGP.egy),p:[{c:['أفقي','رأسي','لا يوجد'],a:1}],s:'للعلم محور تماثل رأسي.'},
+ {n:'جـ',f:flagHTML('alg',FLAGP.alg),p:[{c:['أفقي','رأسي','لا يوجد'],a:0}],s:'للعلم محور تماثل أفقي.'}
 ]);
+flagInit('yem',FLAGP.yem);flagInit('egy',FLAGP.egy);flagInit('alg',FLAGP.alg);
 
 /* تحقّق من فهمك: التماثل الدوراني */
 renderEx('th2',[
