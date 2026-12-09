@@ -466,8 +466,8 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 <header><h3>تحدي الصف · شاشة المعلمة</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
 <div class="chHead"><div><small>رمز التحدي</small><div class="pinBig" id="chPin">----</div></div>
 <div><p>تفتح الطالبات رابط الدرس، ثم يضغطن «انضمي للتحدي» ويكتبن الرمز.</p><p style="direction:ltr;text-align:right;font-weight:700;word-break:break-all" id="chLink"></p><p><b id="chJoined">٠</b> طالبة في التحدي · <span id="chConn">جارٍ الاتصال…</span></p></div></div>
-<div id="chReady"><h3>بطاقة الخروج</h3><p class="idea" style="margin:2px 0 8px">سؤال واحد تختمين به الحصة. بعد أن تُجيب الطالبات اضغطي «إنهاء وعرض الترتيب».</p>
-<div class="row"><button type="button" class="main" data-set="p1">بطاقة خروج الحصة الأولى</button><button type="button" class="main" data-set="p2">بطاقة خروج الحصة الثانية</button></div></div>
+<div id="chReady"><h3>تحدي الصف</h3><p class="idea" style="margin:2px 0 8px">بطاقة الدخول تبدئين بها الحصة الثانية: تحدٍّ بين الطالبات لاسترجاع فكرة الجمع. وبطاقة الخروج تختمين بها الحصة الثانية. بعد أن تُجيب الطالبات اضغطي «إنهاء وعرض الترتيب».</p>
+<div class="row"><button type="button" class="main" data-set="p1">بطاقة دخول الحصة الثانية (استرجاع الجمع)</button><button type="button" class="main" data-set="p2">بطاقة خروج الحصة الثانية</button></div></div>
 <div id="chEnd" hidden><p class="chQ">ترتيب الإجابات الصحيحة 🎉</p><ol class="read" id="chPodium" style="font-size:22px"></ol><div class="row"><button type="button" id="chAgain">رجوع</button></div></div>
 <div id="chEdit">
 <details id="chOwn"><summary>أو اكتبي سؤالًا بنفسكِ</summary>
@@ -874,7 +874,7 @@ const BANK=[
 const ORD=['الأولى','الثانية','الثالثة'],BONUS=[5,3,2];
 const QF={};
 const SETS={
- p1:[{t:'بطاقة خروج: حلّي النظام بالحذف: س + ص = ١١ ، س − ص = ٣',ty:'mc',o:['(٧ ، ٤)','(٤ ، ٧)','(٨ ، ٣)','(٦ ، ٥)'],k:0}],
+ p1:[{t:'بطاقة دخول: تذكّري الحذف بالجمع. حلّي النظام: س + ص = ١١ ، س − ص = ٣',ty:'mc',o:['(٧ ، ٤)','(٤ ، ٧)','(٨ ، ٣)','(٦ ، ٥)'],k:0}],
  p2:[{t:'بطاقة خروج: حلّي النظام بالحذف: ٢س + ٣ص = ١٦ ، ٢س + ص = ٨',ty:'mc',o:['(٢ ، ٤)','(٤ ، ٢)','(−٢ ، ٤)','(٣ ، ٢)'],k:0}]};
 
 /* teacher */
