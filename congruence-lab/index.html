@@ -271,7 +271,7 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 <div class="sheet card polyfig" id="lab1Fig"></div>
 <div class="sheet card">
 <div class="ctl"><label for="lab1R">زاوية التدوير = <output id="lab1O"></output></label><input type="range" id="lab1R" min="0" max="360" value="0"></div>
-<div class="seg"><button type="button" id="lab1F" aria-pressed="false">قلب المثلث</button></div>
+<div class="seg"><button type="button" id="lab1F" aria-pressed="false">قلب المثلث</button><button type="button" id="lab1M">طابِقيه على الأول</button><button type="button" id="lab1B">رجّعيه إلى مكانه</button></div><p class="note" style="margin:4px 0 0">اسحبي المثلث الثاني لتحريكه.</p>
 <div id="lab1T"></div>
 <p class="note" id="lab1N"></p>
 </div>
@@ -316,7 +316,7 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 <div class="sheet card polyfig" id="lab2Fig"></div>
 <div class="sheet card">
 <div class="ctl"><label for="lab2R">زاوية التدوير = <output id="lab2O"></output></label><input type="range" id="lab2R" min="0" max="360" value="90"></div>
-<div class="seg"><button type="button" id="lab2F" aria-pressed="false">قلب المثلث</button></div>
+<div class="seg"><button type="button" id="lab2F" aria-pressed="false">قلب المثلث</button><button type="button" id="lab2M">طابِقيه على الأول</button><button type="button" id="lab2B">رجّعيه إلى مكانه</button></div><p class="note" style="margin:4px 0 0">اسحبي المثلث الثاني لتحريكه.</p>
 <div id="lab2T"></div>
 <p class="note" id="lab2N"></p>
 </div>
@@ -545,22 +545,42 @@ $('v1').addEventListener('click',e=>{const b=e.target.closest('.flip');if(b)b.se
 /* ===== المختبر: مثلث ونسخة منه تُدار وتُقلب ===== */
 const LBASE=[[-95,55],[-5,-75],[100,35]];
 function labShape(cx,cy,flip,deg){const th=deg*R;return LBASE.map(([x,y])=>{const X=flip?-x:x;return [cx+X*Math.cos(th)-y*Math.sin(th),cy+X*Math.sin(th)+y*Math.cos(th)]})}
-function congLab(p){
- const deg=+$(p.rng).value,flip=$(p.flip).getAttribute('aria-pressed')==='true';
+function labDraw(p){
+ const S=p.S,deg=+$(p.rng).value,flip=$(p.flip).getAttribute('aria-pressed')==='true';
  $(p.out).textContent=AR(deg)+'°';
- const A=labShape(150,130,false,0),B=labShape(450,130,flip,deg);
- $(p.fig).innerHTML=svgW('0 0 600 260',triG(A,['أ','ب','ج'])+triG(B,['س','ص','ع']),'مثلثان: أ ب ج و س ص ع');
+ const A=labShape(150,130,false,0),B=labShape(S.x,S.y,flip,deg);
+ const ov=Math.hypot(S.x-150,S.y-130)<1&&deg%360===0&&!flip;
+ const bDraw=ov?`<polygon points="${ptsStr(B)}" fill="none" stroke="#B5392E" stroke-width="2" stroke-dasharray="6 4"/>`:triG(B,['س','ص','ع']);
+ $(p.fig).innerHTML=svgW('0 0 600 260',triG(A,['أ','ب','ج'])+bDraw,'مثلثان: أ ب ج و س ص ع');
  const cm=d=>AR((d/20).toFixed(1));
  const rows=[0,1,2].map(i=>`<tr><td>${TRI_AR[i]} ${TRI_AR[(i+1)%3]} = ${cm(dist(A[i],A[(i+1)%3]))} سم</td><td>${['س','ص','ع'][i]} ${['س','ص','ع'][(i+1)%3]} = ${cm(dist(B[i],B[(i+1)%3]))} سم</td></tr>`).concat([0,1,2].map(i=>`<tr><td>ق∠${TRI_AR[i]} = ${AR(angAt(A,i).toFixed(0))}°</td><td>ق∠${['س','ص','ع'][i]} = ${AR(angAt(B,i).toFixed(0))}°</td></tr>`)).join('');
  $(p.tab).innerHTML=`<table class="tb" style="font-size:15px"><thead><tr><th>المثلث الأول</th><th>المثلث الثاني</th></tr></thead><tbody>${rows}</tbody></table>`;
  const same=[0,1,2].every(i=>Math.abs(dist(A[i],A[(i+1)%3])-dist(B[i],B[(i+1)%3]))<.5&&Math.abs(angAt(A,i)-angAt(B,i))<.5);
  $(p.note).className='note '+(same?'ok':'bad');
- $(p.note).textContent='الأضلاع المتناظرة متساوية، والزوايا المتناظرة متساوية، رغم التدوير والقلب: المثلثان متطابقان.';
+ $(p.note).textContent=ov?'المثلثان منطبقان الآن: أ على س، ب على ص، ج على ع، لذلك الزوايا المتناظرة والأضلاع المتناظرة متطابقة.':'الأضلاع المتناظرة متساوية، والزوايا المتناظرة متساوية، رغم التدوير والقلب: المثلثان متطابقان.';
 }
-function wireLab(p){['input'].forEach(ev=>$(p.rng).addEventListener(ev,()=>congLab(p)));
- $(p.flip).addEventListener('click',()=>{const on=$(p.flip).getAttribute('aria-pressed')!=='true';$(p.flip).setAttribute('aria-pressed',on);congLab(p)});congLab(p)}
-wireLab({rng:'lab1R',flip:'lab1F',fig:'lab1Fig',out:'lab1O',tab:'lab1T',note:'lab1N'});
-wireLab({rng:'lab2R',flip:'lab2F',fig:'lab2Fig',out:'lab2O',tab:'lab2T',note:'lab2N'});
+function labSnap(p){
+ if(p.S.x===150&&p.S.y===130&&+$(p.rng).value%360===0&&$(p.flip).getAttribute('aria-pressed')!=='true')return;
+ p.prev={x:p.S.x,y:p.S.y,deg:$(p.rng).value,flip:$(p.flip).getAttribute('aria-pressed')};
+ p.S.x=150;p.S.y=130;$(p.rng).value=0;$(p.flip).setAttribute('aria-pressed','false');labDraw(p);
+}
+function labBack(p){if(!p.prev)return;p.S.x=p.prev.x;p.S.y=p.prev.y;$(p.rng).value=p.prev.deg;$(p.flip).setAttribute('aria-pressed',p.prev.flip);labDraw(p)}
+function labDrag(p){
+ const f=$(p.fig);let drag=null;
+ const pt=e=>{const s=f.querySelector('svg');const q=s.createSVGPoint();q.x=e.clientX;q.y=e.clientY;const r=q.matrixTransform(s.getScreenCTM().inverse());return [r.x,r.y]};
+ f.style.touchAction='none';f.style.cursor='grab';
+ f.addEventListener('pointerdown',e=>{if(!f.querySelector('svg'))return;const [x,y]=pt(e);if(Math.hypot(x-p.S.x,y-p.S.y)>110)return;drag=[x-p.S.x,y-p.S.y];f.setPointerCapture(e.pointerId);f.style.cursor='grabbing';e.preventDefault()});
+ f.addEventListener('pointermove',e=>{if(!drag)return;const [x,y]=pt(e);p.S.x=Math.min(560,Math.max(40,x-drag[0]));p.S.y=Math.min(230,Math.max(30,y-drag[1]));labDraw(p)});
+ const end=()=>{drag=null;f.style.cursor='grab'};f.addEventListener('pointerup',end);f.addEventListener('pointercancel',end);
+}
+function wireLab(p){p.S={x:450,y:130};
+ $(p.rng).addEventListener('input',()=>labDraw(p));
+ $(p.flip).addEventListener('click',()=>{const on=$(p.flip).getAttribute('aria-pressed')!=='true';$(p.flip).setAttribute('aria-pressed',on);labDraw(p)});
+ $(p.snap).addEventListener('click',()=>labSnap(p));
+ $(p.back).addEventListener('click',()=>labBack(p));
+ labDrag(p);labDraw(p)}
+wireLab({rng:'lab1R',flip:'lab1F',fig:'lab1Fig',out:'lab1O',tab:'lab1T',note:'lab1N',snap:'lab1M',back:'lab1B'});
+wireLab({rng:'lab2R',flip:'lab2F',fig:'lab2Fig',out:'lab2O',tab:'lab2T',note:'lab2N',snap:'lab2M',back:'lab2B'});
 
 /* ===== مثال ١: مثلثان بأطوال أضلاع متطابقة (س ص = م ن = ٦، ص ع = ن ل = ٩، ع س = ل م = ٤) ===== */
 $('fE1').innerHTML=svgW('0 0 400 190',triG(shiftP(triSides(6,9,4),85,150),['س','ص','ع'],['٦ سم','٩ سم','٤ سم'])+triG(shiftP(triSides(6,9,4),250,150),['م','ن','ل'],['٦ سم','٩ سم','٤ سم']),'مثلثان: س ص ع و م ن ل');
