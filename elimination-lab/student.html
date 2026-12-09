@@ -117,6 +117,28 @@ dialog::backdrop{background:rgba(20,30,60,.35)}
 #calc header{cursor:move;touch-action:none;user-select:none;background:var(--soft);border-radius:12px;padding:4px 4px 4px 10px}
 #calc header h3::after{content:'  · اسحبيها لأي مكان';font:500 13px 'Tajawal',sans-serif;color:var(--muted)}
 #calc .keys{gap:6px}#calc .keys button{min-height:46px;font-size:20px}
+
+/* المؤقت (صامت) */
+#tmr{position:fixed;margin:0;inset:auto;width:340px;max-width:92vw;z-index:30;border:2px solid #DCE7F3}
+#tmr .dlg{padding:12px;gap:8px;align-items:center}
+#tmr header{align-self:stretch;cursor:move;touch-action:none;user-select:none;background:var(--soft);border-radius:12px;padding:4px 4px 4px 10px}
+#tmr header h3::after{content:'  · اسحبيه لأي مكان';font:500 13px 'Tajawal',sans-serif;color:var(--muted)}
+#tmr .clock{position:relative;width:230px;height:230px;transition:transform .3s}
+#tmr svg{width:100%;height:100%;transform:rotate(-90deg)}
+#tmr .bg{fill:#F4F8FC;stroke:#E3ECF6;stroke-width:14}
+#tmr .rg{fill:none;stroke:#3A86C4;stroke-width:14;stroke-linecap:round;transition:stroke .6s,stroke-dashoffset .3s linear}
+#tmr .dg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800}
+#tmr .dg b{font-size:58px;line-height:1.1;font-variant-numeric:tabular-nums;direction:ltr;color:var(--ink)}
+#tmr .dg span{font-size:17px;color:var(--muted);margin-top:2px}
+#tmr[data-s="mid"] .rg{stroke:#E0A030}#tmr[data-s="mid"] .dg b{color:#B07A12}
+#tmr[data-s="low"] .rg,#tmr[data-s="end"] .rg{stroke:#D9534F}#tmr[data-s="low"] .dg b,#tmr[data-s="end"] .dg b,#tmr[data-s="low"] .dg span,#tmr[data-s="end"] .dg span{color:#C0392B}
+#tmr[data-s="low"] .clock{animation:tmPulse 1s ease-in-out infinite}
+#tmr[data-s="end"] .clock{animation:tmShake .5s ease-in-out infinite}
+#tmr[data-s="end"]{border-color:#D9534F;background:#FFF3F2}
+@keyframes tmPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes tmShake{0%,100%{transform:rotate(0)}20%{transform:rotate(-5deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(4deg)}}
+#tmr .row{justify-content:center;gap:6px;flex-wrap:nowrap}#tmr .row button{min-width:0;flex:1;font-size:16px;padding:8px 6px;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){#tmr[data-s="low"] .clock,#tmr[data-s="end"] .clock{animation:none}}
 #calc .screen{min-height:70px}#calc .rs{font-size:28px}
 #chal,#join{max-width:min(96vw,920px)}
 .pinBig{font:800 clamp(40px,7vw,64px) 'Cairo',sans-serif;letter-spacing:.08em;color:var(--trans);direction:ltr;text-align:center;line-height:1}
@@ -437,13 +459,19 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 <div class="grp"><button type="button" data-sc="-1" aria-label="للأعلى">▲</button><button type="button" data-sc="1" aria-label="للأسفل">▼</button></div>
 <div class="grp"><button type="button" id="penClear">مسح الكل</button><button type="button" id="penClose" aria-label="إغلاق القلم">✕</button></div>
 </div>
-<div class="dock"><button type="button" id="openChal">تحدي الصف</button><button type="button" id="openJoin">انضمي للتحدي</button><button type="button" id="openPen">القلم</button><button type="button" id="openCalc">الحاسبة</button><button type="button" id="openWheel">عجلة الأسماء</button><button type="button" id="openWB" aria-pressed="false">السبورة</button></div>
+<div class="dock"><button type="button" id="openChal">تحدي الصف</button><button type="button" id="openJoin">انضمي للتحدي</button><button type="button" id="openPen">القلم</button><button type="button" id="openCalc">الحاسبة</button><button type="button" id="openTimer" class="tOnly">المؤقت</button><button type="button" id="openWheel">عجلة الأسماء</button><button type="button" id="openWB" aria-pressed="false">السبورة</button></div>
 <dialog id="hwRes" style="max-width:min(96vw,980px)"><div class="dlg">
 <header><h3 id="hwResTitle">نتائج الواجب</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
 <p class="idea" id="hwResInfo" style="margin:0">جارٍ الاتصال…</p>
 <div id="hwResSum"></div>
 <div class="scroll"><table id="hwResTab" style="width:100%;border-collapse:collapse;font-size:15px"></table></div>
 <div class="row"><button type="button" id="hwResCopy">نسخ النتائج</button><button type="button" id="hwResClear">مسح القائمة من هذا الجهاز</button></div>
+</div></dialog>
+<dialog id="tmr"><div class="dlg">
+<header><h3>المؤقت</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
+<div class="clock"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="bg" cx="100" cy="100" r="88"/><circle class="rg" id="tmRg" cx="100" cy="100" r="88" stroke-dasharray="553" stroke-dashoffset="0"/></svg><div class="dg" aria-live="off"><b id="tmT">02:00</b><span id="tmL">جاهز</span></div></div>
+<div class="row" id="tmPre"><button type="button" data-m="2" aria-pressed="true">٢ دقيقة</button><button type="button" data-m="3" aria-pressed="false">٣ دقائق</button><button type="button" data-m="4" aria-pressed="false">٤ دقائق</button></div>
+<div class="row"><button type="button" class="main" id="tmGo">ابدئي</button><button type="button" id="tmRs">إعادة</button></div>
 </div></dialog>
 <dialog id="calc"><div class="dlg">
 <header><h3>الحاسبة</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
@@ -1189,6 +1217,30 @@ if(location.hash==='#join')setTimeout(()=>$('openJoin').click(),300);
  cq('cmNext').addEventListener('click',()=>{stop();if(i>=STEPS.length)return;next()});
  cq('cmReset').addEventListener('click',reset)}
 })();
+</script>
+<script>
+(function(){const g=id=>document.getElementById(id),D=g('tmr'),AR=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+ let total=120e3,left=120e3,run=false,endAt=0,tick=null;const C=553;
+ const st=()=>left<=0?'end':left<=Math.min(60e3,total*.25)?'low':left<=total*.5?'mid':'ok';
+ function draw(){const s=Math.max(0,Math.ceil(left/1000)),m=Math.floor(s/60),r=s%60,k=st();
+  g('tmT').textContent=String(m).padStart(2,'0')+':'+String(r).padStart(2,'0');
+  g('tmRg').style.strokeDashoffset=String(left<=0?0:C*(1-left/total));
+  D.dataset.s=k;g('tmL').textContent=k==='end'?'انتهى الوقت ⏰':run?(k==='low'?'اقترب الوقت':'جارٍ العدّ'):(left<total?'متوقف':'جاهز');
+  g('tmGo').textContent=run?'إيقاف':(left<total&&left>0?'متابعة':'ابدئي')}
+ function stop(){run=false;clearInterval(tick);tick=null}
+ function loop(){left=endAt-Date.now();if(left<=0){left=0;stop()}draw()}
+ g('tmGo').addEventListener('click',()=>{if(run){left=endAt-Date.now();stop();draw();return}if(left<=0)left=total;endAt=Date.now()+left;run=true;tick=setInterval(loop,200);draw()});
+ g('tmRs').addEventListener('click',()=>{stop();left=total;draw()});
+ g('tmPre').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;stop();total=left=+b.dataset.m*60e3;g('tmPre').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+ const place=(x,y)=>{const w=D.offsetWidth||300,h=D.offsetHeight||430;x=Math.min(Math.max(4,x),innerWidth-w-4);y=Math.min(Math.max(4,y),innerHeight-h-4);D.style.left=x+'px';D.style.top=y+'px'};
+ g('openTimer').addEventListener('click',()=>{if(D.open){D.close();return}D.show();let p=null;try{p=JSON.parse(localStorage.getItem('elim-tmr-pos')||'null')}catch(e){}
+  if(p)place(p[0],p[1]);else place(innerWidth-D.offsetWidth-16,90);draw()});
+ {const hd=D.querySelector('header');let sx,sy,ox,oy,d=false;
+  hd.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;d=true;hd.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;ox=D.offsetLeft;oy=D.offsetTop});
+  hd.addEventListener('pointermove',e=>{if(d)place(ox+e.clientX-sx,oy+e.clientY-sy)});
+  const en=()=>{if(!d)return;d=false;try{localStorage.setItem('elim-tmr-pos',JSON.stringify([D.offsetLeft,D.offsetTop]))}catch(e){}};
+  hd.addEventListener('pointerup',en);hd.addEventListener('pointercancel',en);addEventListener('resize',()=>{if(D.open)place(D.offsetLeft,D.offsetTop)})}
+ draw()})();
 </script>
 </body>
 </html>
