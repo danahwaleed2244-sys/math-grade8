@@ -512,7 +512,7 @@ const OTHER='__other';
 const nameOpts=()=>'<option value="">اختاري فصلكِ ثم اسمكِ</option>'+CLS.map(c=>`<optgroup label="${c}">${CLASSES[c].map(n=>`<option value="${full(n,c)}">${n}</option>`).join('')}</optgroup>`).join('')+'<option value="__other">اسم آخر (من خارج الفصل)…</option>';
 function bindName(sel,inp){$(sel).innerHTML=nameOpts();$(sel).addEventListener('change',()=>{$(inp).hidden=$(sel).value!==OTHER;if(!$(inp).hidden)$(inp).focus()})}
 const getName=(sel,inp)=>$(sel).value===OTHER?$(inp).value.replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g,'').trim().slice(0,30):$(sel).value;
-function setName(sel,inp,n){if(!n){$(sel).value='';$(inp).hidden=true;return}if(CLASS.includes(n)){$(sel).value=n;$(inp).hidden=true}else{$(sel).value=OTHER;$(inp).hidden=false;$(inp).value=n}}
+function setName(sel,inp,n){if(sel==='jName'&&window.jClsFill){const k=n&&CLS.find(x=>n.endsWith(' · '+x));window.jClsFill(k||'')}if(!n){$(sel).value='';$(inp).hidden=true;return}if(CLASS.includes(n)){$(sel).value=n;$(inp).hidden=true}else{$(sel).value=OTHER;$(inp).hidden=false;$(inp).value=n}}
 const COLORS=['#E07A2F','#2A9D8F','#8E6CCF','#D4A017'];
 const f=n=>n.toFixed(1);
 const pt=(p,a,r)=>[p.x+r*Math.cos(a*R),p.y-r*Math.sin(a*R)];
@@ -934,6 +934,11 @@ $('chNewPin').addEventListener('click',()=>{const old=TC.pin;pub(NS+'/'+old+'/ho
 /* student */
 const SJ=Object.assign({pin:'',n:'',g:'',ans:'',id:randId(10)},st('sl_join')||{});st('sl_join',SJ);let jHost=null,jOn=false;
 bindName('jName','jOther');
+/* اختيار الفصل أولًا: لا تظهر أسماء الفصل الآخر */
+{const sel=$('jName'),c=document.createElement('select');c.id='jCls';c.setAttribute('aria-label','الفصل');c.style.cssText='width:100%;margin-bottom:6px';
+ c.innerHTML='<option value="">اختاري فصلكِ</option>'+CLS.map(x=>`<option>${x}</option>`).join('');sel.before(c);
+ const fill=k=>{sel.innerHTML='<option value="">'+(k?'اختاري اسمكِ':'اختاري الفصل أولًا')+'</option>'+(k?CLASSES[k].map(n=>`<option value="${full(n,k)}">${n}</option>`).join(''):'')+'<option value="__other">اسم آخر (من خارج الفصل)…</option>';$('jOther').hidden=true};
+ c.addEventListener('change',()=>fill(c.value));fill('');window.jClsFill=(k)=>{c.value=k||'';fill(k||'')}}
 const jPush=()=>{if(SJ.pin&&SJ.n)pub(NS+'/'+SJ.pin+'/p/'+SJ.id,{n:SJ.n,g:SJ.g,ans:SJ.ans,t:Date.now()})};
 NET.handlers.push((topic,d)=>{if(topic!==NS+'/'+SJ.pin+'/host')return;jHost=d;jRender()});
 function jMsg(){if(!jOn)return;const x=$('jErr');if(NET.failed){x.hidden=false;x.textContent='تعذّر الاتصال. تحققي من الإنترنت ثم أغلقي النافذة وافتحيها.'}else x.hidden=true;if(NET.up)jRender()}
