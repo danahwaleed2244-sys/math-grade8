@@ -675,7 +675,7 @@ function makeHW(P,HW,intro){
  S.innerHTML=`<p class="tOnly" style="margin:6px 0 10px"><button type="button" class="main" data-res>نتائج الطالبات وأخطاؤهن</button></p>
  <div class="box key" data-start><p><b>${HW.length===2?'سؤالان':AR(HW.length)+' أسئلة'}</b> ${intro} ثم اضغطي «سلّمي الواجب» في الأسفل لتظهر نتيجتكِ وشهادتكِ. يُسلَّم الواجب مرة واحدة فقط.</p>
  <div class="row" style="margin-top:10px"><label for="${nm}"><b>اسمكِ:</b></label><select id="${nm}" style="max-width:260px"></select><input type="text" id="${ot}" maxlength="30" placeholder="اكتبي اسمكِ" hidden style="width:220px;text-align:start"></div></div>
- <div class="ex" data-list>${HW.map((e,i)=>`<article class="exc" data-i="${i}"><span class="tag">${AR(i+1)}. ${e.n} · صفحة ${e.pg||'١٧٤'}</span>${cardTop(e)}${partsHTML('hw'+P+'-'+i,e.p)}<p class="mk" style="font-weight:800" hidden></p><p class="sol" hidden>${e.s}</p></article>`).join('')}</div>
+ <div class="ex" data-list>${HW.map((e,i)=>`<article class="exc" data-i="${i}"><span class="tag">${AR(i+1)}. ${e.n} · صفحة ${e.pg||'١٧٤'}</span>${cardTop(e)}${partsHTML('hw'+P+'-'+i,e.p)}<button type="button" class="main tOnly" data-chk style="margin-top:8px">تحقّقي</button><p class="mk" style="font-weight:800" hidden></p><p class="sol" hidden>${e.s}</p></article>`).join('')}</div>
  <div class="box" data-foot style="text-align:center"><p class="idea" data-left style="margin:0 auto 10px"></p><button type="button" class="main" data-submit style="font-size:20px;padding:12px 28px">سلّمي الواجب</button><p class="note bad" data-err hidden style="margin-top:10px"></p></div>
  <div data-result hidden></div>
  <p style="text-align:center;margin-top:12px"><button type="button" data-reset class="tOnly" hidden>إعادة الواجب من البداية (يظهر للمعلمة فقط)</button></p>`;
@@ -683,6 +683,11 @@ function makeHW(P,HW,intro){
  bindName(nm,ot);
  const vals=()=>HW.map((e,i)=>e.p.map((p,j)=>valOf(cards[i],j,p)));
  const left=()=>{const n=vals().filter(v=>v.some(x=>x==='')).length;q('[data-left]').textContent=n?`بقي ${n===1?'سؤال':n===2?'سؤالان':AR(n)+' أسئلة'} بدون إجابة كاملة`:'أجبتِ عن كل الأسئلة 👍'};
+ q('[data-list]').addEventListener('click',ev=>{const b=ev.target.closest('[data-chk]');if(!b)return;const i=cards.indexOf(b.closest('.exc'));const e=HW[i];
+  const v=e.p.map((p,j)=>valOf(cards[i],j,p));const mk=cards[i].querySelector('.mk');mk.hidden=false;
+  if(v.some(x=>x==='')){mk.style.color='var(--bad)';mk.textContent='أجيبي عن السؤال أولًا.';return}
+  const good=e.p.every((p,j)=>isRight(p,v[j]));mk.textContent=good?'✓ صحيحة':'✗ الإجابة الصحيحة: '+eAns(e);mk.style.color=good?'var(--ok)':'var(--bad)';
+  if(!good)cards[i].querySelector('.sol').hidden=false});
  q('[data-list]').addEventListener('input',left);q('[data-list]').addEventListener('click',()=>setTimeout(left));left();
  function show(r){
   HW.forEach((e,i)=>{const c=cards[i],good=r.a[i];
