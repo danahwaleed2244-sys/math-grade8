@@ -566,7 +566,7 @@ function steps(box,list){const B=$(box);B.innerHTML=list.map(([e,w])=>`<div clas
  B.querySelector('[data-a]').addEventListener('click',()=>S.forEach(x=>x.hidden=false))}
 
 /* الشكل الفكري: مثلثان متطابقان */
-$('conceptFig').innerHTML=svgW('0 0 420 190',triG(shiftP(triSides(6,9,4),40,140),['أ','ب','ج'])+triG(shiftP(triSides(6,9,4),230,140),['س','ص','ع']),'مثلثان متطابقان: أ ب ج و س ص ع');
+$('conceptFig').innerHTML=svgW('0 0 420 190',triG(shiftP(triSides(6,9,4),70,140),['أ','ب','ج'])+triG(shiftP(triSides(6,9,4),250,140),['س','ص','ع']),'مثلثان متطابقان: أ ب ج و س ص ع');
 
 /* ===== المفردات ===== */
 $('v1').innerHTML=[['المضلعات المتطابقة','هي المضلعات التي لها نفس القياس والشكل.']].map(([t,d])=>`<button type="button" class="flip" aria-expanded="false"><span class="t">${t}</span><span class="h">اضغطي لإظهار المعنى</span><span class="d">${d}</span></button>`).join('');
