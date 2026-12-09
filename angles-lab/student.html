@@ -117,6 +117,31 @@ dialog::backdrop{background:rgba(20,30,60,.35)}
 #calc header{cursor:move;touch-action:none;user-select:none;background:var(--soft);border-radius:12px;padding:4px 4px 4px 10px}
 #calc header h3::after{content:'  · اسحبيها لأي مكان';font:500 13px 'Tajawal',sans-serif;color:var(--muted)}
 #calc .keys{gap:6px}#calc .keys button{min-height:46px;font-size:20px}
+/* المؤقت (صامت) */
+#tmr{position:fixed;margin:0;inset:auto;width:340px;max-width:92vw;z-index:30;border:2px solid #DCE7F3}
+#tmr .dlg{padding:12px;gap:8px;align-items:stretch}
+#tmr header{cursor:move;touch-action:none;user-select:none;background:var(--soft);border-radius:12px;padding:4px 4px 4px 10px}
+#tmr header h3::after{content:'  · اسحبيه لأي مكان';font:500 13px 'Tajawal',sans-serif;color:var(--muted)}
+#tmr:has(.tmw[data-s="end"]){border-color:#D9534F;background:#FFF3F2}
+.tmw{display:flex;flex-direction:column;align-items:center;gap:8px}
+.tmw .clock{position:relative;width:230px;height:230px;transition:transform .3s}
+.tmw svg{width:100%;height:100%;transform:rotate(-90deg)}
+.tmw .bg{fill:#F4F8FC;stroke:#E3ECF6;stroke-width:14}
+.tmw .rg{fill:none;stroke:#3A86C4;stroke-width:14;stroke-linecap:round;transition:stroke .6s,stroke-dashoffset .3s linear}
+.tmw .dg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800}
+.tmw .dg b{font-size:58px;line-height:1.1;font-variant-numeric:tabular-nums;direction:ltr;color:var(--ink)}
+.tmw .dg span{font-size:17px;color:var(--muted);margin-top:2px}
+.tmw[data-s="mid"] .rg{stroke:#E0A030}.tmw[data-s="mid"] .dg b{color:#B07A12}
+.tmw[data-s="low"] .rg,.tmw[data-s="end"] .rg{stroke:#D9534F}.tmw[data-s="low"] .dg b,.tmw[data-s="end"] .dg b,.tmw[data-s="low"] .dg span,.tmw[data-s="end"] .dg span{color:#C0392B}
+.tmw[data-s="low"] .clock{animation:tmPulse 1s ease-in-out infinite}
+.tmw[data-s="end"] .clock{animation:tmShake .5s ease-in-out infinite}
+@keyframes tmPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes tmShake{0%,100%{transform:rotate(0)}20%{transform:rotate(-5deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(4deg)}}
+.tmw .row{justify-content:center;gap:6px;flex-wrap:nowrap;width:100%}.tmw .row button{min-width:0;flex:1;font-size:16px;padding:8px 6px;white-space:nowrap}
+.tmw.sm{flex-direction:row;justify-content:center;gap:16px;background:var(--soft);border-radius:14px;padding:8px 14px;margin:6px 0}
+.tmw.sm .clock{width:130px;height:130px;flex:none}.tmw.sm .dg b{font-size:32px}.tmw.sm .dg span{font-size:13px}
+.tmw.sm .ctl{display:flex;flex-direction:column;gap:6px;flex:1;max-width:300px}
+@media (prefers-reduced-motion:reduce){.tmw[data-s="low"] .clock,.tmw[data-s="end"] .clock{animation:none}}
 #calc .screen{min-height:70px}#calc .rs{font-size:28px}
 #chal,#join{max-width:min(96vw,920px)}
 .pinBig{font:800 clamp(40px,7vw,64px) 'Cairo',sans-serif;letter-spacing:.08em;color:var(--trans);direction:ltr;text-align:center;line-height:1}
@@ -421,7 +446,7 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 <div class="grp"><button type="button" data-sc="-1" aria-label="للأعلى">▲</button><button type="button" data-sc="1" aria-label="للأسفل">▼</button></div>
 <div class="grp"><button type="button" id="penClear">مسح الكل</button><button type="button" id="penClose" aria-label="إغلاق القلم">✕</button></div>
 </div>
-<div class="dock"><button type="button" id="openChal">تحدي الصف</button><button type="button" id="openJoin">انضمي للتحدي</button><button type="button" id="openPen">القلم</button><button type="button" id="openCalc">الحاسبة</button><button type="button" id="openWheel">عجلة الأسماء</button><button type="button" id="openWB" aria-pressed="false">السبورة</button></div>
+<div class="dock"><button type="button" id="openChal">تحدي الصف</button><button type="button" id="openJoin">انضمي للتحدي</button><button type="button" id="openPen">القلم</button><button type="button" id="openCalc">الحاسبة</button><button type="button" id="openTimer" class="tOnly">المؤقت</button><button type="button" id="openWheel">عجلة الأسماء</button><button type="button" id="openWB" aria-pressed="false">السبورة</button></div>
 <dialog id="hwRes" style="max-width:min(96vw,980px)"><div class="dlg">
 <header><h3>نتائج واجب الحصة الأولى</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
 <p class="idea" id="hwResInfo" style="margin:0">جارٍ الاتصال…</p>
@@ -435,6 +460,10 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 <div id="hwResSumG"></div>
 <div class="scroll"><table id="hwResTabG" style="width:100%;border-collapse:collapse;font-size:15px"></table></div>
 <div class="row"><button type="button" id="hwResCopyG">نسخ النتائج</button><button type="button" id="hwResClearG">مسح القائمة من هذا الجهاز</button></div>
+</div></dialog>
+<dialog id="tmr"><div class="dlg">
+<header><h3>المؤقت</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
+<div id="tmFloat"></div>
 </div></dialog>
 <dialog id="calc"><div class="dlg">
 <header><h3>الحاسبة</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
@@ -472,12 +501,13 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 </div>
 <div id="chLive" hidden>
 <p class="idea" id="chProg"></p><div id="chFig" class="qfig"></div><p class="chQ" id="chQ"></p>
+<div id="tmChal"></div>
 <p class="note" id="chCount"></p>
 <div class="bars" id="chBars"></div>
 <h3 style="margin-top:6px">ترتيب وصول الإجابات</h3>
 <ol class="read" id="chOrder" style="list-style:none"></ol>
 <div class="chips2" id="chWho"></div>
-<div class="row"><button type="button" id="chShow">أظهري الإجابات</button><button type="button" id="chNames">أظهري الأسماء</button><button type="button" class="main" id="chReveal">أظهري الإجابة الصحيحة</button><button type="button" id="chNext">سؤال جديد</button><button type="button" class="main" id="chNextQ" hidden>السؤال التالي</button></div>
+<div class="row"><button type="button" id="chShow">أظهري الإجابات</button><button type="button" id="chNames">أظهري الأسماء</button><button type="button" id="chBack">رجوع لاختيار البطاقة</button><button type="button" class="main" id="chReveal">أظهري الإجابة الصحيحة</button><button type="button" id="chNext">سؤال جديد</button><button type="button" class="main" id="chNextQ" hidden>السؤال التالي</button></div>
 </div>
 <details id="chBoardBox"><summary>لوحة النقاط</summary><p class="idea" style="margin:4px 0">الإجابة الصحيحة ١٠ نقاط، والأسرع: الأولى +٥، والثانية +٣، والثالثة +٢.</p><ol class="read" id="chBoard"></ol><button type="button" id="chResetPts" style="margin-top:6px">تصفير النقاط</button></details>
 <div class="row" style="justify-content:space-between"><button type="button" id="chNewPin">رمز جديد</button></div>
@@ -943,6 +973,7 @@ const SETS={
 /* teacher */
 const TC=Object.assign({pin:randPin(),g:'',s:'lobby',ty:'tf',opts:['صح','خطأ'],k:-1,text:'',f:'',set:'',idx:-1,rv:false,pts:{},done:[]},st('al_tc')||{});
 TC.show=false;TC.names=false;TC.pl={};TC.arr={};let tcOn=false;
+if(TC.s!=='lobby'){TC.s='lobby';TC.set='';TC.idx=-1;TC.f='';TC.rv=false}
 const saveTC=()=>st('al_tc',{pin:TC.pin,g:TC.g,s:TC.s,ty:TC.ty,opts:TC.opts,k:TC.k,text:TC.text,f:TC.f,set:TC.set,idx:TC.idx,rv:TC.rv,pts:TC.pts,done:TC.done,arr:TC.arr});
 const board=()=>Object.entries(TC.pts).sort((a,b)=>b[1]-a[1]);
 function drawEditor(){document.querySelectorAll('[data-ty]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ty===TC.ty));
@@ -980,6 +1011,7 @@ document.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()
  TC.set=b.dataset.set;TC.idx=0;TC.pts={};TC.done=[];sendQ(SETS[TC.set][0])}));
 $('chNextQ').addEventListener('click',()=>{if(!TC.rv)$('chReveal').click();const L=SETS[TC.set];if(TC.idx+1>=L.length){TC.s='end';saveTC();pushHost();chView();return}TC.idx++;sendQ(L[TC.idx])});
 $('chAgain').addEventListener('click',()=>{TC.set='';TC.idx=-1;TC.s='lobby';TC.f='';saveTC();pushHost();chView()});
+$('chBack').addEventListener('click',()=>{TC.set='';TC.idx=-1;TC.s='lobby';TC.f='';saveTC();pushHost();chView()});
 $('openChal').addEventListener('click',()=>{$('chal').showModal();$('chErr').hidden=true;if(!tcOn){tcOn=true;tcSubscribe();NET.onUp.push(pushHost);netStart();if(NET.up)pushHost()}chView()});
 $('chSend').addEventListener('click',()=>{TC.text=$('chText').value.trim();const x=$('chErr');
  if(!TC.text||TC.opts.some(o=>!o.trim())||TC.k<0){x.hidden=false;x.textContent='اكتبي السؤال والخيارات، وحدّدي الإجابة الصحيحة.';return}
@@ -1341,6 +1373,39 @@ makeHWg('2',[...TA2.map(e=>({...e,n:'تأكّد '+e.n})),...TD2.map(e=>({...e,n:
 
 
 }
+</script>
+<script>
+(function(){const C=553;
+ function mkTimer(host,small){
+  host.innerHTML=`<div class="tmw${small?' sm':''}" data-s="ok"><div class="clock"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="bg" cx="100" cy="100" r="88"/><circle class="rg" cx="100" cy="100" r="88" stroke-dasharray="553" stroke-dashoffset="0"/></svg><div class="dg" aria-live="off"><b data-t>02:00</b><span data-l>جاهز</span></div></div>
+  <div class="ctl"><div class="row" data-pre><button type="button" data-m="2" aria-pressed="true">٢ دقيقة</button><button type="button" data-m="3" aria-pressed="false">٣ دقائق</button><button type="button" data-m="4" aria-pressed="false">٤ دقائق</button></div>
+  <div class="row"><button type="button" class="main" data-go>ابدئي</button><button type="button" data-rs>إعادة</button></div></div></div>`;
+  const R=host.firstElementChild,q=s=>R.querySelector(s);
+  let total=120e3,left=120e3,run=false,endAt=0,tick=null;
+  const st=()=>left<=0?'end':left<=Math.min(60e3,total*.25)?'low':left<=total*.5?'mid':'ok';
+  function draw(){const s=Math.max(0,Math.ceil(left/1000)),m=Math.floor(s/60),r=s%60,k=st();
+   q('[data-t]').textContent=String(m).padStart(2,'0')+':'+String(r).padStart(2,'0');
+   q('.rg').style.strokeDashoffset=String(left<=0?0:C*(1-left/total));
+   R.dataset.s=k;q('[data-l]').textContent=k==='end'?'انتهى الوقت ⏰':run?(k==='low'?'اقترب الوقت':'جارٍ العدّ'):(left<total?'متوقف':'جاهز');
+   q('[data-go]').textContent=run?'إيقاف':(left<total&&left>0?'متابعة':'ابدئي')}
+  const stop=()=>{run=false;clearInterval(tick);tick=null};
+  const loop=()=>{left=endAt-Date.now();if(left<=0){left=0;stop()}draw()};
+  q('[data-go]').addEventListener('click',()=>{if(run){left=endAt-Date.now();stop();draw();return}if(left<=0)left=total;endAt=Date.now()+left;run=true;tick=setInterval(loop,200);draw()});
+  q('[data-rs]').addEventListener('click',()=>{stop();left=total;draw()});
+  q('[data-pre]').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;stop();total=left=+b.dataset.m*60e3;q('[data-pre]').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+  draw();return{reset(){stop();left=total;draw()}}}
+ const g=id=>document.getElementById(id),D=g('tmr');
+ mkTimer(g('tmFloat'),false);
+ if(g('tmChal'))mkTimer(g('tmChal'),true);
+ const place=(x,y)=>{const w=D.offsetWidth||340,h=D.offsetHeight||440;x=Math.min(Math.max(4,x),innerWidth-w-4);y=Math.min(Math.max(4,y),innerHeight-h-4);D.style.left=x+'px';D.style.top=y+'px'};
+ g('openTimer').addEventListener('click',()=>{if(D.open){D.close();return}D.show();let p=null;try{p=JSON.parse(localStorage.getItem('elim-tmr-pos')||'null')}catch(e){}
+  if(p)place(p[0],p[1]);else place(innerWidth-D.offsetWidth-16,90)});
+ {const hd=D.querySelector('header');let sx,sy,ox,oy,d=false;
+  hd.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;d=true;hd.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;ox=D.offsetLeft;oy=D.offsetTop});
+  hd.addEventListener('pointermove',e=>{if(d)place(ox+e.clientX-sx,oy+e.clientY-sy)});
+  const en=()=>{if(!d)return;d=false;try{localStorage.setItem('elim-tmr-pos',JSON.stringify([D.offsetLeft,D.offsetTop]))}catch(e){}};
+  hd.addEventListener('pointerup',en);hd.addEventListener('pointercancel',en);addEventListener('resize',()=>{if(D.open)place(D.offsetLeft,D.offsetTop)})}
+})();
 </script>
 </body>
 </html>
