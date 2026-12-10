@@ -290,7 +290,7 @@ table.tb td{border:1px solid #CFE3DF;padding:5px 8px;text-align:center}
 #labCard .ch{color:#BE123C;font-weight:800}
 #labCard .same{color:var(--muted)}
 #labCard .onaxis{font-size:13px;background:#F1E7CF;border-radius:6px;padding:0 6px;margin-inline-start:4px}
-#labCard .pin{display:inline-flex;direction:rtl;align-items:center;gap:3px}
+#labCard .prin{display:inline-flex;direction:rtl;align-items:center;gap:3px}
 #labCard input.in{width:78px;min-width:78px;flex:none;font:700 17px 'Cairo',sans-serif;padding:6px;text-align:center;border:2px solid #CFE3DF;border-radius:8px;direction:rtl}
 #labCard input.in.ok{border-color:var(--ok);background:var(--okbg)}
 #labCard input.in.bad{border-color:var(--bad);background:var(--badbg)}
@@ -1504,7 +1504,7 @@ function renderTable(){
   P.forEach(function(p,i){
     var q=I[i],d=ax?Math.abs(p.y):Math.abs(p.x),on=d===0,img;
     if(L.predict){
-      img='<span class="pin">(<input type="text" class="in" data-k="x" data-i="'+i+'" inputmode="text" autocomplete="off" placeholder="س′" aria-label="الإحداثي السيني للصورة">، <input type="text" class="in" data-k="y" data-i="'+i+'" inputmode="text" autocomplete="off" placeholder="ص′" aria-label="الإحداثي الصادي للصورة">)</span>';
+      img='<span class="prin">(<input type="text" class="in" data-k="x" data-i="'+i+'" inputmode="text" autocomplete="off" placeholder="س′" aria-label="الإحداثي السيني للصورة">، <input type="text" class="in" data-k="y" data-i="'+i+'" inputmode="text" autocomplete="off" placeholder="ص′" aria-label="الإحداثي الصادي للصورة">)</span>';
     }else{
       img=pairH(q.x,q.y,ax?'same':(on?'same':'ch'),ax?(on?'same':'ch'):'same')+(on?'<span class="onaxis">على المحور</span>':'');
     }
