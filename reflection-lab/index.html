@@ -322,7 +322,7 @@ button[aria-pressed=true]{background:#D3ECE7}
 <p class="idea"><b>فكرة الدرس:</b> أرسم انعكاسًا في المستوى الإحداثي.<br><b>المفردات:</b> الانعكاس، محور الانعكاس، التحويل الهندسي، الصورة.</p>
 <nav class="tabs" aria-label="الحصص"><a href="#p1" id="tab1">الحصة الأولى<small>الانعكاس حول محور السينات</small></a><a href="#p2" id="tab2">الحصة الثانية<small>حول محور الصادات · التفكير</small></a></nav>
 <p style="margin-top:12px">مجموع نقاطكِ في الحصتين: <span class="score" id="score">٠ من ٠</span></p>
-<p class="idea" style="margin-top:4px;font-size:15px">تحصلين على نقطة عن كل سؤال تدريب في الدرس تجيبين عنه صحيحًا من أول محاولة (إستعد، تحقّق من فهمك، وتدرّبي أكثر، والتفكير العليا). والرقم الثاني هو عدد الأسئلة التي أنهيتِها. الواجب لا يدخل فيه، فله نتيجته وشهادته الخاصة.</p>
+<p class="idea" style="margin-top:4px;font-size:15px">تحصلين على نقطة عن كل سؤال تدريب في الدرس تجيبين عنه صحيحًا من أول محاولة (إستعد، تحقّق من فهمك، والتفكير العليا). والرقم الثاني هو عدد الأسئلة التي أنهيتِها. الواجب لا يدخل فيه، فله نتيجته وشهادته الخاصة.</p>
 </div></header>
 <main id="p1">
 <section class="band" style="padding-bottom:0"><div class="wrap"><div class="toc" data-toc="p1"></div></div></section>
@@ -394,11 +394,6 @@ button[aria-pressed=true]{background:#D3ECE7}
 <div id="hwSec1"></div>
 </div></section>
 
-<section class="band"><div class="wrap">
-<h2>تدرّبي أكثر</h2>
-<p class="idea">أسئلة إضافية من الكتاب للتدريب (لا تُسلَّم).</p>
-<div class="ex" id="bk1"></div><div id="more1" style="margin-top:12px"></div>
-</div></section>
 </main>
 
 <section id="p2lock" class="band" hidden><div class="wrap"><div class="box key" style="text-align:center;padding:40px 18px"><p class="chQ">🔒 الحصة الثانية مقفلة</p><p class="idea" style="margin:8px auto 0" id="p2lockTxt">تفتح يوم الأحد ٦ ديسمبر الساعة ٧:٣٠ صباحًا. راجعي الحصة الأولى حتى ذلك الوقت.</p><p style="margin-top:14px"><a href="#p1" style="font-weight:700;color:var(--line)">ارجعي إلى الحصة الأولى</a></p></div></div></section>
@@ -451,11 +446,6 @@ button[aria-pressed=true]{background:#D3ECE7}
 <div class="ex" id="tst"></div>
 </div></section>
 
-<section class="band"><div class="wrap">
-<h2>تدرّبي أكثر</h2>
-<p class="idea">أسئلة إضافية من الكتاب للتدريب (لا تُسلَّم).</p>
-<div class="ex" id="bk2"></div><div id="more2" style="margin-top:12px"></div>
-</div></section>
 
 <section class="band"><div class="wrap">
 <h2>خريطة المفاهيم</h2>
@@ -735,8 +725,9 @@ renderEx('rdy',[
 renderEx('th1',[EXV('تحقّق من فهمك ب','٢٠٦',AX2('x'),T_QLK,P_QLK,['x'])]);
 renderEx('th2',[EXV('تحقّق من فهمك ج','٢٠٦',AX2('y'),T_QLK,P_QLK,['y'])]);
 const mk=(ax,n,pg,txt,nm,pt)=>EXV(n,pg,txt+AX2(ax),nm,pt,[ax]);
-const HW1=[mk('x','تأكّد ١','٢٠٦','△ أ ب جـ: ',T_AB,P_AB),mk('x','تأكّد ٢','٢٠٦','△ د هـ و: ',T_DE,P_DE),mk('x','تدرّب ٦','٢٠٧','△ أ ب جـ: ',T_6,P_6),mk('x','تدرّب ٧','٢٠٧','المربع ل م ن ك: ',T_7,P_7)];
-const HW2=[mk('y','تأكّد ١','٢٠٦','△ أ ب جـ: ',T_AB,P_AB),mk('y','تأكّد ٢','٢٠٦','△ د هـ و: ',T_DE,P_DE),mk('y','تدرّب ٦','٢٠٧','△ أ ب جـ: ',T_6,P_6),mk('y','تدرّب ٧','٢٠٧','المربع ل م ن ك: ',T_7,P_7)];
+const T_4=['س','ص','ع'],P_4=[[-2,2],[1,5],[3,1]],T_5=['ف','ق','هـ','و'],P_5=[[-4,3],[-2,5],[-1,3],[-4,0]];
+const HW1=[mk('x','تأكّد ١','٢٠٦','△ أ ب جـ: ',T_AB,P_AB),mk('x','تأكّد ٢','٢٠٦','△ د هـ و: ',T_DE,P_DE),mk('x','تدرّب ٤','٢٠٧','△ س ص ع: ',T_4,P_4),mk('x','تدرّب ٦','٢٠٧','△ أ ب جـ: ',T_6,P_6)];
+const HW2=[mk('y','تأكّد ١','٢٠٦','△ أ ب جـ: ',T_AB,P_AB),mk('y','تأكّد ٢','٢٠٦','△ د هـ و: ',T_DE,P_DE),mk('y','تدرّب ٥','٢٠٧','الشكل ف ق هـ و: ',T_5,P_5),mk('y','تدرّب ٧','٢٠٧','المربع ل م ن ك: ',T_7,P_7)];
 /* ===== مسائل التفكير العليا وتدريب على اختبار ===== */
 const svgT=tr=>{const s=12,o=60;let h=`<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#fff"/>`;
  for(let i=-5;i<=5;i++)h+=`<line x1="${o+i*s}" y1="0" x2="${o+i*s}" y2="120" stroke="#DDE7E4"/><line x1="0" y1="${o-i*s}" x2="120" y2="${o-i*s}" stroke="#DDE7E4"/>`;
@@ -832,7 +823,7 @@ function rgen(ax){const names=['أ','ب','جـ'];let pts;
 function makeRG(id,ax){const host=$(id);host.innerHTML=`<div class="ex" id="${id}x"></div><p class="row" style="margin-top:8px"><button type="button" id="${id}n">سؤال جديد</button></p>`;
  const nw=()=>{const old=$(id+'x'),el=document.createElement('div');el.className='ex';el.id=id+'x';old.replaceWith(el);renderEx(id+'x',[rgen(ax)]);initPads()};
  $(id+'n').addEventListener('click',nw);nw()}
-makeRG('more1','x');makeRG('more2','y');initPads();
+initPads();
 
 /* tools: calculator */
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
