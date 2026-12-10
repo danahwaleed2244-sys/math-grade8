@@ -300,7 +300,7 @@ table.tb td{border:1px solid #CFE3DF;padding:5px 8px;text-align:center}
 .dm{font-weight:900;font-family:Arial,sans-serif;padding:0 1px}
 /* رموز الأطوال والزوايا: الحروف منفصلة، وخط فوق القطعة، وعلامة الزاوية غير معكوسة */
 .lt{display:inline-block;margin:0 2px}
-.sgn{display:inline-block;border-top:2px solid currentColor;line-height:1.35;padding:0 2px;direction:rtl;unicode-bidi:isolate;white-space:nowrap}
+.sgn{display:inline-block;border-top:2px solid currentColor;line-height:1.6;padding:7px 3px 0;margin-top:4px;direction:rtl;unicode-bidi:isolate;white-space:nowrap}
 .ang{display:inline-block;direction:rtl;unicode-bidi:isolate;white-space:nowrap}
 .angs{display:inline-block;direction:ltr;unicode-bidi:isolate;margin-inline-end:3px}
 .grp{font-weight:800;color:var(--line);margin-top:6px}
@@ -310,6 +310,9 @@ table.tb td{border:1px solid #CFE3DF;padding:5px 8px;text-align:center}
 button[aria-pressed=true]{background:#D3ECE7}
 .tabs a[aria-current=page]{background:#D3ECE7}
 .box.key{background:#F4FBF9;border-color:#B7DDD6}
+
+#f1,#f2,#f3,#f4{position:sticky;top:12px}
+.figcap{font-size:13px;color:var(--muted);text-align:center;margin-top:2px}
 </style>
 </head>
 <body>
@@ -344,12 +347,12 @@ button[aria-pressed=true]{background:#D3ECE7}
 
 <section class="band"><div class="wrap">
 <p class="kicker">صفحة ٢٠٤</p><h2>مثال ١: رسم انعكاس حول محور</h2>
-<div class="box"><p class="q">انسخي △ م ك ل على ورقة الرسم البياني، ثم ارسمي صورته بالانعكاس حول المحور المبيّن.</p><div class="steps" id="s1"></div></div>
+<div class="box"><p class="q">انسخي △ م ك ل على ورقة الرسم البياني، ثم ارسمي صورته بالانعكاس حول المحور المبيّن.</p><div class="exbox"><div class="steps" id="s1"></div><div id="f1"></div></div></div>
 </div></section>
 
 <section class="band"><div class="wrap">
 <p class="kicker">صفحة ٢٠٥</p><h2>مثال ٢: انعكاس حول محور السينات</h2>
-<div class="box"><p class="q">ارسمي △ ل ن ر، الذي إحداثيات رؤوسه ل (−٣ ، ٤)، ن (٤ ، ٢)، ر (−١ ، ١)، ثم ارسمي صورة المثلث بالانعكاس حول محور السينات، واكتبي إحداثيات رؤوس الصورة.</p><div class="steps" id="s2"></div></div>
+<div class="box"><p class="q">ارسمي △ ل ن ر، الذي إحداثيات رؤوسه ل (−٣ ، ٤)، ن (٤ ، ٢)، ر (−١ ، ١)، ثم ارسمي صورة المثلث بالانعكاس حول محور السينات، واكتبي إحداثيات رؤوس الصورة.</p><div class="exbox"><div class="steps" id="s2"></div><div id="f2"></div></div></div>
 <div class="note" style="margin-top:12px">لاحظي أن إشارة الإحداثي الصادي للصورة بالانعكاس حول محور السينات هي عكس إشارة الإحداثي الصادي للنقطة الأصلية.</div>
 </div></section>
 
@@ -375,7 +378,7 @@ button[aria-pressed=true]{background:#D3ECE7}
   <div class="note" id="axNote"></div>
  </div>
 </div>
-<h3 style="margin-top:16px">الأطوال والزوايا بعد الانعكاس</h3>
+<h3 style="margin-top:16px">الأطوال بعد الانعكاس</h3>
 <div id="propsBox"></div>
 </div></div>
 </div></section>
@@ -412,13 +415,13 @@ button[aria-pressed=true]{background:#D3ECE7}
 
 <section class="band"><div class="wrap">
 <p class="kicker">صفحة ٢٠٥</p><h2>مثال ٣: انعكاس حول محور الصادات</h2>
-<div class="box"><p class="q">ارسمي الرباعي أ ب جـ د الذي إحداثيات رؤوسه أ (−٤ ، ١)، ب (−٢ ، ٣)، جـ (٠ ، −٣)، د (−٣ ، −٢)، ثم ارسمي صورة الشكل بالانعكاس حول محور الصادات، واكتبي إحداثيات رؤوس الصورة.</p><div class="steps" id="s3"></div></div>
+<div class="box"><p class="q">ارسمي الرباعي أ ب جـ د الذي إحداثيات رؤوسه أ (−٤ ، ١)، ب (−٢ ، ٣)، جـ (٠ ، −٣)، د (−٣ ، −٢)، ثم ارسمي صورة الشكل بالانعكاس حول محور الصادات، واكتبي إحداثيات رؤوس الصورة.</p><div class="exbox"><div class="steps" id="s3"></div><div id="f3"></div></div></div>
 <div class="note" style="margin-top:12px">لاحظي أن إشارة الإحداثي السيني للصورة بالانعكاس حول محور الصادات هي عكس إشارة الإحداثي السيني للنقطة الأصلية.</div>
 </div></section>
 
 <section class="band"><div class="wrap">
 <p class="kicker">صفحة ٢٠٦</p><h2>مثال ٤: استعمال الانعكاس</h2>
-<div class="box"><p class="q"><b>طائرة ورقية:</b> انسخي وأكملي شكل الطائرة الورقية المبيّن في الكتاب، ليكون له محور تماثل رأسي في الشكل النهائي.</p><div class="steps" id="s4"></div></div>
+<div class="box"><p class="q"><b>طائرة ورقية:</b> انسخي وأكملي شكل الطائرة الورقية المبيّن في الكتاب، ليكون له محور تماثل رأسي في الشكل النهائي.</p><div class="exbox"><div class="steps" id="s4"></div><div id="f4"></div></div></div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -636,17 +639,43 @@ function reflSteps(names,pts,ax){const x=ax==='x';
  names.forEach((n,i)=>{const q=rf(pts[i],ax);o.push([`${pr(n)} ${PH(q[0],q[1])}`,'صورة الرأس '+n])});
  o.push(['#','<b>الخطوة ٣:</b> عيّني الرؤوس الجديدة وصلي بينها لتحصلي على صورة الشكل.']);
  return o}
-steps('s1',[['#','انسخي △ م ك ل على ورقة الرسم البياني، ثم ارسمي صورته بالانعكاس حول المحور المبيّن.'],
+/* ===== رسمة تظهر مع كل خطوة ===== */
+function figSVG(c){const S=300,u=S/(2*c.G),o=S/2,X=x=>o+x*u,Y=y=>o-y*u,st=c.st,n=c.pts.length;
+ const ref=p=>c.ax==='x'?[p[0],-p[1]]:[-p[0],p[1]];
+ let h=`<svg viewBox="0 0 ${S} ${S}" aria-hidden="true"><rect width="${S}" height="${S}" fill="#fff"/>`;
+ for(let i=-c.G;i<=c.G;i++)h+=`<line x1="${X(i)}" y1="0" x2="${X(i)}" y2="${S}" stroke="#DDE7E4"/><line x1="0" y1="${Y(i)}" x2="${S}" y2="${Y(i)}" stroke="#DDE7E4"/>`;
+ const mir=c.ax==='x'?`<line x1="0" y1="${o}" x2="${S}" y2="${o}" stroke="#BE123C" stroke-width="3"/>`:`<line x1="${o}" y1="0" x2="${o}" y2="${S}" stroke="#BE123C" stroke-width="3"/>`;
+ const oth=c.plain?'':(c.ax==='x'?`<line x1="${o}" y1="0" x2="${o}" y2="${S}" stroke="#555" stroke-width="1.5"/>`:`<line x1="0" y1="${o}" x2="${S}" y2="${o}" stroke="#555" stroke-width="1.5"/>`);
+ h+=oth+mir;
+ const tx=(x,y,s,col)=>`<text x="${x}" y="${y}" font-size="13" font-weight="700" fill="${col}" font-family="Cairo,Tajawal,sans-serif" text-anchor="middle">${s}</text>`;
+ if(!c.plain){h+=tx(S-10,o-6,'س','#444')+tx(o+10,12,'ص','#444')}
+ else h+=tx(o+48,S-8,'محور الانعكاس','#BE123C');
+ const P=c.pts.map(p=>[X(p[0]),Y(p[1])]),Q=c.pts.map(p=>{const r=ref(p);return[X(r[0]),Y(r[1])]});
+ const poly=(A,k,f,s)=>k>=3?`<polygon points="${A.slice(0,k).map(a=>a.join(',')).join(' ')}" fill="${f}" stroke="${s}" stroke-width="2.5" stroke-linejoin="round"/>`:'';
+ if(st.poly)h+=poly(P,n,'#1D4E8922','#1D4E89');
+ if(st.ipoly)h+=poly(Q,n,'#D9731A22','#D9731A');
+ for(let i=0;i<n;i++){const onAx=c.ax==='x'?c.pts[i][1]===0:c.pts[i][0]===0;
+  if(st.dist&&i<st.k){const ft=c.ax==='x'?[P[i][0],o]:[o,P[i][1]];h+=`<line x1="${P[i][0]}" y1="${P[i][1]}" x2="${ft[0]}" y2="${ft[1]}" stroke="#777" stroke-dasharray="4 3" stroke-width="1.6"/>`}
+  if(i<st.m&&!onAx)h+=`<line x1="${P[i][0]}" y1="${P[i][1]}" x2="${Q[i][0]}" y2="${Q[i][1]}" stroke="#777" stroke-dasharray="4 3" stroke-width="1.6"/>`}
+ for(let i=0;i<n;i++){if(i<st.k)h+=`<circle cx="${P[i][0]}" cy="${P[i][1]}" r="4.5" fill="#1D4E89"/>`+tx(P[i][0]+(P[i][0]<o?-10:10),P[i][1]-7,c.names[i],'#1D4E89')}
+ for(let i=0;i<n;i++){const onAx=c.ax==='x'?c.pts[i][1]===0:c.pts[i][0]===0;if(i<st.m&&!onAx)h+=`<circle cx="${Q[i][0]}" cy="${Q[i][1]}" r="4.5" fill="#D9731A"/>`+tx(Q[i][0]+(Q[i][0]<o?-10:10),Q[i][1]-7,pr(c.names[i]),'#D9731A')}
+ return h+'</svg>'}
+function stepsFig(box,list,fig,cfg,stateOf){steps(box,list);const F=$(fig);
+ const upd=()=>{const c=[...$(box).querySelectorAll('.st')].filter(s=>!s.hidden).length;F.innerHTML=figSVG(Object.assign({},cfg,{st:stateOf(c)}))+(cfg.plain?'<p class="figcap">رسم توضيحي للخطوات</p>':'')};
+ $(box).querySelectorAll('[data-n],[data-a]').forEach(b=>b.addEventListener('click',upd));upd()}
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const stRefl=n=>c=>({k:cl(c-1,0,n),poly:c-1>=n,dist:false,m:cl(c-(n+3),0,n),ipoly:c>=2*n+4});
+stepsFig('s1',[['#','انسخي △ م ك ل على ورقة الرسم البياني، ثم ارسمي صورته بالانعكاس حول المحور المبيّن.'],
  ['#','<b>الخطوة ١:</b> أوجدي عدد الوحدات بين كل رأس من رؤوس الشكل ومحور الانعكاس.'],
  ['#','<b>الخطوة ٢:</b> عيّني نقطة لكل رأس على الجهة الأخرى من المحور، على البعد نفسه منه.'],
  ['#','<b>الخطوة ٣:</b> صلي بين الرؤوس الجديدة لتكوّني صورة المثلث.'],
- ['#','جرّبي الخطوات الثلاث بنفسكِ في مختبر الانعكاس: «١ الأبعاد» ثم «٢ النقاط» ثم «٣ الصورة».']]);
-steps('s2',reflSteps(['ل','ن','ر'],[[-3,4],[4,2],[-1,1]],'x'));
-steps('s3',reflSteps(['أ','ب','جـ','د'],[[-4,1],[-2,3],[0,-3],[-3,-2]],'y'));
-steps('s4',[['#','انسخي وأكملي شكل الطائرة الورقية المبيّن في الكتاب، ليكون له محور تماثل رأسي في الشكل النهائي.'],
+ ['#','جرّبي الخطوات الثلاث بنفسكِ في مختبر الانعكاس: «١ الأبعاد» ثم «٢ النقاط» ثم «٣ الصورة».']],'f1',{G:7,ax:'y',plain:1,names:['م','ك','ل'],pts:[[-5,1],[-2,5],[-3,-3]]},c=>({k:3,poly:true,dist:c>=2,m:c>=3?3:0,ipoly:c>=4}));
+stepsFig('s2',reflSteps(['ل','ن','ر'],[[-3,4],[4,2],[-1,1]],'x'),'f2',{G:7,ax:'x',names:['ل','ن','ر'],pts:[[-3,4],[4,2],[-1,1]]},stRefl(3));
+stepsFig('s3',reflSteps(['أ','ب','جـ','د'],[[-4,1],[-2,3],[0,-3],[-3,-2]],'y'),'f3',{G:7,ax:'y',names:['أ','ب','جـ','د'],pts:[[-4,1],[-2,3],[0,-3],[-3,-2]]},stRefl(4));
+stepsFig('s4',[['#','انسخي وأكملي شكل الطائرة الورقية المبيّن في الكتاب، ليكون له محور تماثل رأسي في الشكل النهائي.'],
  ['#','<b>الخطوة ١:</b> أجري انعكاسًا للشكل حول المحور الرأسي الظاهر.'],
  ['#','<b>الخطوة ٢:</b> أوجدي المسافة بين كل رأس في الشكل والمحور الرأسي.'],
- ['#','<b>الخطوة ٣:</b> عيّني نقاطًا على البعد نفسه في الجهة الأخرى من المحور، ثم صلي بين النقاط بشكل مناسب.']]);
+ ['#','<b>الخطوة ٣:</b> عيّني نقاطًا على البعد نفسه في الجهة الأخرى من المحور، ثم صلي بين النقاط بشكل مناسب.']],'f4',{G:7,ax:'y',plain:1,names:['أ','ب','جـ'],pts:[[0,6],[-4,1],[0,-4]]},c=>({k:3,poly:true,dist:c>=3,m:c>=4?3:0,ipoly:c>=4}));
 
 const TYPES=['حل واحد','لا يوجد حل','عدد لا نهائي من الحلول'];
 const TY=a=>[{l:'عدد حلول النظام:',c:TYPES,a}];
@@ -1492,19 +1521,6 @@ function renderProps(){
     h+='<tr><td>'+segH(N[s[0]],N[s[1]],false)+' ← '+segH(N[s[0]],N[s[1]],true)+'</td><td>'+ar(rnd(a,2))+'</td><td>'+ar(rnd(b,2))+'</td><td class="req">'+(Math.abs(a-b)<1e-9?'=':'≠')+'</td></tr>';
   });
   h+='</tbody></table>';
-  var angs=[];
-  if(L.type==='angle'){angs=[1];}else if(L.type!=='seg'){for(var j=0;j<n;j++){angs.push(j);}}
-  if(angs.length){
-    h+='<table class="tb props" style="margin-top:8px"><thead><tr><th>الزاوية</th><th>قياسها</th><th>قياس الصورة</th><th></th></tr></thead><tbody>';
-    var sum=0;
-    angs.forEach(function(k){
-      var a=angleAt(P[(k+n-1)%n],P[k],P[(k+1)%n]),b=angleAt(I[(k+n-1)%n],I[k],I[(k+1)%n]);sum+=a;
-      var an=L.type==='angle'?[N[0],N[1],N[2]]:[N[(k+n-1)%n],N[k],N[(k+1)%n]];
-      h+='<tr><td>'+angH(an[0],an[1],an[2],false)+' ← '+angH(an[0],an[1],an[2],true)+'</td><td>'+ar(rnd(a,1))+'°</td><td>'+ar(rnd(b,1))+'°</td><td class="req">'+(Math.abs(a-b)<1e-9?'=':'≠')+'</td></tr>';
-    });
-    h+='</tbody></table>';
-    if(L.type==='tri'){h+='<p class="same" style="margin:4px 0">مجموع قياسات زوايا المثلث = '+ar(rnd(sum,1))+'°</p>';}
-  }
   var o=null;
   if(L.type==='angle'){var c=(P[0].x-P[1].x)*(P[2].y-P[1].y)-(P[0].y-P[1].y)*(P[2].x-P[1].x);o=c;}
   else if(L.type==='tri'||L.type==='quad'){o=signedArea(P);}
