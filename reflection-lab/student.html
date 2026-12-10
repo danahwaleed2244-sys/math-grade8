@@ -291,7 +291,7 @@ table.tb td{border:1px solid #CFE3DF;padding:5px 8px;text-align:center}
 #labCard .same{color:var(--muted)}
 #labCard .onaxis{font-size:13px;background:#F1E7CF;border-radius:6px;padding:0 6px;margin-inline-start:4px}
 #labCard .pin{display:inline-flex;direction:rtl;align-items:center;gap:3px}
-#labCard input.in{width:62px;font:700 17px 'Cairo',sans-serif;padding:6px;text-align:center;border:2px solid #CFE3DF;border-radius:8px;direction:rtl}
+#labCard input.in{width:64px;min-width:64px;flex:none;font:700 17px 'Cairo',sans-serif;padding:6px;text-align:center;border:2px solid #CFE3DF;border-radius:8px;direction:rtl}
 #labCard input.in.ok{border-color:var(--ok);background:var(--okbg)}
 #labCard input.in.bad{border-color:var(--bad);background:var(--badbg)}
 #labCard .msg{font-weight:800;margin:4px 6px;min-height:26px}
@@ -358,7 +358,7 @@ button[aria-pressed=true]{background:#D3ECE7}
 
 <section class="band"><div class="wrap">
 <h2>مختبر الانعكاس</h2>
-<p class="idea">اسحبي أي رأس من الشكل الأزرق، وشاهدي كيف يتغير زوج كل رأس بعد الانعكاس. وفي الأسفل تجدين الأطوال والزوايا قبل الانعكاس وبعده.</p>
+<p class="idea">اسحبي أي رأس من الشكل الأزرق، وشاهدي كيف يتغير زوج كل رأس بعد الانعكاس.</p>
 <div class="box" id="lab1"><div id="labCard">
 <div class="rlab">
  <div>
@@ -371,14 +371,13 @@ button[aria-pressed=true]{background:#D3ECE7}
   <div class="rctl"><span class="lbl">محور الانعكاس:</span><button type="button" class="axb on" data-ax="x">محور السينات</button><button type="button" class="axb" data-ax="y">محور الصادات</button></div>
   <div class="rctl"><span class="lbl">الشكل:</span><button type="button" class="shb" data-sh="point">نقطة</button><button type="button" class="shb" data-sh="seg">قطعة مستقيمة</button><button type="button" class="shb" data-sh="angle">زاوية</button><button type="button" class="shb on" data-sh="tri">مثلث</button><button type="button" class="shb" data-sh="quad">رباعي</button></div>
   <div class="rctl"><span class="lbl">من الكتاب:</span><select id="presetSel" aria-label="نماذج من الكتاب"></select></div>
-  <div class="rctl"><label class="sw"><input type="checkbox" id="swDist" checked> إظهار الأبعاد عن المحور</label><label class="sw"><input type="checkbox" id="swProps"> إظهار الأطوال والزوايا على الرسم</label><label class="sw"><input type="checkbox" id="swPred"> وضع التوقّع (أكتب الصورة بنفسي)</label></div>
+  <div class="rctl"><label class="sw"><input type="checkbox" id="swDist" checked> إظهار الأبعاد عن المحور</label><label class="sw" style="display:none"><input type="checkbox" id="swProps"> إظهار الأطوال والزوايا على الرسم</label><label class="sw"><input type="checkbox" id="swPred"> وضع التوقّع (أكتب الصورة بنفسي)</label></div>
   <div class="rrule" id="ruleBox"></div>
   <table class="tb" id="pairTb" style="margin-top:8px"></table>
   <div class="rctl"><button type="button" id="chkBtn" style="display:none">تحقّقي</button><button type="button" id="revBtn" style="display:none">أظهري الصورة</button><span class="msg" id="predMsg"></span></div>
   <div class="note" id="axNote"></div>
  </div>
 </div>
-<h3 style="margin-top:16px">الأطوال بعد الانعكاس</h3>
 <div id="propsBox"></div>
 </div></div>
 </div></section>
@@ -655,27 +654,27 @@ function figSVG(c){const S=300,u=S/(2*c.G),o=S/2,X=x=>o+x*u,Y=y=>o-y*u,st=c.st,n
  if(st.poly)h+=poly(P,n,'#1D4E8922','#1D4E89');
  if(st.ipoly)h+=poly(Q,n,'#D9731A22','#D9731A');
  for(let i=0;i<n;i++){const onAx=c.ax==='x'?c.pts[i][1]===0:c.pts[i][0]===0;
-  if(st.dist&&i<st.k){const ft=c.ax==='x'?[P[i][0],o]:[o,P[i][1]];h+=`<line x1="${P[i][0]}" y1="${P[i][1]}" x2="${ft[0]}" y2="${ft[1]}" stroke="#777" stroke-dasharray="4 3" stroke-width="1.6"/>`}
+  if(st.dist&&i<st.k){const ft=c.ax==='x'?[P[i][0],o]:[o,P[i][1]];h+=`<line x1="${P[i][0]}" y1="${P[i][1]}" x2="${ft[0]}" y2="${ft[1]}" stroke="#777" stroke-dasharray="4 3" stroke-width="1.6"/>`;if(c.lbl&&!onAx)h+=tx((P[i][0]+ft[0])/2,P[i][1]-5,AR(Math.abs(c.ax==='x'?c.pts[i][1]:c.pts[i][0])),'#444')}
   if(i<st.m&&!onAx)h+=`<line x1="${P[i][0]}" y1="${P[i][1]}" x2="${Q[i][0]}" y2="${Q[i][1]}" stroke="#777" stroke-dasharray="4 3" stroke-width="1.6"/>`}
  for(let i=0;i<n;i++){if(i<st.k)h+=`<circle cx="${P[i][0]}" cy="${P[i][1]}" r="4.5" fill="#1D4E89"/>`+tx(P[i][0]+(P[i][0]<o?-10:10),P[i][1]-7,c.names[i],'#1D4E89')}
  for(let i=0;i<n;i++){const onAx=c.ax==='x'?c.pts[i][1]===0:c.pts[i][0]===0;if(i<st.m&&!onAx)h+=`<circle cx="${Q[i][0]}" cy="${Q[i][1]}" r="4.5" fill="#D9731A"/>`+tx(Q[i][0]+(Q[i][0]<o?-10:10),Q[i][1]-7,pr(c.names[i]),'#D9731A')}
  return h+'</svg>'}
 function stepsFig(box,list,fig,cfg,stateOf){steps(box,list);const F=$(fig);
- const upd=()=>{const c=[...$(box).querySelectorAll('.st')].filter(s=>!s.hidden).length;F.innerHTML=figSVG(Object.assign({},cfg,{st:stateOf(c)}))+(cfg.plain?'<p class="figcap">رسم توضيحي للخطوات</p>':'')};
+ const upd=()=>{const c=[...$(box).querySelectorAll('.st')].filter(s=>!s.hidden).length;F.innerHTML=figSVG(Object.assign({},cfg,{st:stateOf(c)}))+(cfg.plain&&!cfg.nocap?'<p class="figcap">رسم توضيحي للخطوات</p>':'')};
  $(box).querySelectorAll('[data-n],[data-a]').forEach(b=>b.addEventListener('click',upd));upd()}
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 const stRefl=n=>c=>({k:cl(c-1,0,n),poly:c-1>=n,dist:false,m:cl(c-(n+3),0,n),ipoly:c>=2*n+4});
 stepsFig('s1',[['#','انسخي △ م ك ل على ورقة الرسم البياني، ثم ارسمي صورته بالانعكاس حول المحور المبيّن.'],
  ['#','<b>الخطوة ١:</b> أوجدي عدد الوحدات بين كل رأس من رؤوس الشكل ومحور الانعكاس.'],
  ['#','<b>الخطوة ٢:</b> عيّني نقطة لكل رأس على الجهة الأخرى من المحور، على البعد نفسه منه.'],
- ['#','<b>الخطوة ٣:</b> صلي بين الرؤوس الجديدة لتكوّني صورة المثلث.'],
- ['#','جرّبي الخطوات الثلاث بنفسكِ في مختبر الانعكاس: «١ الأبعاد» ثم «٢ النقاط» ثم «٣ الصورة».']],'f1',{G:7,ax:'y',plain:1,names:['م','ك','ل'],pts:[[-5,1],[-2,5],[-3,-3]]},c=>({k:3,poly:true,dist:c>=2,m:c>=3?3:0,ipoly:c>=4}));
+ ['#','<b>الخطوة ٣:</b> صلي بين الرؤوس الجديدة لتكوّني صورة المثلث، وهي △ مَ كَ لَ.'],
+ ['#','جرّبي الخطوات الثلاث بنفسكِ في مختبر الانعكاس: «١ الأبعاد» ثم «٢ النقاط» ثم «٣ الصورة».']],'f1',{G:7,ax:'y',plain:1,lbl:1,nocap:1,names:['م','ك','ل'],pts:[[1,6],[4,5],[2,0]]},c=>({k:3,poly:true,dist:c>=2,m:c>=3?3:0,ipoly:c>=4}));
 stepsFig('s2',reflSteps(['ل','ن','ر'],[[-3,4],[4,2],[-1,1]],'x'),'f2',{G:7,ax:'x',names:['ل','ن','ر'],pts:[[-3,4],[4,2],[-1,1]]},stRefl(3));
 stepsFig('s3',reflSteps(['أ','ب','جـ','د'],[[-4,1],[-2,3],[0,-3],[-3,-2]],'y'),'f3',{G:7,ax:'y',names:['أ','ب','جـ','د'],pts:[[-4,1],[-2,3],[0,-3],[-3,-2]]},stRefl(4));
 stepsFig('s4',[['#','انسخي وأكملي شكل الطائرة الورقية المبيّن في الكتاب، ليكون له محور تماثل رأسي في الشكل النهائي.'],
  ['#','<b>الخطوة ١:</b> أجري انعكاسًا للشكل حول المحور الرأسي الظاهر.'],
  ['#','<b>الخطوة ٢:</b> أوجدي المسافة بين كل رأس في الشكل والمحور الرأسي.'],
- ['#','<b>الخطوة ٣:</b> عيّني نقاطًا على البعد نفسه في الجهة الأخرى من المحور، ثم صلي بين النقاط بشكل مناسب.']],'f4',{G:7,ax:'y',plain:1,names:['أ','ب','جـ'],pts:[[0,6],[-4,1],[0,-4]]},c=>({k:3,poly:true,dist:c>=3,m:c>=4?3:0,ipoly:c>=4}));
+ ['#','<b>الخطوة ٣:</b> عيّني نقاطًا على البعد نفسه في الجهة الأخرى من المحور، ثم صلي بين النقاط بشكل مناسب.']],'f4',{G:7,ax:'y',plain:1,lbl:1,names:['أ','ب','جـ'],pts:[[0,6],[-4,1],[0,-4]]},c=>({k:3,poly:true,dist:c>=3,m:c>=4?3:0,ipoly:c>=4}));
 
 const TYPES=['حل واحد','لا يوجد حل','عدد لا نهائي من الحلول'];
 const TY=a=>[{l:'عدد حلول النظام:',c:TYPES,a}];
@@ -721,7 +720,8 @@ const given=(names,pts)=>names.map((n,i)=>`${n} ${PH(pts[i][0],pts[i][1])}`).joi
 const AXN={x:'محور السينات',y:'محور الصادات'};
 const solV=(names,pts,ax)=>(ax==='x'?'نعكس إشارة الإحداثي الصادي لكل رأس: (س ، ص) ← (س ، −ص). ':'نعكس إشارة الإحداثي السيني لكل رأس: (س ، ص) ← (−س ، ص). ')+'الصورة: '+names.map((n,i)=>{const q=rf(pts[i],ax);return `${pr(n)} ${PH(q[0],q[1])}`}).join('، ')+'.';
 function EXV(n,pg,txt,names,pts,axes,lbl){const two=axes.length>1;
- return{n,pg,q:`${txt}<br>${given(names,pts)}`,p:axes.flatMap(ax=>VP(names,pts,ax,two?'حول '+AXN[ax]:'')),
+ const pad=two?'':`<div class="dpad" data-n="${names.join(',')}" data-p="${pts.map(q=>q.join(',')).join(';')}" data-ax="${axes[0]}"></div>`;
+ return{n,pg,q:`${txt}<br>${given(names,pts)}${pad}`,p:axes.flatMap(ax=>VP(names,pts,ax,two?'حول '+AXN[ax]:'')),
   s:axes.map(ax=>(two?`<b>حول ${AXN[ax]}:</b> `:'')+solV(names,pts,ax)).join('<br>')}}
 const T_AB=['أ','ب','جـ'],P_AB=[[3,5],[4,1],[1,2]],T_DE=['د','هـ','و'],P_DE=[[-1,-2],[0,-4],[-3,-5]];
 const T_QLK=['ق','ل','ك'],P_QLK=[[1,-1],[5,-3],[2,-4]];
@@ -734,10 +734,9 @@ renderEx('rdy',[
  {n:'٣',pg:'٢٠٤',q:'النقاط أ، ب، جـ على الطائر مرتبة في اتجاه عقارب الساعة. كيف ظهر ترتيب صورها في الجهة الأخرى من محور التماثل؟',p:[],s:'ظهر الترتيب في عكس اتجاه عقارب الساعة.'}]);
 renderEx('th1',[EXV('تحقّق من فهمك ب','٢٠٦',AX2('x'),T_QLK,P_QLK,['x'])]);
 renderEx('th2',[EXV('تحقّق من فهمك ج','٢٠٦',AX2('y'),T_QLK,P_QLK,['y'])]);
-const HW1=[EXV('تأكّد ١','٢٠٦','△ أ ب جـ: '+AX2('x').replace(/^/,''),T_AB,P_AB,['x']),EXV('تدرّب ٦','٢٠٧','△ أ ب جـ: '+AX2('x'),T_6,P_6,['x'])];
-const HW2=[EXV('تأكّد ٢','٢٠٦','△ د هـ و: '+AX2('y'),T_DE,P_DE,['y']),EXV('تدرّب ٧','٢٠٧','المربع ل م ن ك: '+AX2('y'),T_7,P_7,['y'])];
-renderEx('bk1',[EXV('تأكّد ٢ (السينات)','٢٠٦','△ د هـ و: '+AX2('x'),T_DE,P_DE,['x'])]);
-renderEx('bk2',[EXV('تأكّد ١ (الصادات)','٢٠٦','△ أ ب جـ: '+AX2('y'),T_AB,P_AB,['y'])]);
+const mk=(ax,n,pg,txt,nm,pt)=>EXV(n,pg,txt+AX2(ax),nm,pt,[ax]);
+const HW1=[mk('x','تأكّد ١','٢٠٦','△ أ ب جـ: ',T_AB,P_AB),mk('x','تأكّد ٢','٢٠٦','△ د هـ و: ',T_DE,P_DE),mk('x','تدرّب ٦','٢٠٧','△ أ ب جـ: ',T_6,P_6),mk('x','تدرّب ٧','٢٠٧','المربع ل م ن ك: ',T_7,P_7)];
+const HW2=[mk('y','تأكّد ١','٢٠٦','△ أ ب جـ: ',T_AB,P_AB),mk('y','تأكّد ٢','٢٠٦','△ د هـ و: ',T_DE,P_DE),mk('y','تدرّب ٦','٢٠٧','△ أ ب جـ: ',T_6,P_6),mk('y','تدرّب ٧','٢٠٧','المربع ل م ن ك: ',T_7,P_7)];
 /* ===== مسائل التفكير العليا وتدريب على اختبار ===== */
 const svgT=tr=>{const s=12,o=60;let h=`<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#fff"/>`;
  for(let i=-5;i<=5;i++)h+=`<line x1="${o+i*s}" y1="0" x2="${o+i*s}" y2="120" stroke="#DDE7E4"/><line x1="0" y1="${o-i*s}" x2="120" y2="${o-i*s}" stroke="#DDE7E4"/>`;
@@ -800,18 +799,40 @@ function makeHW(P,HW,intro){
   try{localStorage.setItem(key,JSON.stringify(r))}catch(e){}show(r);q('[data-result]').scrollIntoView({behavior:'smooth'})});
  try{const r=JSON.parse(localStorage.getItem(key)||'null');if(r&&r.a&&r.a.length===HW.length)show(r)}catch(e){}
 }
-makeHW('1',HW1,'هما تأكّد ١ وتدرّب ٦. اكتبي إحداثيات رؤوس الصورة،');
-makeHW('2',HW2,'هما تأكّد ٢ وتدرّب ٧. اكتبي إحداثيات رؤوس الصورة،');
+makeHW('1',HW1,'هي تأكّد ١ و٢ وتدرّب ٦ و٧. ارسمي ثم اكتبي إحداثيات رؤوس الصورة،');
+makeHW('2',HW2,'هي تأكّد ١ و٢ وتدرّب ٦ و٧. ارسمي ثم اكتبي إحداثيات رؤوس الصورة،');
 
 /* ===== تدرّبي أكثر: أسئلة عشوائية ===== */
+function initPads(){document.querySelectorAll('.dpad:not([data-ok])').forEach(h=>{h.dataset.ok=1;
+ const names=h.dataset.n.split(','),pts=h.dataset.p.split(';').map(s=>s.split(',').map(Number)),ax=h.dataset.ax,n=names.length,G=7,S=320,u=S/(2*G),o=S/2,X=x=>o+x*u,Y=y=>o-y*u;
+ const want=pts.map(q=>rf(q,ax));let mine=[];
+ h.innerHTML=`<p class="idea" style="margin:6px 0 4px"><b>ارسمي:</b> اضغطي على المكان الصحيح لكل رأس من رؤوس الصورة بالترتيب: ${names.map(pr).join('، ')}.</p><canvas width="${S*2}" height="${S*2}" style="width:100%;max-width:340px;touch-action:none;border:2px solid var(--line);border-radius:12px;background:#fff;display:block"></canvas><div class="row" style="margin-top:6px"><button type="button" data-u>تراجع</button><button type="button" data-c>مسح</button><button type="button" class="main" data-k>تحقّقي من الرسم</button></div><p class="note" hidden></p>`;
+ const cv=h.querySelector('canvas'),cx=cv.getContext('2d'),nt=h.querySelector('.note');cx.scale(2,2);
+ const lab=(t,x,y,col)=>{cx.font='700 14px Cairo,Tajawal,sans-serif';cx.fillStyle=col;cx.textAlign='center';cx.fillText(t,x,y)};
+ const poly=(A,col,fill,close)=>{if(A.length<2)return;cx.beginPath();A.forEach((a,i)=>i?cx.lineTo(X(a[0]),Y(a[1])):cx.moveTo(X(a[0]),Y(a[1])));if(close&&A.length>2)cx.closePath();if(fill&&close&&A.length>2){cx.fillStyle=fill;cx.fill()}cx.strokeStyle=col;cx.lineWidth=2.5;cx.lineJoin='round';cx.stroke()};
+ const draw=()=>{cx.clearRect(0,0,S,S);cx.lineWidth=1;cx.strokeStyle='#DDE7E4';for(let i=-G;i<=G;i++){cx.beginPath();cx.moveTo(X(i),0);cx.lineTo(X(i),S);cx.moveTo(0,Y(i));cx.lineTo(S,Y(i));cx.stroke()}
+  cx.lineWidth=1.5;cx.strokeStyle='#555';cx.beginPath();cx.moveTo(o,0);cx.lineTo(o,S);cx.moveTo(0,o);cx.lineTo(S,o);cx.stroke();
+  cx.lineWidth=3;cx.strokeStyle='#BE123C';cx.beginPath();if(ax==='x'){cx.moveTo(0,o);cx.lineTo(S,o)}else{cx.moveTo(o,0);cx.lineTo(o,S)}cx.stroke();
+  lab('س',S-10,o-6,'#444');lab('ص',o+10,12,'#444');
+  poly(pts,'#1D4E89','#1D4E8922',true);pts.forEach((q,i)=>{cx.fillStyle='#1D4E89';cx.beginPath();cx.arc(X(q[0]),Y(q[1]),4.5,0,7);cx.fill();lab(names[i],X(q[0])+(q[0]<0?-10:10),Y(q[1])-7,'#1D4E89')});
+  poly(mine,'#D9731A','#D9731A22',mine.length===n);mine.forEach((q,i)=>{cx.fillStyle='#D9731A';cx.beginPath();cx.arc(X(q[0]),Y(q[1]),5,0,7);cx.fill();lab(pr(names[i]),X(q[0])+(q[0]<0?-10:10),Y(q[1])-7,'#D9731A')})};
+ cv.addEventListener('pointerdown',e=>{e.preventDefault();if(mine.length>=n)return;const r=cv.getBoundingClientRect(),gx=Math.round(((e.clientX-r.left)/r.width*S-o)/u),gy=Math.round((o-(e.clientY-r.top)/r.height*S)/u);if(Math.abs(gx)>G||Math.abs(gy)>G)return;mine.push([gx,gy]);nt.hidden=true;draw()});
+ h.querySelector('[data-u]').addEventListener('click',()=>{mine.pop();nt.hidden=true;draw()});
+ h.querySelector('[data-c]').addEventListener('click',()=>{mine=[];nt.hidden=true;draw()});
+ h.querySelector('[data-k]').addEventListener('click',()=>{nt.hidden=false;
+  if(mine.length<n){nt.className='note';nt.textContent='بقي لكِ '+(n-mine.length===1?'رأس واحد':AR(n-mine.length)+' رؤوس')+' لم تعيّنيه بعد.';return}
+  const bad=names.filter((_,i)=>mine[i][0]!==want[i][0]||mine[i][1]!==want[i][1]);
+  if(!bad.length){nt.className='note ok';nt.textContent='أحسنتِ! رسمتِ الصورة صحيحة. اكتبي الآن إحداثيات رؤوسها.'}else{nt.className='note bad';nt.textContent='الرؤوس التي ليست في مكانها: '+bad.map(pr).join('، ')+'. تذكّري أن بُعد كل نقطة عن المحور يساوي بُعد صورتها.'}});
+ draw()})}
+
 function rgen(ax){const names=['أ','ب','جـ'];let pts;
  for(;;){pts=names.map(()=>[rnd(-6,6),rnd(-6,6)]);const ar2=Math.abs((pts[1][0]-pts[0][0])*(pts[2][1]-pts[0][1])-(pts[1][1]-pts[0][1])*(pts[2][0]-pts[0][0]));
   if(new Set(pts.map(p=>p+'')).size===3&&ar2>0&&pts.every(p=>ax==='x'?p[1]!==0:p[0]!==0))break}
  return EXV('سؤال تدريبي','','△ أ ب جـ: '+AX2(ax),names,pts,[ax])}
 function makeRG(id,ax){const host=$(id);host.innerHTML=`<div class="ex" id="${id}x"></div><p class="row" style="margin-top:8px"><button type="button" id="${id}n">سؤال جديد</button></p>`;
- const nw=()=>{const old=$(id+'x'),el=document.createElement('div');el.className='ex';el.id=id+'x';old.replaceWith(el);renderEx(id+'x',[rgen(ax)])};
+ const nw=()=>{const old=$(id+'x'),el=document.createElement('div');el.className='ex';el.id=id+'x';old.replaceWith(el);renderEx(id+'x',[rgen(ax)]);initPads()};
  $(id+'n').addEventListener('click',nw);nw()}
-makeRG('more1','x');makeRG('more2','y');
+makeRG('more1','x');makeRG('more2','y');initPads();
 
 /* tools: calculator */
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
@@ -1483,7 +1504,7 @@ function renderTable(){
   P.forEach(function(p,i){
     var q=I[i],d=ax?Math.abs(p.y):Math.abs(p.x),on=d===0,img;
     if(L.predict){
-      img='<span class="pin">(<input class="in" data-k="x" data-i="'+i+'" inputmode="text" autocomplete="off" placeholder="س′" aria-label="الإحداثي السيني للصورة">، <input class="in" data-k="y" data-i="'+i+'" inputmode="text" autocomplete="off" placeholder="ص′" aria-label="الإحداثي الصادي للصورة">)</span>';
+      img='<span class="pin">(<input type="text" class="in" data-k="x" data-i="'+i+'" inputmode="text" autocomplete="off" placeholder="س′" aria-label="الإحداثي السيني للصورة">، <input type="text" class="in" data-k="y" data-i="'+i+'" inputmode="text" autocomplete="off" placeholder="ص′" aria-label="الإحداثي الصادي للصورة">)</span>';
     }else{
       img=pairH(q.x,q.y,ax?'same':(on?'same':'ch'),ax?(on?'same':'ch'):'same')+(on?'<span class="onaxis">على المحور</span>':'');
     }
@@ -1508,30 +1529,7 @@ $('revBtn').addEventListener('click',function(){L.revealed=true;$('predMsg').tex
 
 /* الخصائص */
 function signedArea(A){var s=0,n=A.length;for(var i=0;i<n;i++){var a=A[i],b=A[(i+1)%n];s+=a.x*b.y-b.x*a.y;}return s/2;}
-function renderProps(){
-  var P=L.pts,I=P.map(function(p){return refl(p,L.axis);}),n=P.length,N=L.names,h='';
-  if(L.type==='point'){
-    $('propsBox').innerHTML='<p>النقطة وصورتها على بعدين متساويين من محور الانعكاس. اسحبي النقطة إلى المحور لترى أنها لا تتغير.</p>';return;
-  }
-  var segs=[];
-  if(L.type==='seg'){segs=[[0,1]];}else if(L.type==='angle'){segs=[[0,1],[1,2]];}else{for(var i=0;i<n;i++){segs.push([i,(i+1)%n]);}}
-  h+='<table class="tb props"><thead><tr><th>الطول</th><th>الأصل</th><th>الصورة</th><th></th></tr></thead><tbody>';
-  segs.forEach(function(s){
-    var a=len(P[s[0]],P[s[1]]),b=len(I[s[0]],I[s[1]]);
-    h+='<tr><td>'+segH(N[s[0]],N[s[1]],false)+' ← '+segH(N[s[0]],N[s[1]],true)+'</td><td>'+ar(rnd(a,2))+'</td><td>'+ar(rnd(b,2))+'</td><td class="req">'+(Math.abs(a-b)<1e-9?'=':'≠')+'</td></tr>';
-  });
-  h+='</tbody></table>';
-  var o=null;
-  if(L.type==='angle'){var c=(P[0].x-P[1].x)*(P[2].y-P[1].y)-(P[0].y-P[1].y)*(P[2].x-P[1].x);o=c;}
-  else if(L.type==='tri'||L.type==='quad'){o=signedArea(P);}
-  if(o!==null&&Math.abs(o)>1e-9){
-    var t1=o>0?'عكس اتجاه عقارب الساعة':'اتجاه عقارب الساعة',t2=o>0?'اتجاه عقارب الساعة':'عكس اتجاه عقارب الساعة';
-    var order=L.type==='angle'?N[0]+' ← '+N[1]+' ← '+N[2]:N.join(' ← ');
-    h+='<div class="note">ترتيب الرؤوس <b>'+order+'</b> في الشكل الأصلي: <b>'+t1+'</b>، وترتيب صورها <b>'+I.map(function(_,k){return pr(N[k]);}).join(' ← ')+'</b>: <b>'+t2+'</b>. الانعكاس يعكس الاتجاه.</div>';
-  }
-  h+='<p style="margin:4px 0"><b>الخلاصة:</b> الانعكاس يحافظ على الأطوال وقياسات الزوايا، لكنه يعكس اتجاه ترتيب الرؤوس.</p>';
-  $('propsBox').innerHTML=h;
-}
+function renderProps(){$('propsBox').innerHTML='<p style="margin:4px 0"><b>الخلاصة:</b> الانعكاس يحافظ على الأطوال وقياسات الزوايا، لكنه يعكس اتجاه ترتيب الرؤوس.</p>';}
 
 sizeCanvas();refresh();
 if(window.ResizeObserver){new ResizeObserver(function(){sizeCanvas();}).observe(cv.parentNode);}
