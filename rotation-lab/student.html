@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" style="color-scheme:light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر الدوران</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500..800&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+/* VOICE: a calm, clear math notebook for second-intermediate girls
+   IDEA: rotation split into two class periods; every step is drawn on the grid
+   PICTURE: the quadrilateral turned 90° around the origin, original in violet, image in gold
+   COLOUR and TYPE: warm cream paper, violet and gold; Cairo headings, Tajawal text
+   LAYOUT: title and period tabs, then vocab, concept, steps, lab, drawing exercises, extra practice */
+:root{color-scheme:light;--bg:#FBF8F3;--paper:#FFFFFF;--soft:#EEEAFB;--ink:#27233A;--muted:#625C78;--pri:#5B3FA6;--gold:#C98A12;--goldbg:#FFF4DC;--ok:#1F7A57;--okbg:#E3F4EC;--bad:#B42318;--badbg:#FDECEA;--edge:#D8D2EA}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 'Tajawal',Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Cairo',Tahoma,sans-serif;line-height:1.2;margin:0;font-weight:800}
+h1{font-size:clamp(32px,5vw,46px)}
+h2{font-size:clamp(24px,3vw,30px);margin-bottom:8px}
+h3{font-size:19px}
+p{margin:0}
+.hero{background:linear-gradient(135deg,#5B3FA6,#7A5BC7);color:#fff;padding:28px max(5vw,16px) 30px}
+.hero .kicker{color:#E9E2FF}
+.hero .who{margin-top:6px;font-weight:700;color:#F6E7BE}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;max-width:560px}
+.tabs a{display:block;text-align:center;text-decoration:none;color:var(--ink);background:#fff;border-radius:16px;padding:12px;font:800 18px 'Cairo',sans-serif}
+.tabs a small{display:block;font:500 14px 'Tajawal',sans-serif;color:var(--muted)}
+.band{padding:clamp(18px,3vw,36px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.kicker{font:700 14px 'Tajawal',sans-serif;color:var(--muted);margin-bottom:4px}
+.card{background:var(--paper);border-radius:20px;padding:20px;box-shadow:0 10px 26px -18px rgba(40,30,80,.35);border:2px solid var(--edge)}
+.note{background:var(--soft);border-radius:14px;padding:10px 14px;margin-top:12px}
+.rule{background:var(--goldbg);border-radius:14px;padding:12px 16px;font:800 20px 'Cairo',sans-serif;margin-top:12px;text-align:center}
+.defs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:12px}
+.defs div{background:var(--soft);border-radius:14px;padding:12px 14px}
+.defs b{font:800 18px 'Cairo',sans-serif;color:var(--pri)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+svg.gs{width:100%;height:auto;display:block;background:#FFFFFF;border-radius:14px}
+.vl{font:800 15px 'Cairo',Tahoma,sans-serif}
+.tk{font:500 11px 'Tajawal',sans-serif;fill:#625C78}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+button{font:700 16px 'Tajawal',Tahoma,sans-serif;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--edge);background:#fff;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--soft);border-color:var(--pri)}
+button.main{background:var(--pri);border-color:var(--pri);color:#fff}
+button.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.stepno{font:800 14px 'Cairo',sans-serif;color:var(--gold)}
+.steptxt{font-weight:500;min-height:3em;margin-top:4px}
+table.tb{width:100%;border-collapse:collapse;margin-top:10px;text-align:center}
+table.tb th,table.tb td{border:1px solid var(--edge);padding:6px;font-size:16px}
+table.tb th{background:var(--soft);font-family:'Cairo',sans-serif}
+.ex{margin-top:16px;padding:16px;border-radius:18px;border:2px solid var(--edge);background:#fff}
+.ex .q{font-weight:500;margin-bottom:8px}
+.coords{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.coords div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.coords b{font:800 17px 'Cairo',sans-serif;min-width:52px}
+input[type=text]{font:700 18px 'Cairo',sans-serif;width:86px;min-height:44px;border-radius:12px;border:2px solid var(--edge);padding:6px 8px;background:#fff;color:var(--ink);text-align:center;direction:ltr}
+textarea{width:100%;min-height:90px;font:500 17px 'Tajawal',sans-serif;border-radius:12px;border:2px solid var(--edge);padding:10px;background:#fff;color:var(--ink)}
+.fb{font-weight:700;margin-top:8px;min-height:1.5em}
+.fb.ok{color:var(--ok)}
+.fb.bad{color:var(--bad)}
+.sol{background:var(--goldbg);border-radius:12px;padding:10px 12px;margin-top:8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tOnly{position:fixed;bottom:12px;inset-inline-start:12px;z-index:50;background:#fff;border:2px solid var(--pri);border-radius:16px;padding:10px 12px;box-shadow:0 8px 20px -10px rgba(40,30,80,.4)}
+.tOnly .tm{font:800 26px 'Cairo',sans-serif;color:var(--pri);direction:ltr;text-align:center}
+.stu .tOnly{display:none!important}
+.hid{display:none}
+</style>
+</head>
+<body class="stu">
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">الفصل ٥ · الهندسة والاستدلال المكاني · الدرس ٥-٨</p>
+    <h1>الدوران</h1>
+    <p class="who">المعلمة لطفيه الطلحي · متوسطة السيل الصغير · الصف الثاني المتوسط</p>
+    <nav class="tabs" aria-label="الحصص">
+      <a href="#p1" aria-current="page">الحصة الأولى<small>الصفحات ٢١٤–٢١٥</small></a>
+      <a href="#p2">الحصة الثانية<small>الصفحات ٢١٦–٢١٨</small></a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= الحصة الأولى ================= -->
+<section class="band" id="p1"><div class="wrap">
+  <p class="kicker">صفحة ٢١٤</p>
+  <h2>نشاط</h2>
+  <div class="card">
+    <p>في لعبة العجلة تدور المركبات حول مركز العجلة (م) بزوايا متعددة وفق اتجاه محدد.</p>
+    <ol style="margin:10px 0 0;padding-inline-start:22px">
+      <li>عيّني مكان المركبة أ إذا تحركت حول مركز العجلة (م) للأعلى بزاوية قدرها ٩٠°؟</li>
+      <li>ما الزاوية التي ينبغي للمركبة أ الدوران بها حول مركز العجلة (م) لتصبح مكان المركبة الخضراء؟ ومكان المركبة البرتقالية؟</li>
+    </ol>
+    <textarea aria-label="إجابة النشاط" placeholder="اكتبي إجابتك هنا"></textarea>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <p class="kicker">صفحة ٢١٤</p>
+  <h2>المفردات</h2>
+  <div class="defs">
+    <div><b>الدوران</b><p>نوع من التحويلات الهندسية يحافظ على الشكل وقياساته، فيُحرَّك فيه كل رأس من الشكل الأصلي بزاوية محددة وفي اتجاه محدد حول نقطة ثابتة.</p></div>
+    <div><b>مركز الدوران</b><p>النقطة الثابتة التي يدور حولها الشكل.</p></div>
+    <div><b>اتجاه الدوران</b><p>إما في اتجاه حركة عقارب الساعة، أو عكس اتجاه حركة عقارب الساعة.</p></div>
+  </div>
+  <p class="note">من الآن فصاعدًا: كل دوران يكون <b>عكس اتجاه حركة عقارب الساعة</b> إلا إذا ورد خلاف ذلك.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <p class="kicker">صفحة ٢١٤</p>
+  <h2>مفهوم أساسي: أرسم صورة شكل بالدوران</h2>
+  <p>أرسم صورة الشكل بالدوران في المستوى الإحداثي: أدوّر كل رأس حول نقطة الأصل بالزاوية المطلوبة، ثم أصل الصور الجديدة للرؤوس.</p>
+  <p class="rule">بالدوران حول نقطة الأصل:<br>(س، ص) ← (−ص، س) عند ٩٠°</p>
+  <p class="note">بالإمكان إيجاد صورة الرؤوس بتبديل الإحداثي السيني بالمعكوس الجمعي للإحداثي الصادي، وتبديل الإحداثي الصادي بالإحداثي السيني.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <p class="kicker">صفحة ٢١٥</p>
+  <h2>مثال: دوران شبه منحرف ٩٠° حول نقطة الأصل</h2>
+  <p>ارسمي شبه المنحرف أ ب ف ل الذي إحداثيات رؤوسه: أ(٢، ٢)، ب(١، ١)، ف(٥، ١)، ل(٤، ٢). ثم أوجدي صورته الناتجة عن دوران بزاوية ٩٠° حول نقطة الأصل، واكتبي إحداثيات رؤوس الصورة.</p>
+  <div id="exQuad" class="card" style="margin-top:12px"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <p class="kicker">صفحة ٢١٤</p>
+  <h2>مختبر الدوران</h2>
+  <p>اختاري الشكل والزاوية، ولاحظي كيف تتغير إحداثيات كل رأس. الشكل الأصلي باللون البنفسجي، والصورة بالذهبي.</p>
+  <div id="lab" class="card" style="margin-top:12px"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <p class="kicker">صفحة ٢١٥</p>
+  <h2>تحقّقي من فهمك</h2>
+  <p>ارسمي المستطيل أ ب جـ د الذي إحداثيات رؤوسه: أ(٤، ٤)، ب(٤، ١)، جـ(٢، ١)، د(٢، ٤)، ثم أوجدي صورته الناتجة عن دوران بزاوية ١٨٠° حول نقطة الأصل. اضغطي على مكان كل رأس على اللوحة، ثم اكتبي الإحداثيات.</p>
+  <div id="ck1" class="card" style="margin-top:12px"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <p class="kicker">واجب الحصة الأولى · من تأكّد</p>
+  <h2>واجب الحصة الأولى</h2>
+  <p class="note">قراءة الإحداثيات من الشكل في الكتاب (بدون أرقام) تقديرية، وتحتاج مراجعة المعلمة قبل الاعتماد.</p>
+  <div id="hw1" class="card" style="margin-top:12px"></div>
+</div></section>
+
+<!-- ================= الحصة الثانية ================= -->
+<section class="band" id="p2"><div class="wrap">
+  <p class="kicker">صفحة ٢١٦</p>
+  <h2>مثال: دوران مثلث ٢٧٠° حول نقطة الأصل</h2>
+  <p>ارسمي المثلث أ ب ج الذي إحداثيات رؤوسه: أ(١، ٢)، ب(٣، ٣)، ج(٤، ١)، ثم أوجدي صورته الناتجة عن دوران بزاوية ٢٧٠° حول نقطة الأصل.</p>
+  <div id="exTri" class="card" style="margin-top:12px"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <p class="kicker">صفحة ٢١٦</p>
+  <h2>مثال: دوران ١٨٠° حول نقطة الأصل</h2>
+  <p class="rule">بالدوران ١٨٠°: (س، ص) ← (−س، −ص)</p>
+  <div class="card" style="margin-top:12px">
+    <p>إذا دُوِّرت النقطة ب(١، ٣) بزاوية ١٨٠° حول نقطة الأصل، فإن الإحداثي السيني لـ ب′ يساوي المعكوس الجمعي للإحداثي السيني لـ ب، والإحداثي الصادي لـ ب′ يساوي المعكوس الجمعي للإحداثي الصادي لـ ب.</p>
+    <p style="margin-top:8px"><b>ب′ = (−١، −٣)</b></p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <p class="kicker">صفحة ٢١٧</p>
+  <h2>تدرّبي وحلّي المسائل</h2>
+  <p class="note">واجب الحصة الثانية: المسألتان ٦ و٧ من تدرّب.</p>
+  <div class="grid2">
+    <div id="q6" class="card"></div>
+    <div id="q7" class="card"></div>
+  </div>
+  <div id="q8" class="card" style="margin-top:16px"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <p class="kicker">صفحة ٢١٩</p>
+  <h2>مسائل مهارات التفكير العليا</h2>
+  <div class="card">
+    <p><b>تبرير:</b> هل العبارة (محيط شكل رباعي يساوي محيط صورته بالدوران) صحيحة دائمًا، أم صحيحة أحيانًا، أم أنها غير صحيحة أبدًا؟ فسّري إجابتك.</p>
+    <textarea aria-label="تبرير"></textarea>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <p><b>هندسة:</b> ارسمي شكلًا هندسيًا ثم قومي بتدويره حول نقطة الأصل مرة عكس عقارب الساعة ومرة مع عقارب الساعة بالزوايا (٩٠°، ١٨٠°، ٢٧٠°). ماذا تلاحظين؟</p>
+    <textarea aria-label="هندسة"></textarea>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <p><b>اكتبي:</b> هل هناك حالات تبقى فيها النقاط ثابتة عند تدويرها؟ اشرحي ذلك.</p>
+    <textarea aria-label="اكتبي"></textarea>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <p class="kicker">صفحة ٢٢٠</p>
+  <h2>تدريب على اختبار</h2>
+  <div class="grid2">
+    <div id="t1" class="card"></div>
+    <div id="t2" class="card"></div>
+  </div>
+</div></section>
+
+<!-- أداة المعلمة فقط -->
+<div class="tOnly" id="tmBox">
+  <button id="tmStart" class="main">ابدئي</button>
+  <button id="tmReset">إعادة</button>
+  <div class="row"><button data-m="2">٢ د</button><button data-m="3">٣ د</button><button data-m="4">٤ د</button></div>
+  <p class="tm" id="tmTxt">٠٢:٠٠</p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const AR_D=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+const AR=n=>{const s=String(Math.abs(n)).replace(/\d/g,d=>AR_D[+d]);return n<0?s+'−':s};
+const PT=p=>'('+AR(p[0])+'، '+AR(p[1])+')';
+const ROT={90:p=>[-p[1],p[0]],180:p=>[-p[0],-p[1]],270:p=>[p[1],-p[0]]};
+const SHAPES={
+  quad:{name:'شبه المنحرف أ ب ف ل',labels:['أ','ب','ف','ل'],pts:[[2,2],[1,1],[5,1],[4,2]]},
+  rect:{name:'المستطيل أ ب جـ د',labels:['أ','ب','جـ','د'],pts:[[4,4],[4,1],[2,1],[2,4]]},
+  tri:{name:'المثلث أ ب ج',labels:['أ','ب','ج'],pts:[[1,2],[3,3],[4,1]]}
+};
+const S=20,C=200,R=9,PRI='#5B3FA6',GOLD='#C98A12',GRID='#E4E0EF';
+const X=x=>C+x*S, Y=y=>C-y*S;
+function base(){
+  let g='';
+  for(let i=-R;i<=R;i++){
+    g+=`<line x1="${X(i)}" y1="0" x2="${X(i)}" y2="400" stroke="${GRID}" stroke-width="1"/><line x1="0" y1="${Y(i)}" x2="400" y2="${Y(i)}" stroke="${GRID}" stroke-width="1"/>`;
+  }
+  g+=`<line x1="0" y1="${C}" x2="400" y2="${C}" stroke="#27233A" stroke-width="2"/><line x1="${C}" y1="0" x2="${C}" y2="400" stroke="#27233A" stroke-width="2"/>`;
+  for(let i=-R;i<=R;i++){ if(!i) continue;
+    g+=`<text x="${X(i)}" y="${C+16}" text-anchor="middle" class="tk">${AR(i)}</text><text x="${C-8}" y="${Y(i)+4}" text-anchor="end" class="tk">${AR(i)}</text>`;
+  }
+  return g;
+}
+const lab=(p,t,c)=>`<text x="${X(p[0])+8}" y="${Y(p[1])-8}" class="vl" fill="${c}">${t}</text>`;
+const poly=(pts,c,fill,dash)=>`<polygon points="${pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="${fill}" fill-opacity=".18" stroke="${c}" stroke-width="2.6"${dash?' stroke-dasharray="6 5"':''}/>`;
+const dot=(p,c)=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="${c}"/>`;
+const seg=(a,b,c)=>`<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" stroke="${c}" stroke-width="2" stroke-dasharray="6 5"/>`;
+const svgTag=(inner,cls='gs')=>`<svg class="${cls}" viewBox="0 0 400 400" role="img">${inner}</svg>`;
+
+/* تحويل الأرقام المكتوبة: يقبل العربية والإنجليزية، والسالب قبل العدد أو بعده */
+function NUM(s){
+  s=String(s).trim(); if(!s) return NaN;
+  const neg=/[-−–]/.test(s);
+  const d=s.replace(/[٠-٩]/g,c=>AR_D.indexOf(c)).replace(/[^0-9]/g,'');
+  if(!d) return NaN;
+  return (neg?-1:1)*Number(d);
+}
+
+/* ---------- مثال خطوة بخطوة ---------- */
+function example(hostId,key,angle){
+  const host=$(hostId), sh=SHAPES[key], L=sh.labels, L2=L.map(l=>l+'′');
+  const im=sh.pts.map(ROT[angle]);
+  const orig=poly(sh.pts,PRI,PRI)+sh.pts.map((p,i)=>lab(p,L[i],PRI)).join('');
+  const steps=[
+    {t:`ارسمي ${sh.name} على المستوى الإحداثي.`, d:orig},
+    {t:`خذي الرأس ${L[0]} وصليه بنقطة الأصل بخط متقطع، ثم دوّريه بزاوية ${AR(angle)}° عكس عقارب الساعة، وضعي صورته على المسافة نفسها من نقطة الأصل.`,
+     d:orig+seg(sh.pts[0],[0,0],PRI)+seg([0,0],im[0],GOLD)+dot(im[0],GOLD)+lab(im[0],L2[0],GOLD)},
+    {t:'كرّري الخطوة السابقة مع بقية الرؤوس.', d:orig+im.map((p,i)=>dot(p,GOLD)+lab(p,L2[i],GOLD)).join('')},
+    {t:'صلي صور الرؤوس بالترتيب لتكوين الصورة، ثم اكتبي إحداثياتها.', d:orig+poly(im,GOLD,GOLD)+im.map((p,i)=>lab(p,L2[i],GOLD)).join('')}
+  ];
+  let i=0;
+  const rows=sh.pts.map((p,k)=>`<tr><td>${L[k]}</td><td>${PT(p)}</td><td>${PT(im[k])}</td></tr>`).join('');
+  host.innerHTML=`<p class="stepno"></p><p class="steptxt"></p>${svgTag('')}
+    <div class="row"><button class="main nx">الخطوة التالية</button><button class="rs">من البداية</button></div>
+    <div class="tbw hid"><p class="rule" style="margin-top:12px">قاعدة الدوران ${AR(angle)}°: ${angle===90?'(س، ص) ← (−ص، س)':angle===180?'(س، ص) ← (−س، −ص)':'(س، ص) ← (ص، −س)'}</p>
+      <table class="tb"><tr><th>الرأس</th><th>قبل الدوران</th><th>بعد الدوران</th></tr>${rows}</table></div>`;
+  const svg=host.querySelector('svg'), no=host.querySelector('.stepno'), tx=host.querySelector('.steptxt'),
+        nx=host.querySelector('.nx'), tbw=host.querySelector('.tbw');
+  function show(){
+    svg.innerHTML=base()+steps[i].d;
+    no.textContent=`الخطوة ${AR(i+1)} من ${AR(steps.length)}`;
+    tx.textContent=steps[i].t;
+    tbw.classList.toggle('hid',i<steps.length-1);
+    nx.style.visibility=i<steps.length-1?'visible':'hidden';
+  }
+  nx.onclick=()=>{if(i<steps.length-1){i++;show()}};
+  host.querySelector('.rs').onclick=()=>{i=0;show()};
+  show();
+}
+
+/* ---------- مختبر: اختيار الشكل والزاوية ---------- */
+function buildLab(hostId){
+  const host=$(hostId); let key='quad', angle=90;
+  host.innerHTML=`<div class="seg" id="shapes">
+      <button data-k="quad" aria-pressed="true">شبه المنحرف</button>
+      <button data-k="rect" aria-pressed="false">المستطيل</button>
+      <button data-k="tri" aria-pressed="false">المثلث</button></div>
+    <div class="seg" id="angs">
+      <button data-a="90" aria-pressed="true">٩٠°</button>
+      <button data-a="180" aria-pressed="false">١٨٠°</button>
+      <button data-a="270" aria-pressed="false">٢٧٠°</button></div>
+    <div style="margin-top:12px">${svgTag('')}</div>
+    <p class="rule" id="labRule"></p>
+    <div id="labTbl"></div>`;
+  const svg=host.querySelector('svg');
+  function draw(){
+    const sh=SHAPES[key], L=sh.labels, im=sh.pts.map(ROT[angle]);
+    svg.innerHTML=base()+poly(sh.pts,PRI,PRI)+sh.pts.map((p,i)=>lab(p,L[i],PRI)).join('')
+      +poly(im,GOLD,GOLD)+im.map((p,i)=>lab(p,L[i]+'′',GOLD)).join('');
+    $('labRule').textContent=angle===90?'(س، ص) ← (−ص، س)':angle===180?'(س، ص) ← (−س، −ص)':'(س، ص) ← (ص، −س)';
+    $('labTbl').innerHTML=`<table class="tb"><tr><th>الرأس</th><th>قبل الدوران</th><th>بعد الدوران</th></tr>${
+      sh.pts.map((p,k)=>`<tr><td>${L[k]}</td><td>${PT(p)}</td><td>${PT(im[k])}</td></tr>`).join('')}</table>`;
+    host.querySelectorAll('#shapes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===key));
+    host.querySelectorAll('#angs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===angle));
+  }
+  host.querySelectorAll('#shapes button').forEach(b=>b.onclick=()=>{key=b.dataset.k;draw()});
+  host.querySelectorAll('#angs button').forEach(b=>b.onclick=()=>{angle=+b.dataset.a;draw()});
+  draw();
+}
+
+/* ---------- تمرين رسم: تضغطين على الشبكة لرسم الرؤوس ثم تكتبين الإحداثيات ---------- */
+function drawEx(hostId,cfg){
+  const host=$(hostId), L=cfg.labels, T=cfg.target;
+  let placed=[], showSol=false;
+  host.innerHTML=`<p class="q">${cfg.text}</p>
+    <div class="grid2">
+      <div>${cfg.draw===false?'':svgTag('')}<p class="note" style="font-size:15px">${cfg.draw===false?'':'اضغطي على مكان كل رأس على الشبكة لترسميه.'}</p>
+        <div class="row">${cfg.draw===false?'':'<button class="undo">تراجع</button><button class="clr">مسح</button>'}</div></div>
+      <div class="coords">${L.map((l,i)=>`<div><b>${l}′</b><input type="text" inputmode="text" dir="ltr" aria-label="س لـ ${l}′" data-i="${i}" data-c="0" placeholder="س"> ، <input type="text" dir="ltr" aria-label="ص لـ ${l}′" data-i="${i}" data-c="1" placeholder="ص"></div>`).join('')}
+        <div class="row"><button class="main chk">تحقّقي</button><button class="sol-b">الحل</button></div>
+      </div>
+    </div>
+    <p class="fb"></p><div class="solbox"></div>`;
+  const svg=host.querySelector('svg');
+  function redraw(){
+    if(!svg) return;
+    let g=base();
+    if(placed.length>1) g+=poly(placed,PRI,PRI);
+    g+=placed.map(p=>dot(p,PRI)).join('');
+    if(showSol) g+=poly(T,GOLD,GOLD)+T.map((p,i)=>lab(p,L[i]+'′',GOLD)).join('');
+    svg.innerHTML=g;
+  }
+  if(svg){
+    svg.addEventListener('click',e=>{
+      const r=svg.getBoundingClientRect();
+      const vx=(e.clientX-r.left)/r.width*400, vy=(e.clientY-r.top)/r.height*400;
+      const x=Math.max(-R,Math.min(R,Math.round((vx-C)/S))), y=Math.max(-R,Math.min(R,Math.round((C-vy)/S)));
+      placed.push([x,y]); redraw();
+    });
+    host.querySelector('.undo').onclick=()=>{placed.pop();redraw()};
+    host.querySelector('.clr').onclick=()=>{placed=[];redraw()};
+  }
+  const inputs=[...host.querySelectorAll('input')];
+  host.querySelector('.chk').onclick=()=>{
+    let good=0;
+    inputs.forEach(inp=>{
+      const i=+inp.dataset.i, c=+inp.dataset.c, ok=NUM(inp.value)===T[i][c];
+      inp.style.borderColor=ok?'#1F7A57':'#B42318';
+      if(ok) good++;
+    });
+    const fb=host.querySelector('.fb');
+    fb.className='fb '+(good===inputs.length?'ok':'bad');
+    fb.textContent=good===inputs.length?'إجابة صحيحة ✓':`صحيحة: ${AR(good)} من ${AR(inputs.length)}، راجعي الإشارة والترتيب`;
+  };
+  host.querySelector('.sol-b').onclick=()=>{
+    showSol=true; redraw();
+    host.querySelector('.solbox').innerHTML=`<div class="sol">الحل: ${T.map((p,i)=>L[i]+'′ '+PT(p)).join('، ')}</div>`;
+    inputs.forEach(inp=>{inp.value=AR(T[+inp.dataset.i][+inp.dataset.c])});
+  };
+}
+
+/* ---------- اختيار من متعدد ---------- */
+function mcq(hostId,q,opts,ok,after){
+  const h=$(hostId);
+  h.innerHTML=`<p class="q">${q}</p><div class="seg">${opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div><p class="fb"></p><div class="solbox"></div>`;
+  h.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{
+    const right=+b.dataset.i===ok, fb=h.querySelector('.fb');
+    fb.className='fb '+(right?'ok':'bad');
+    fb.textContent=right?'إجابة صحيحة ✓':'حاولي مرة ثانية';
+    if(right && after) h.querySelector('.solbox').innerHTML=`<div class="sol">${after}</div>`;
+  });
+}
+
+/* ---------- تشغيل الأمثلة والتمارين ---------- */
+example('exQuad','quad',90);
+example('exTri','tri',270);
+buildLab('lab');
+
+drawEx('ck1',{text:'ارسمي صورة المستطيل أ ب جـ د بالدوران ١٨٠° حول نقطة الأصل، واكتبي إحداثيات رؤوس الصورة.',
+  labels:['أ','ب','جـ','د'],target:[[-4,-4],[-4,-1],[-2,-1],[-2,-4]]});
+
+drawEx('q6',{text:'المثلث أ ب جـ إحداثيات رؤوسه: أ(٠، ٠)، ب(٥، ٤)، جـ(٤، ٦). ارسميه ثم أوجدي صورته بدوران ١٨٠° حول نقطة الأصل.',
+  labels:['أ','ب','جـ'],target:[[0,0],[-5,-4],[-4,-6]]});
+
+drawEx('q7',{text:'المستطيل ل م ن هـ إحداثيات رؤوسه: ل(١، ٦)، م(١، ٢)، ن(٨، ٢)، هـ(٨، ٦). ارسميه ثم أوجدي صورته بدوران ٩٠° حول نقطة الأصل.',
+  labels:['ل','م','ن','هـ'],target:[[-6,1],[-2,1],[-2,8],[-6,8]]});
+
+drawEx('hw1',{text:'انسخي الرباعي أ ب جـ د المبين على المستوى الإحداثي، ثم ارسمي صورته بالدوران حول نقطة الأصل بزاوية ٩٠°، واكتبي إحداثيات رؤوس الصورة. (إحداثيات الأصل تقديرية من الشكل)',
+  labels:['أ','ب','جـ','د'],target:[[-4,2],[-4,4],[-1,4],[-1,2]]});
+
+mcq('q8','اختيار من متعدد: إذا أُجري دوران المثلث س ص ع إحداثيات رؤوسه: س(٠، ٢)، ص(−٣، ٥)، ع(−٥، −١) بزاوية ١٨٠° حول نقطة الأصل، فما إحداثيات النقطة ع′؟',
+  ['أ) (−١، −٥)','ب) (٥، ١)','ج) (−٥، ١)','د) (١، −٥)'],1,
+  'ع(−٥، −١) بالدوران ١٨٠° تصبح ع′(٥، ١)، لأن المعكوس الجمعي لكل إحداثي يُكتب مع الإشارة على اليمين.');
+
+mcq('t1','صورة النقطة أ(٣، −٥) هي أ′(−٥، −٣) بدوران مركزه نقطة الأصل وزاويته:',
+  ['أ) ٩٠°','ب) ١٨٠°','ج) ٢٧٠°','د) ٣٦٠°'],2,
+  'بالدوران ٢٧٠° تصبح (س، ص) ← (ص، −س): (٣، −٥) ← (−٥، −٣).');
+
+drawEx('t2',{draw:false,text:'أوجدي صورة القطعة المستقيمة أ ب بدوران مركزه نقطة الأصل وزاويته ٩٠°، حيث أ(٤، ٩)، ب(٣، ١٠). اكتبي إحداثيات أ′ وب′.',
+  labels:['أ','ب'],target:[[-9,4],[-10,3]]});
+
+/* المؤقت: للمعلمة فقط، بدون أي صوت */
+let tm={left:120,run:null};
+const fmt2=n=>String(n).padStart(2,'0').replace(/\d/g,d=>AR_D[+d]);
+function tmShow(){$('tmTxt').textContent=fmt2(Math.floor(tm.left/60))+':'+fmt2(tm.left%60)+(tm.left===0?' · انتهى الوقت':'')}
+$('tmStart').onclick=()=>{
+  if(tm.run){clearInterval(tm.run);tm.run=null;$('tmStart').textContent='ابدئي';return}
+  $('tmStart').textContent='إيقاف';
+  tm.run=setInterval(()=>{ if(tm.left>0){tm.left--;tmShow()} else {clearInterval(tm.run);tm.run=null;$('tmStart').textContent='ابدئي'} },1000);
+};
+$('tmReset').onclick=()=>{clearInterval(tm.run);tm.run=null;$('tmStart').textContent='ابدئي';tm.left=120;tmShow()};
+document.querySelectorAll('#tmBox [data-m]').forEach(b=>b.onclick=()=>{clearInterval(tm.run);tm.run=null;$('tmStart').textContent='ابدئي';tm.left=+b.dataset.m*60;tmShow()});
+tmShow();
+</script>
+</body>
+</html>
