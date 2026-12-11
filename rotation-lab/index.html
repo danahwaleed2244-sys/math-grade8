@@ -762,7 +762,7 @@ const SETS={
 
 /* ===== تدرّبي أكثر: أسئلة عشوائية ===== */
 function initPads(){document.querySelectorAll('.dpad:not([data-ok])').forEach(h=>{h.dataset.ok=1;
- const names=h.dataset.n.split(','),pts=h.dataset.p.split(';').map(s=>s.split(',').map(Number)),ax=h.dataset.ax,n=names.length,G=7,S=320,u=S/(2*G),o=S/2,X=x=>o+x*u,Y=y=>o-y*u;
+ const names=h.dataset.n.split(','),pts=h.dataset.p.split(';').map(s=>s.split(',').map(Number)),ax=h.dataset.ax,n=names.length,G=Math.max(7,...pts.map(q=>rf(q,ax)).concat(pts).flat().map(v=>Math.ceil(Math.abs(v))+1)),S=320,u=S/(2*G),o=S/2,X=x=>o+x*u,Y=y=>o-y*u;
  const want=pts.map(q=>rf(q,ax));let mine=[];
  h.innerHTML=`<p class="idea" style="margin:6px 0 4px"><b>ارسمي:</b> اضغطي على المكان الصحيح لكل رأس من رؤوس الصورة بالترتيب: ${names.map(pr).join('، ')}.</p><canvas width="${S*2}" height="${S*2}" style="width:100%;max-width:340px;touch-action:none;border:2px solid var(--line);border-radius:12px;background:#fff;display:block"></canvas><div class="row" style="margin-top:6px"><button type="button" data-u>تراجع</button><button type="button" data-c>مسح</button><button type="button" class="main" data-k>تحقّقي من الرسم</button></div><p class="note" hidden></p>`;
  const cv=h.querySelector('canvas'),cx=cv.getContext('2d'),nt=h.querySelector('.note');cx.scale(2,2);
