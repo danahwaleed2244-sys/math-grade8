@@ -417,6 +417,12 @@ button[aria-pressed=true]{background:#EEEAFB}
 </div></section>
 
 <section class="band"><div class="wrap">
+<h2>خريطة المفاهيم</h2>
+<p class="idea tOnly">اضغطي «ابني الخريطة» لتُبنى الخريطة أمام الطالبات فكرة بعد فكرة، أو «الخطوة التالية» لتعرضيها بنفسكِ، و«إعادة» لتبدئي من جديد.</p>
+<div class="row"><button type="button" class="main" id="cmBuild">ابني الخريطة</button><button type="button" id="cmNext">الخطوة التالية</button><button type="button" id="cmReset">إعادة</button></div>
+<div class="cmw"><div class="cm" id="cmBox"><svg id="cmSvg" viewBox="0 0 960 600" preserveAspectRatio="none" role="img" aria-label="خريطة مفاهيم الدوران"></svg></div></div>
+</div></section>
+<section class="band"><div class="wrap">
 <p class="kicker">واجب الحصة الثانية · تدرّب</p><h2>واجباتي · الحصة الثانية: تدرّب</h2>
 <div id="hwSec2"></div>
 </div></section>
@@ -800,6 +806,39 @@ document.querySelectorAll('.angb').forEach(b=>b.addEventListener('click',()=>{LA
 labDraw();
 
 initPads();
+/* ===== خريطة مفاهيم الدوران ===== */
+(function(){const cq=id=>document.getElementById(id);
+ const W=270,node=(id,x,y,cls,lines)=>({id,x,y,cls,lines,h:26+lines.length*30});
+ const N=[
+  node('root',480,52,'root',['الدوران','تحويل حول نقطة ثابتة']),
+  node('a',200,172,'idea',['مركز الدوران','نقطة الأصل (٠ ، ٠)']),
+  node('b',760,172,'idea',['زاوية الدوران','تُقاس عكس عقارب الساعة']),
+  node('c',200,292,'step',['الصورة تطابق الشكل الأصلي','في الشكل والحجم']),
+  node('d',760,292,'step',['الزاوية: ٩٠° أو ١٨٠° أو ٢٧٠°']),
+  node('r1',160,440,'rule',['الدوران ٩٠°','(س ، ص) ← (−ص ، س)']),
+  node('r2',480,440,'rule',['الدوران ١٨٠°','(س ، ص) ← (−س ، −ص)']),
+  node('r3',800,440,'rule',['الدوران ٢٧٠°','(س ، ص) ← (ص ، −س)'])];
+ const by=Object.fromEntries(N.map(n=>[n.id,n]));
+ const bot=n=>[n.x,n.y+n.h/2],top=n=>[n.x,n.y-n.h/2];
+ const E=[['e1','root','a'],['e2','root','b'],['e3','a','c'],['e4','b','d'],['e5','d','r1'],['e6','d','r2'],['e7','d','r3']]
+  .map(([id,p,q])=>({id,a:bot(by[p]),b:top(by[q])}));
+ const STEPS=[['root'],['e1','a'],['e2','b'],['e3','c'],['e4','d'],['e5','r1'],['e6','r2'],['e7','r3']];
+ const F=a=>a.map(v=>Math.round(v)).join(' ');
+ const px=v=>(v/960*100).toFixed(2)+'%',py=v=>(v/600*100).toFixed(2)+'%';
+ let svg=`<defs><marker id="cmArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5B3FA6"/></marker></defs>`;
+ let html='';
+ E.forEach(e=>{svg+=`<path class="ed" id="cm_${e.id}" pathLength="1" d="M${F(e.a)}L${F(e.b)}" marker-end="url(#cmArr)"/>`});
+ N.forEach(n=>{html+=`<div class="nd ${n.cls}" id="cm_${n.id}" style="left:${px(n.x-W/2)};top:${py(n.y-n.h/2)};width:${px(W)};height:${py(n.h)}">`+n.lines.map(l=>`<span>${l}</span>`).join('')+`</div>`});
+ cq('cmSvg').innerHTML=svg;cq('cmSvg').insertAdjacentHTML('afterend',html);
+ let i=0,timer=null;
+ const show=ids=>ids.forEach(id=>{const a=cq('cm_'+id);if(a)a.classList.add('on')});
+ const stop=()=>{if(timer){clearInterval(timer);timer=null}cq('cmBuild').textContent='ابني الخريطة'};
+ const next=()=>{if(i>=STEPS.length){stop();return false}show(STEPS[i++]);if(i>=STEPS.length)stop();return true};
+ const reset=()=>{stop();i=0;cq('cmBox').querySelectorAll('.on').forEach(e=>e.classList.remove('on'))};
+ cq('cmBuild').addEventListener('click',()=>{if(timer){stop();return}if(i>=STEPS.length)reset();cq('cmBuild').textContent='إيقاف مؤقت';next();timer=setInterval(next,1500)});
+ cq('cmNext').addEventListener('click',()=>{stop();if(i>=STEPS.length)return;next()});
+ cq('cmReset').addEventListener('click',reset);
+})();
 /* tools: calculator */
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
