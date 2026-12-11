@@ -383,6 +383,24 @@ button[aria-pressed=true]{background:#EEEAFB}
 
 <main id="p2" hidden>
 <section class="band" style="padding-bottom:0"><div class="wrap"><div class="toc" data-toc="p2"></div></div></section>
+<section class="band" id="labSec2"><div class="wrap">
+<h2>مختبر الدوران</h2>
+<p class="idea">اختاري الشكل والزاوية، وشاهدي كيف يتغير زوج كل رأس بعد الدوران حول نقطة الأصل. الشكل الأصلي بنفسجي، والصورة ذهبية.</p>
+<div class="box" id="lab2"><div id="labCard2">
+<div class="rlab">
+ <div><svg id="labSvg2" viewBox="0 0 400 400" role="img" aria-label="المستوى الإحداثي"></svg></div>
+ <div>
+  <div class="rctl"><span class="lbl">الشكل:</span><button type="button" class="shb2 on" data-sh="quad">شبه المنحرف</button><button type="button" class="shb2" data-sh="rect">المستطيل</button><button type="button" class="shb2" data-sh="tri">المثلث</button></div>
+  <div class="rctl"><span class="lbl">زاوية الدوران:</span><button type="button" class="angb2" data-ang="90">٩٠°</button><button type="button" class="angb2 on" data-ang="180">١٨٠°</button><button type="button" class="angb2" data-ang="270">٢٧٠°</button></div>
+  <div class="rrule" id="ruleBox2"></div>
+  <table class="tb" id="pairTb2" style="margin-top:8px"></table>
+  <div class="row" style="margin-top:8px"><button type="button" class="main" id="labChk2">تحقّقي</button><button type="button" id="labShow2">أظهري الحل</button></div>
+  <p class="note" id="labNote2" style="margin-top:6px"></p>
+  <div class="note">الدوران حول نقطة الأصل (٠ ، ٠) عكس اتجاه عقارب الساعة.</div>
+ </div>
+</div></div></div>
+</div></section>
+
 
 <section class="band"><div class="wrap">
 <p class="kicker">صفحة ٢١٥–٢١٦</p><h2>مثال ٢: دوران مثلث ٢٧٠° حول نقطة الأصل</h2>
@@ -784,34 +802,38 @@ function initPads(){document.querySelectorAll('.dpad:not([data-ok])').forEach(h=
   if(!bad.length){nt.className='note ok';nt.textContent='أحسنتِ! رسمتِ الصورة صحيحة. اكتبي الآن إحداثيات رؤوسها.'}else{nt.className='note bad';nt.textContent='الرؤوس التي ليست في مكانها: '+bad.map(pr).join('، ')+'. تذكّري أن بُعد كل نقطة عن المحور يساوي بُعد صورتها.'}});
  draw()})}
 
-/* ===== مختبر الدوران ===== */
-const LAB={sh:'quad',ang:90,ok:[],vals:[]};
-function labReset(){const sh=SHAPES[LAB.sh];LAB.ok=sh.pts.map(()=>false);LAB.vals=sh.pts.map(()=>['','']);}
-function labDraw(){
- const sh=SHAPES[LAB.sh],L=sh.labels,im=sh.pts.map(p=>rotp(p,LAB.ang));rgFit(sh.pts.concat(im));
- if(LAB.ok.length!==sh.pts.length)labReset();
- let g=rgBase()+rgPoly(sh.pts,PRI,PRI)+sh.pts.map((p,i)=>rgLab(p,L[i],PRI,sh.pts)).join('');
- if(LAB.ok.every(Boolean))g+=rgPoly(im,GOLD,GOLD);
- g+=im.map((p,i)=>LAB.ok[i]?rgDot(p,GOLD)+rgLab(p,L[i]+'′',GOLD,im):'').join('');
- $('labSvg').innerHTML=g;
- $('ruleBox').textContent='القاعدة: '+RULE[LAB.ang];
- $('pairTb').innerHTML='<tr><th>الرأس</th><th>قبل الدوران</th><th>بعد الدوران (س′ ، ص′)</th></tr>'+sh.pts.map((p,k)=>`<tr><td>${L[k]}</td><td>${PT(p)}</td><td dir="ltr"><input data-k="${k}" data-c="0" inputmode="numeric" value="${LAB.vals[k][0]}" style="width:60px;text-align:center"> ، <input data-k="${k}" data-c="1" inputmode="numeric" value="${LAB.vals[k][1]}" style="width:60px;text-align:center"> ${LAB.ok[k]?'✓':''}</td></tr>`).join('');
- document.querySelectorAll('.shb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sh===LAB.sh));
- document.querySelectorAll('.angb').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ang===LAB.ang));
+/* ===== مختبر الدوران (تكرار لكل حصة) ===== */
+function makeLab(S,shC,angC,defAng){
+ const LAB={sh:'quad',ang:defAng,ok:[],vals:[]};
+ const $$=id=>document.getElementById(id+S);
+ function labReset(){const sh=SHAPES[LAB.sh];LAB.ok=sh.pts.map(()=>false);LAB.vals=sh.pts.map(()=>['','']);}
+ function labDraw(){
+  const sh=SHAPES[LAB.sh],L=sh.labels,im=sh.pts.map(p=>rotp(p,LAB.ang));rgFit(sh.pts.concat(im));
+  if(LAB.ok.length!==sh.pts.length)labReset();
+  let g=rgBase()+rgPoly(sh.pts,PRI,PRI)+sh.pts.map((p,i)=>rgLab(p,L[i],PRI,sh.pts)).join('');
+  if(LAB.ok.every(Boolean))g+=rgPoly(im,GOLD,GOLD);
+  g+=im.map((p,i)=>LAB.ok[i]?rgDot(p,GOLD)+rgLab(p,L[i]+'′',GOLD,im):'').join('');
+  $$('labSvg').innerHTML=g;
+  $$('ruleBox').textContent='القاعدة: '+RULE[LAB.ang];
+  $$('pairTb').innerHTML='<tr><th>الرأس</th><th>قبل الدوران</th><th>بعد الدوران (س′ ، ص′)</th></tr>'+sh.pts.map((p,k)=>`<tr><td>${L[k]}</td><td>${PT(p)}</td><td dir="ltr"><input data-k="${k}" data-c="0" inputmode="numeric" value="${LAB.vals[k][0]}" style="width:60px;text-align:center"> ، <input data-k="${k}" data-c="1" inputmode="numeric" value="${LAB.vals[k][1]}" style="width:60px;text-align:center"> ${LAB.ok[k]?'✓':''}</td></tr>`).join('');
+  document.querySelectorAll('.'+shC).forEach(b=>b.setAttribute('aria-pressed',b.dataset.sh===LAB.sh));
+  document.querySelectorAll('.'+angC).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ang===LAB.ang));
+ }
+ $$('pairTb').addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.k!=null)LAB.vals[+t.dataset.k][+t.dataset.c]=t.value});
+ $$('labChk').addEventListener('click',()=>{
+  const sh=SHAPES[LAB.sh],im=sh.pts.map(p=>rotp(p,LAB.ang));let bad=0;
+  const num=s=>Number(EN(String(s)).replace(/−/g,'-').trim());
+  im.forEach((p,k)=>{const v=LAB.vals[k];const ok=v[0].trim()!==''&&v[1].trim()!==''&&num(v[0])===p[0]&&num(v[1])===p[1];LAB.ok[k]=ok;if(!ok)bad++});
+  $$('labNote').textContent=bad?'بعض الإحداثيات غير صحيحة، راجعي الخانات التي بدون ✓.':'كل الرؤوس صحيحة، ظهرت الصورة كاملة.';
+  labDraw();
+ });
+ $$('labShow').addEventListener('click',()=>{const sh=SHAPES[LAB.sh],im=sh.pts.map(p=>rotp(p,LAB.ang));LAB.ok=im.map(()=>true);LAB.vals=im.map(p=>[String(p[0]),String(p[1])]);$$('labNote').textContent='';labDraw()});
+ document.querySelectorAll('.'+shC).forEach(b=>b.addEventListener('click',()=>{LAB.sh=b.dataset.sh;labReset();$$('labNote').textContent='';labDraw()}));
+ document.querySelectorAll('.'+angC).forEach(b=>b.addEventListener('click',()=>{LAB.ang=+b.dataset.ang;labReset();$$('labNote').textContent='';labDraw()}));
+ labReset();labDraw();
 }
-$('pairTb').addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.k!=null)LAB.vals[+t.dataset.k][+t.dataset.c]=t.value});
-$('labChk').addEventListener('click',()=>{
- const sh=SHAPES[LAB.sh],im=sh.pts.map(p=>rotp(p,LAB.ang));let bad=0;
- const num=s=>Number(EN(String(s)).replace(/−/g,'-').trim());
- im.forEach((p,k)=>{const v=LAB.vals[k];const ok=v[0].trim()!==''&&v[1].trim()!==''&&num(v[0])===p[0]&&num(v[1])===p[1];LAB.ok[k]=ok;if(!ok)bad++});
- $('labNote').textContent=bad?'بعض الإحداثيات غير صحيحة، راجعي الخانات التي بدون ✓.':'كل الرؤوس صحيحة، ظهرت الصورة كاملة.';
- labDraw();
-});
-$('labShow').addEventListener('click',()=>{const sh=SHAPES[LAB.sh],im=sh.pts.map(p=>rotp(p,LAB.ang));LAB.ok=im.map(()=>true);LAB.vals=im.map(p=>[String(p[0]),String(p[1])]);$('labNote').textContent='';labDraw()});
-document.querySelectorAll('.shb').forEach(b=>b.addEventListener('click',()=>{LAB.sh=b.dataset.sh;labReset();$('labNote').textContent='';labDraw()}));
-document.querySelectorAll('.angb').forEach(b=>b.addEventListener('click',()=>{LAB.ang=+b.dataset.ang;labReset();$('labNote').textContent='';labDraw()}));
-labReset();
-labDraw();
+makeLab('','shb','angb',90);
+makeLab('2','shb2','angb2',180);
 
 initPads();
 /* ===== خريطة مفاهيم الدوران ===== */
