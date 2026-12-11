@@ -575,7 +575,9 @@ $('v1').innerHTML=vHTML(V1);
 $('v1').addEventListener('click',e=>{const b=e.target.closest('.flip');if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
 
 /* ===== الدوران: الهندسة والقواعد ===== */
-const PRI='#5B3FA6',GOLD='#C98A12',GS=20,GC=200,GN=9;
+const PRI='#5B3FA6',GOLD='#C98A12';
+let GS=20,GC=200,GN=9;
+const rgFit=pts=>{const m=Math.max(3,...pts.flat().map(v=>Math.ceil(Math.abs(v))))+2;GN=m;GS=200/m};
 const gX=x=>GC+x*GS, gY=y=>GC-y*GS;
 const pr=n=>n+'َ';
 const PH=(x,y)=>`<span class="prh">(${AR(x)} ، ${AR(y)})</span>`;
@@ -603,7 +605,7 @@ const rgSvg=inner=>`<svg class="gs" viewBox="0 0 400 400" role="img" style="widt
 
 /* مثال خطوة بخطوة: كل خطوة ترسم جزءًا من الدوران */
 function rotExample(sid,fid,key,angle){
- const sh=SHAPES[key],L=sh.labels,L2=L.map(l=>l+'′'),im=sh.pts.map(p=>rotp(p,angle));
+ const sh=SHAPES[key],L=sh.labels,L2=L.map(l=>l+'′'),im=sh.pts.map(p=>rotp(p,angle));rgFit(sh.pts.concat(im));
  const orig=rgPoly(sh.pts,PRI,PRI)+sh.pts.map((p,i)=>rgLab(p,L[i],PRI,sh.pts)).join('');
  const st=[
   [`ارسمي ${sh.name} على المستوى الإحداثي.`,orig],
@@ -786,7 +788,7 @@ function initPads(){document.querySelectorAll('.dpad:not([data-ok])').forEach(h=
 /* ===== مختبر الدوران ===== */
 const LAB={sh:'quad',ang:90};
 function labDraw(){
- const sh=SHAPES[LAB.sh],L=sh.labels,im=sh.pts.map(p=>rotp(p,LAB.ang));
+ const sh=SHAPES[LAB.sh],L=sh.labels,im=sh.pts.map(p=>rotp(p,LAB.ang));rgFit(sh.pts.concat(im));
  $('labSvg').innerHTML=rgBase()+rgPoly(sh.pts,PRI,PRI)+sh.pts.map((p,i)=>rgLab(p,L[i],PRI,sh.pts)).join('')+rgPoly(im,GOLD,GOLD)+im.map((p,i)=>rgLab(p,L[i]+'′',GOLD,im)).join('');
  $('ruleBox').textContent='القاعدة: '+RULE[LAB.ang];
  $('pairTb').innerHTML='<tr><th>الرأس</th><th>قبل الدوران</th><th>بعد الدوران</th></tr>'+sh.pts.map((p,k)=>`<tr><td>${L[k]}</td><td>${PT(p)}</td><td>${PT(im[k])}</td></tr>`).join('');
