@@ -726,8 +726,8 @@ renderEx('th1',[EXV('تحقّق من فهمك ب','٢٠٦',AX2('x'),T_QLK,P_QLK,
 renderEx('th2',[EXV('تحقّق من فهمك ج','٢٠٦',AX2('y'),T_QLK,P_QLK,['y'])]);
 const mk=(ax,n,pg,txt,nm,pt)=>EXV(n,pg,txt+AX2(ax),nm,pt,[ax]);
 const T_4=['س','ص','ع'],P_4=[[-2,2],[1,5],[3,1]],T_5=['ف','ق','هـ','و'],P_5=[[-4,3],[-2,5],[-1,3],[-4,0]];
-const HW1=[mk('x','تأكّد ١','٢٠٦','△ أ ب جـ: ',T_AB,P_AB),mk('x','تأكّد ٢','٢٠٦','△ د هـ و: ',T_DE,P_DE),mk('x','تدرّب ٤','٢٠٧','△ س ص ع: ',T_4,P_4),mk('x','تدرّب ٦','٢٠٧','△ أ ب جـ: ',T_6,P_6)];
-const HW2=[mk('y','تأكّد ١','٢٠٦','△ أ ب جـ: ',T_AB,P_AB),mk('y','تأكّد ٢','٢٠٦','△ د هـ و: ',T_DE,P_DE),mk('y','تدرّب ٥','٢٠٧','الشكل ف ق هـ و: ',T_5,P_5),mk('y','تدرّب ٧','٢٠٧','المربع ل م ن ك: ',T_7,P_7)];
+const HW1=[mk('x','تأكّد ١','٢٠٦','△ أ ب جـ: ',T_AB,P_AB),mk('x','تدرّب ٤','٢٠٧','△ س ص ع: ',T_4,P_4),mk('x','تدرّب ٦','٢٠٧','△ أ ب جـ: ',T_6,P_6)];
+const HW2=[mk('y','تأكّد ١','٢٠٦','△ أ ب جـ: ',T_AB,P_AB),mk('y','تدرّب ٥','٢٠٧','الشكل ف ق هـ و: ',T_5,P_5),mk('y','تدرّب ٧','٢٠٧','المربع ل م ن ك: ',T_7,P_7)];
 /* ===== مسائل التفكير العليا وتدريب على اختبار ===== */
 const svgT=tr=>{const s=12,o=60;let h=`<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#fff"/>`;
  for(let i=-5;i<=5;i++)h+=`<line x1="${o+i*s}" y1="0" x2="${o+i*s}" y2="120" stroke="#DDE7E4"/><line x1="0" y1="${o-i*s}" x2="120" y2="${o-i*s}" stroke="#DDE7E4"/>`;
@@ -790,8 +790,8 @@ function makeHW(P,HW,intro){
   try{localStorage.setItem(key,JSON.stringify(r))}catch(e){}show(r);q('[data-result]').scrollIntoView({behavior:'smooth'})});
  try{const r=JSON.parse(localStorage.getItem(key)||'null');if(r&&r.a&&r.a.length===HW.length)show(r)}catch(e){}
 }
-makeHW('1',HW1,'هي تأكّد ١ و٢ وتدرّب ٦ و٧. ارسمي ثم اكتبي إحداثيات رؤوس الصورة،');
-makeHW('2',HW2,'هي تأكّد ١ و٢ وتدرّب ٦ و٧. ارسمي ثم اكتبي إحداثيات رؤوس الصورة،');
+makeHW('1',HW1,'هي تأكّد ١ وتدرّب ٤ و٦. ارسمي ثم اكتبي إحداثيات رؤوس الصورة،');
+makeHW('2',HW2,'هي تأكّد ١ وتدرّب ٥ و٧. ارسمي ثم اكتبي إحداثيات رؤوس الصورة،');
 
 /* ===== تدرّبي أكثر: أسئلة عشوائية ===== */
 function initPads(){document.querySelectorAll('.dpad:not([data-ok])').forEach(h=>{h.dataset.ok=1;
