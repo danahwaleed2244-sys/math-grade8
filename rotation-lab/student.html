@@ -592,23 +592,24 @@ const rf=(p,ax)=>{const m=/^r(\d+)(?:@(-?\d+),(-?\d+))?$/.exec(ax);if(!m)return 
 const rotp=(p,a)=>rf(p,'r'+a);
 function rgBase(){let g='';for(let i=-GN;i<=GN;i++){g+=`<line x1="${gX(i)}" y1="0" x2="${gX(i)}" y2="400" stroke="#E4E0EF"/><line x1="0" y1="${gY(i)}" x2="400" y2="${gY(i)}" stroke="#E4E0EF"/>`}
  g+=`<line x1="0" y1="${GC}" x2="400" y2="${GC}" stroke="#27233A" stroke-width="2"/><line x1="${GC}" y1="0" x2="${GC}" y2="400" stroke="#27233A" stroke-width="2"/>`;
- for(let i=-GN;i<=GN;i++){if(!i)continue;g+=`<text x="${gX(i)}" y="${GC+16}" text-anchor="middle" font-size="11" fill="#625C78">${AR(i)}</text><text x="${GC-8}" y="${gY(i)+4}" text-anchor="end" font-size="11" fill="#625C78">${AR(i)}</text>`}
+ for(let i=-GN;i<=GN;i++){if(!i)continue;g+=`<text x="${gX(i)}" y="${GC+16}" text-anchor="middle" font-size="16" font-weight="700" fill="#625C78">${AR(i)}</text><text x="${GC-8}" y="${gY(i)+4}" text-anchor="end" font-size="16" font-weight="700" fill="#625C78">${AR(i)}</text>`}
  return g}
-const rgLab=(p,t,c)=>`<text x="${gX(p[0])+8}" y="${gY(p[1])-8}" font-size="15" font-weight="800" fill="${c}">${t}</text>`;
+const rgCen=pts=>[pts.reduce((s,p)=>s+p[0],0)/pts.length,pts.reduce((s,p)=>s+p[1],0)/pts.length];
+const rgLab=(p,t,c,pts)=>{const C=rgCen(pts);let dx=p[0]-C[0],dy=p[1]-C[1];const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;const x=gX(p[0])+dx*26,y=gY(p[1])-dy*26;const an=dx>0.3?'start':dx<-0.3?'end':'middle';return `<text x="${x}" y="${y+6}" text-anchor="${an}" font-size="19" font-weight="800" fill="${c}">${t}</text>`}
 const rgPoly=(pts,c,fill)=>`<polygon points="${pts.map(p=>gX(p[0])+','+gY(p[1])).join(' ')}" fill="${fill}" fill-opacity=".18" stroke="${c}" stroke-width="2.6"/>`;
 const rgDot=(p,c)=>`<circle cx="${gX(p[0])}" cy="${gY(p[1])}" r="5" fill="${c}"/>`;
 const rgSeg=(a,b,c)=>`<line x1="${gX(a[0])}" y1="${gY(a[1])}" x2="${gX(b[0])}" y2="${gY(b[1])}" stroke="${c}" stroke-width="2" stroke-dasharray="6 5"/>`;
-const rgSvg=inner=>`<svg class="gs" viewBox="0 0 400 400" role="img" style="max-width:360px;margin:0 auto">${rgBase()}${inner}</svg>`;
+const rgSvg=inner=>`<svg class="gs" viewBox="0 0 400 400" role="img" style="width:100%;max-width:560px;height:auto;margin:0 auto;display:block;background:#FAFCFF;border-radius:12px">${rgBase()}${inner}</svg>`;
 
 /* مثال خطوة بخطوة: كل خطوة ترسم جزءًا من الدوران */
 function rotExample(sid,fid,key,angle){
  const sh=SHAPES[key],L=sh.labels,L2=L.map(l=>l+'′'),im=sh.pts.map(p=>rotp(p,angle));
- const orig=rgPoly(sh.pts,PRI,PRI)+sh.pts.map((p,i)=>rgLab(p,L[i],PRI)).join('');
+ const orig=rgPoly(sh.pts,PRI,PRI)+sh.pts.map((p,i)=>rgLab(p,L[i],PRI,sh.pts)).join('');
  const st=[
   [`ارسمي ${sh.name} على المستوى الإحداثي.`,orig],
-  [`خذي الرأس ${L[0]} وصليه بنقطة الأصل بخط متقطع، ثم دوّريه بزاوية ${AR(angle)}° عكس عقارب الساعة، وضعي صورته على المسافة نفسها من نقطة الأصل.`,orig+rgSeg(sh.pts[0],[0,0],PRI)+rgSeg([0,0],im[0],GOLD)+rgDot(im[0],GOLD)+rgLab(im[0],L2[0],GOLD)],
-  ['كرّري الخطوة السابقة مع بقية الرؤوس.',orig+im.map((p,i)=>rgDot(p,GOLD)+rgLab(p,L2[i],GOLD)).join('')],
-  ['صلي صور الرؤوس بالترتيب لتكوين الصورة، ثم اكتبي إحداثياتها.',orig+rgPoly(im,GOLD,GOLD)+im.map((p,i)=>rgLab(p,L2[i],GOLD)).join('')]];
+  [`خذي الرأس ${L[0]} وصليه بنقطة الأصل بخط متقطع، ثم دوّريه بزاوية ${AR(angle)}° عكس عقارب الساعة، وضعي صورته على المسافة نفسها من نقطة الأصل.`,orig+rgSeg(sh.pts[0],[0,0],PRI)+rgSeg([0,0],im[0],GOLD)+rgDot(im[0],GOLD)+rgLab(im[0],L2[0],GOLD,im)],
+  ['كرّري الخطوة السابقة مع بقية الرؤوس.',orig+im.map((p,i)=>rgDot(p,GOLD)+rgLab(p,L2[i],GOLD,im)).join('')],
+  ['صلي صور الرؤوس بالترتيب لتكوين الصورة، ثم اكتبي إحداثياتها.',orig+rgPoly(im,GOLD,GOLD)+im.map((p,i)=>rgLab(p,L2[i],GOLD,im)).join('')]];
  const B=$(sid),F=$(fid);
  const tbl=`<table class="tb"><tr><th>الرأس</th><th>قبل الدوران</th><th>بعد الدوران</th></tr>${sh.pts.map((p,k)=>`<tr><td>${L[k]}</td><td>${PT(p)}</td><td>${PT(im[k])}</td></tr>`).join('')}</table><p class="rrule" style="margin-top:8px">قاعدة الدوران ${AR(angle)}°: ${RULE[angle]}</p>`;
  B.innerHTML=st.map((s,i)=>`<div class="st" hidden><span class="e">الخطوة ${AR(i+1)}</span><span class="w">${s[0]}</span></div>`).join('')+`<div class="row"><button type="button" class="main" data-n>الخطوة التالية</button><button type="button" data-a>أظهري الحل كاملًا</button></div><div hidden data-tbl>${tbl}</div>`;
@@ -786,7 +787,7 @@ function initPads(){document.querySelectorAll('.dpad:not([data-ok])').forEach(h=
 const LAB={sh:'quad',ang:90};
 function labDraw(){
  const sh=SHAPES[LAB.sh],L=sh.labels,im=sh.pts.map(p=>rotp(p,LAB.ang));
- $('labSvg').innerHTML=rgBase()+rgPoly(sh.pts,PRI,PRI)+sh.pts.map((p,i)=>rgLab(p,L[i],PRI)).join('')+rgPoly(im,GOLD,GOLD)+im.map((p,i)=>rgLab(p,L[i]+'′',GOLD)).join('');
+ $('labSvg').innerHTML=rgBase()+rgPoly(sh.pts,PRI,PRI)+sh.pts.map((p,i)=>rgLab(p,L[i],PRI,sh.pts)).join('')+rgPoly(im,GOLD,GOLD)+im.map((p,i)=>rgLab(p,L[i]+'′',GOLD,im)).join('');
  $('ruleBox').textContent='القاعدة: '+RULE[LAB.ang];
  $('pairTb').innerHTML='<tr><th>الرأس</th><th>قبل الدوران</th><th>بعد الدوران</th></tr>'+sh.pts.map((p,k)=>`<tr><td>${L[k]}</td><td>${PT(p)}</td><td>${PT(im[k])}</td></tr>`).join('');
  document.querySelectorAll('.shb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sh===LAB.sh));
