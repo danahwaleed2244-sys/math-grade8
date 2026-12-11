@@ -593,17 +593,30 @@ function gridFig(c){const U=c.U||28,P=22,x0=c.x0,x1=c.x1,y0=c.y0,y1=c.y1,W=(x1-x
  if(c.axes){
   if(x0<=0&&x1>=0)h+=`<line x1="${X(0)}" y1="${Y(y0)}" x2="${X(0)}" y2="${Y(y1)}" stroke="#444" stroke-width="1.6"/>`;
   if(y0<=0&&y1>=0)h+=`<line x1="${X(x0)}" y1="${Y(0)}" x2="${X(x1)}" y2="${Y(0)}" stroke="#444" stroke-width="1.6"/>`;
-  h+=`<text x="${W-6}" y="${Y(0)-6}" font-size="13" font-weight="700" fill="#444" text-anchor="end" font-family="Cairo,Tajawal,sans-serif">س</text><text x="${X(0)+8}" y="${P-4}" font-size="13" font-weight="700" fill="#444" font-family="Cairo,Tajawal,sans-serif">ص</text>`}
+  h+=`<text x="${X(x1)-4}" y="${Y(0)-6}" font-size="13" font-weight="700" fill="#444" text-anchor="end" font-family="Cairo,Tajawal,sans-serif">س</text><text x="${X(0)+8}" y="${P-4}" font-size="13" font-weight="700" fill="#444" font-family="Cairo,Tajawal,sans-serif">ص</text>`}
  const poly=(A,col,fill)=>`<polygon points="${A.map(a=>X(a[0])+','+Y(a[1])).join(' ')}" fill="${fill}" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/>`;
  const lab=(t,x,y,col)=>`<text x="${x}" y="${y}" font-size="14" font-weight="700" fill="${col}" text-anchor="middle" font-family="Cairo,Tajawal,sans-serif">${t}</text>`;
  const ctr=A=>{let x=0,y=0;A.forEach(q=>{x+=q[0];y+=q[1]});return[x/A.length,y/A.length]};
  const off=(A,q,s,col)=>{const [cx,cy]=ctr(A);const px=X(q[0]),py=Y(q[1]),dx=px-X(cx),dy=py-Y(cy),d=Math.hypot(dx,dy)||1;return lab(s,px+dx/d*18,py+dy/d*18+5,col)};
  const O=c.pts,I=c.img||[],nd=st.imgDots||0;
+ const segs=[],placed=[];
+ if(c.axes){if(x0<=0&&x1>=0)segs.push([X(0),Y(y0),X(0),Y(y1)]);if(y0<=0&&y1>=0)segs.push([X(x0),Y(0),X(x1),Y(0)])}
+ const addPoly=A=>A.forEach((q,i)=>{const r=A[(i+1)%A.length];segs.push([X(q[0]),Y(q[1]),X(r[0]),Y(r[1])])});
+ if(st.origPoly)addPoly(O);if(st.imgPoly)addPoly(I);
+ for(let i=0;i<Math.min(st.arrows||0,O.length);i++)segs.push([X(O[i][0]),Y(O[i][1]),X(I[i][0]),Y(I[i][1])]);
+ const dseg=(x,y,s)=>{const[x1,y1,x2,y2]=s,dx=x2-x1,dy=y2-y1,L=dx*dx+dy*dy;let k=L?((x-x1)*dx+(y-y1)*dy)/L:0;k=Math.max(0,Math.min(1,k));return Math.hypot(x-x1-k*dx,y-y1-k*dy)};
+ const cen=A=>[A.reduce((s,q)=>s+q[0],0)/A.length,A.reduce((s,q)=>s+q[1],0)/A.length];
+ const lbl2=(A,q,t,col)=>{const px=X(q[0]),py=Y(q[1]),c0=cen(A),cx=X(c0[0]),cy=Y(c0[1]);let bx=px,by=py,bs=-1e9;
+  for(let k=0;k<16;k++){const a=k*Math.PI/8,ux=Math.cos(a),uy=Math.sin(a),lx=px+ux*19,ly=py+uy*19;
+   let m=1e9;segs.forEach(s=>{m=Math.min(m,dseg(lx,ly,s))});
+   placed.forEach(pp=>{if(Math.hypot(lx-pp[0],ly-pp[1])<16)m-=20});
+   const sc=m+((ux*(px-cx)+uy*(py-cy))>0?4:0);if(sc>bs){bs=sc;bx=lx;by=ly}}
+  placed.push([bx,by]);return lab(t,bx,by+5,col)};
  if(st.origPoly)h+=poly(O,'#1D4E89','#1D4E8922');
  if(st.arrows)for(let i=0;i<Math.min(st.arrows,O.length);i++)h+=`<line x1="${X(O[i][0])}" y1="${Y(O[i][1])}" x2="${X(I[i][0])}" y2="${Y(I[i][1])}" stroke="#777" stroke-dasharray="4 3" stroke-width="1.6"/>`;
  if(st.imgPoly)h+=poly(I,'#D9731A','#D9731A22');
- O.forEach((p,i)=>{if(!st.hideOrig){h+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" fill="#1D4E89"/>`+(c.lbl===false?'':off(O,p,c.names[i],'#1D4E89'))}});
- I.forEach((p,i)=>{if(i<nd||st.imgPoly){h+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4.5" fill="#D9731A"/>`+off(I,p,pr(c.names[i]),'#D9731A')}});
+ O.forEach((p,i)=>{if(!st.hideOrig){h+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" fill="#1D4E89"/>`+(c.lbl===false?'':lbl2(O,p,c.names[i],'#1D4E89'))}});
+ I.forEach((p,i)=>{if(i<nd||st.imgPoly){h+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4.5" fill="#D9731A"/>`+lbl2(I,p,pr(c.names[i]),'#D9731A')}});
  return h+'</svg>'}
 
 /* ===== الأمثلة خطوة خطوة (مع الرسم لكل خطوة) ===== */
