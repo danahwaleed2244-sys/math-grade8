@@ -228,6 +228,7 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 h2[data-pg]::after{content:attr(data-pg);display:inline-block;margin-inline-start:10px;vertical-align:middle;font:700 14px 'Cairo',sans-serif;color:#7a5a2a;background:#FFF1D6;border:1px solid #E7C98B;border-radius:999px;padding:2px 12px}
 .exc .tag .pgb{font-weight:700;color:#7a5a2a;background:#FFF1D6;border-radius:999px;padding:1px 10px;margin-inline-start:6px}
 #fSign0b .ctl{margin-top:6px}
+.exc svg.axov{background:none!important;height:100%!important;border-radius:0!important}
 .bk{display:block;max-width:100%;height:auto;margin:6px auto;border-radius:8px}
 /* أشكال المختبرات */
 .axis{stroke:#E2574C;stroke-width:3;stroke-dasharray:10 7}
@@ -700,7 +701,7 @@ function addAxes(el,angles){
  if(!el||!angles.length)return;let host=el.querySelector('svg'),img=null,W=300,H=200,len=170,sw=2.5;
  if(!host){img=el.querySelector('img.bk');if(!img)return;W=+img.getAttribute('width');H=+img.getAttribute('height');len=W+H;sw=Math.max(1.5,W/60);
   const wr=document.createElement('div');wr.style.cssText='position:relative;width:'+W+'px;max-width:100%;margin:6px auto';img.replaceWith(wr);wr.appendChild(img);img.style.margin='0';
-  host=document.createElementNS('http://www.w3.org/2000/svg','svg');host.setAttribute('viewBox',`0 0 ${W} ${H}`);host.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';wr.appendChild(host)}
+  host=document.createElementNS('http://www.w3.org/2000/svg','svg');host.setAttribute('viewBox',`0 0 ${W} ${H}`);host.setAttribute('class','axov');host.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';wr.appendChild(host)}
  const cx=W/2,cy=H/2;
  const L=angles.map(d=>{const c=Math.cos(d*R),s=Math.sin(d*R);return `<line x1="${(cx-len*c).toFixed(1)}" y1="${(cy+len*s).toFixed(1)}" x2="${(cx+len*c).toFixed(1)}" y2="${(cy-len*s).toFixed(1)}" stroke="${AXC}" stroke-width="${sw}" stroke-dasharray="${(sw*2.8).toFixed(1)} ${(sw*2).toFixed(1)}"/>`}).join('');
  const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','axg');g.style.display='none';g.innerHTML=L;host.appendChild(g);
