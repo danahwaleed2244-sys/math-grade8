@@ -117,31 +117,6 @@ dialog::backdrop{background:rgba(20,30,60,.35)}
 #calc header{cursor:move;touch-action:none;user-select:none;background:var(--soft);border-radius:12px;padding:4px 4px 4px 10px}
 #calc header h3::after{content:'  · اسحبيها لأي مكان';font:500 13px 'Tajawal',sans-serif;color:var(--muted)}
 #calc .keys{gap:6px}#calc .keys button{min-height:46px;font-size:20px}
-/* المؤقت (صامت) */
-#tmr{position:fixed;margin:0;inset:auto;width:340px;max-width:92vw;z-index:30;border:2px solid #DCE7F3}
-#tmr .dlg{padding:12px;gap:8px;align-items:stretch}
-#tmr header{cursor:move;touch-action:none;user-select:none;background:var(--soft);border-radius:12px;padding:4px 4px 4px 10px}
-#tmr header h3::after{content:'  · اسحبيه لأي مكان';font:500 13px 'Tajawal',sans-serif;color:var(--muted)}
-#tmr:has(.tmw[data-s="end"]){border-color:#D9534F;background:#FFF3F2}
-.tmw{display:flex;flex-direction:column;align-items:center;gap:8px}
-.tmw .clock{position:relative;width:230px;height:230px;transition:transform .3s}
-.tmw svg{width:100%;height:100%;transform:rotate(-90deg)}
-.tmw .bg{fill:#F4F8FC;stroke:#E3ECF6;stroke-width:14}
-.tmw .rg{fill:none;stroke:#3A86C4;stroke-width:14;stroke-linecap:round;transition:stroke .6s,stroke-dashoffset .3s linear}
-.tmw .dg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800}
-.tmw .dg b{font-size:58px;line-height:1.1;font-variant-numeric:tabular-nums;direction:ltr;color:var(--ink)}
-.tmw .dg span{font-size:17px;color:var(--muted);margin-top:2px}
-.tmw[data-s="mid"] .rg{stroke:#E0A030}.tmw[data-s="mid"] .dg b{color:#B07A12}
-.tmw[data-s="low"] .rg,.tmw[data-s="end"] .rg{stroke:#D9534F}.tmw[data-s="low"] .dg b,.tmw[data-s="end"] .dg b,.tmw[data-s="low"] .dg span,.tmw[data-s="end"] .dg span{color:#C0392B}
-.tmw[data-s="low"] .clock{animation:tmPulse 1s ease-in-out infinite}
-.tmw[data-s="end"] .clock{animation:tmShake .5s ease-in-out infinite}
-@keyframes tmPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-@keyframes tmShake{0%,100%{transform:rotate(0)}20%{transform:rotate(-5deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(4deg)}}
-.tmw .row{justify-content:center;gap:6px;flex-wrap:nowrap;width:100%}.tmw .row button{min-width:0;flex:1;font-size:16px;padding:8px 6px;white-space:nowrap}
-.tmw.sm{flex-direction:row;justify-content:center;gap:16px;background:var(--soft);border-radius:14px;padding:8px 14px;margin:6px 0}
-.tmw.sm .clock{width:130px;height:130px;flex:none}.tmw.sm .dg b{font-size:32px}.tmw.sm .dg span{font-size:13px}
-.tmw.sm .ctl{display:flex;flex-direction:column;gap:6px;flex:1;max-width:300px}
-@media (prefers-reduced-motion:reduce){.tmw[data-s="low"] .clock,.tmw[data-s="end"] .clock{animation:none}}
 #calc .screen{min-height:70px}#calc .rs{font-size:28px}
 #chal,#join{max-width:min(96vw,920px)}
 .pinBig{font:800 clamp(40px,7vw,64px) 'Cairo',sans-serif;letter-spacing:.08em;color:var(--trans);direction:ltr;text-align:center;line-height:1}
@@ -228,6 +203,7 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 h2[data-pg]::after{content:attr(data-pg);display:inline-block;margin-inline-start:10px;vertical-align:middle;font:700 14px 'Cairo',sans-serif;color:#7a5a2a;background:#FFF1D6;border:1px solid #E7C98B;border-radius:999px;padding:2px 12px}
 .exc .tag .pgb{font-weight:700;color:#7a5a2a;background:#FFF1D6;border-radius:999px;padding:1px 10px;margin-inline-start:6px}
 #fSign0b .ctl{margin-top:6px}
+.bk{display:block;max-width:100%;height:auto;margin:6px auto;border-radius:8px}
 /* أشكال المختبرات */
 .axis{stroke:#E2574C;stroke-width:3;stroke-dasharray:10 7}
 .shp{fill:#C9D8E6;fill-opacity:.85;stroke:#3F6B8C;stroke-width:3;stroke-linejoin:round;cursor:grab}
@@ -396,17 +372,13 @@ h2[data-pg]::after{content:attr(data-pg);display:inline-block;margin-inline-star
 <div class="grp"><button type="button" data-sc="-1" aria-label="للأعلى">▲</button><button type="button" data-sc="1" aria-label="للأسفل">▼</button></div>
 <div class="grp"><button type="button" id="penClear">مسح الكل</button><button type="button" id="penClose" aria-label="إغلاق القلم">✕</button></div>
 </div>
-<div class="dock"><button type="button" id="openChal">تحدي الصف</button><button type="button" id="openJoin">انضمي للتحدي</button><button type="button" id="openPen">القلم</button><button type="button" id="openCalc">الحاسبة</button><button type="button" id="openTimer" class="tOnly">المؤقت</button><button type="button" id="openWheel">عجلة الأسماء</button><button type="button" id="openWB" aria-pressed="false">السبورة</button></div>
+<div class="dock"><button type="button" id="openChal">تحدي الصف</button><button type="button" id="openJoin">انضمي للتحدي</button><button type="button" id="openPen">القلم</button><button type="button" id="openCalc">الحاسبة</button><button type="button" id="openWheel">عجلة الأسماء</button><button type="button" id="openWB" aria-pressed="false">السبورة</button></div>
 <dialog id="hwResG" style="max-width:min(96vw,980px)"><div class="dlg">
 <header><h3 id="hwResTitleG">نتائج واجب الحصة الثانية</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
 <p class="idea" id="hwResInfoG" style="margin:0">جارٍ الاتصال…</p>
 <div id="hwResSumG"></div>
 <div class="scroll"><table id="hwResTabG" style="width:100%;border-collapse:collapse;font-size:15px"></table></div>
 <div class="row"><button type="button" id="hwResCopyG">نسخ النتائج</button><button type="button" id="hwResClearG">مسح القائمة من هذا الجهاز</button></div>
-</div></dialog>
-<dialog id="tmr"><div class="dlg">
-<header><h3>المؤقت</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
-<div id="tmFloat"></div>
 </div></dialog>
 <dialog id="calc"><div class="dlg">
 <header><h3>الحاسبة</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
@@ -444,13 +416,12 @@ h2[data-pg]::after{content:attr(data-pg);display:inline-block;margin-inline-star
 </div>
 <div id="chLive" hidden>
 <p class="idea" id="chProg"></p><div id="chFig" class="qfig"></div><p class="chQ" id="chQ"></p>
-<div id="tmChal"></div>
 <p class="note" id="chCount"></p>
 <div class="bars" id="chBars"></div>
 <h3 style="margin-top:6px">ترتيب وصول الإجابات</h3>
 <ol class="read" id="chOrder" style="list-style:none"></ol>
 <div class="chips2" id="chWho"></div>
-<div class="row"><button type="button" id="chShow">أظهري الإجابات</button><button type="button" id="chNames">أظهري الأسماء</button><button type="button" id="chBack">رجوع لاختيار البطاقة</button><button type="button" class="main" id="chReveal">أظهري الإجابة الصحيحة</button><button type="button" id="chNext">سؤال جديد</button><button type="button" class="main" id="chNextQ" hidden>السؤال التالي</button></div>
+<div class="row"><button type="button" id="chShow">أظهري الإجابات</button><button type="button" id="chNames">أظهري الأسماء</button><button type="button" class="main" id="chReveal">أظهري الإجابة الصحيحة</button><button type="button" id="chNext">سؤال جديد</button><button type="button" class="main" id="chNextQ" hidden>السؤال التالي</button></div>
 </div>
 <details id="chBoardBox"><summary>لوحة النقاط</summary><p class="idea" style="margin:4px 0">الإجابة الصحيحة ١٠ نقاط، والأسرع: الأولى +٥، والثانية +٣، والثالثة +٢.</p><ol class="read" id="chBoard"></ol><button type="button" id="chResetPts" style="margin-top:6px">تصفير النقاط</button></details>
 <div class="row" style="justify-content:space-between"><button type="button" id="chNewPin">رمز جديد</button></div>
@@ -696,12 +667,16 @@ function flagInit(id,F){
 /* أزرار المحاور للمعلمة فقط: تُظهر خطوطًا متقطعة تمر بالمركز، وتُخفى بالزر نفسه */
 const AXC='#C2185B';
 function addAxes(el,angles){
- if(!el||!angles.length)return;const svg=el.querySelector('svg');if(!svg)return;
- const L=angles.map(d=>{const c=Math.cos(d*R),s=Math.sin(d*R);return `<line x1="${(150-170*c).toFixed(1)}" y1="${(100+170*s).toFixed(1)}" x2="${(150+170*c).toFixed(1)}" y2="${(100-170*s).toFixed(1)}" stroke="${AXC}" stroke-width="2.5" stroke-dasharray="7 5"/>`}).join('');
- const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','axg');g.style.display='none';g.innerHTML=L;svg.appendChild(g);
+ if(!el||!angles.length)return;let host=el.querySelector('svg'),img=null,W=300,H=200,len=170,sw=2.5;
+ if(!host){img=el.querySelector('img.bk');if(!img)return;W=+img.getAttribute('width');H=+img.getAttribute('height');len=W+H;sw=Math.max(1.5,W/60);
+  const wr=document.createElement('div');wr.style.cssText='position:relative;width:'+W+'px;max-width:100%;margin:6px auto';img.replaceWith(wr);wr.appendChild(img);img.style.margin='0';
+  host=document.createElementNS('http://www.w3.org/2000/svg','svg');host.setAttribute('viewBox',`0 0 ${W} ${H}`);host.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';wr.appendChild(host)}
+ const cx=W/2,cy=H/2;
+ const L=angles.map(d=>{const c=Math.cos(d*R),s=Math.sin(d*R);return `<line x1="${(cx-len*c).toFixed(1)}" y1="${(cy+len*s).toFixed(1)}" x2="${(cx+len*c).toFixed(1)}" y2="${(cy-len*s).toFixed(1)}" stroke="${AXC}" stroke-width="${sw}" stroke-dasharray="${(sw*2.8).toFixed(1)} ${(sw*2).toFixed(1)}"/>`}).join('');
+ const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','axg');g.style.display='none';g.innerHTML=L;host.appendChild(g);
  const b=document.createElement('button');b.type='button';b.className='main tOnly axBtn';b.style.marginTop='6px';b.textContent='أظهري المحاور';
  b.addEventListener('click',()=>{const on=g.style.display==='none';g.style.display=on?'':'none';b.textContent=on?'أخفي المحاور':'أظهري المحاور'});
- svg.insertAdjacentElement('afterend',b);
+ (img?host.parentElement:host).insertAdjacentElement('afterend',b);
 }
 /* ===== محتوى الدرس (من الكتاب ص ١٩٩–٢٠٢) ===== */
 const V1=[['التماثل حول محور','يقال: إن الشكل متماثل حول محور إذا أمكن طيه فوق مستقيم، ونتج عن ذلك نصفان متطابقان.'],
@@ -772,23 +747,23 @@ renderEx('hot',[
 ]);
 
 /* ===== الواجبات (تُسلَّم مرة واحدة) ===== */
+const IM=(f,w,h,t)=>`<img class="bk" src="img/${f}.png" width="${w}" height="${h}" alt="${t}">`;
+const CNT=(s,a)=>({l:'عدد محاور التماثل (اكتبي ٠ إذا لا يوجد) =',a});
+const ROT=a=>[{l:'هل له تماثل دوراني حول نقطة؟',c:['نعم','لا'],a:a?0:1},{l:'أصغر زاوية دوران (اكتبي ٠ إذا لا يوجد) =',a:a}];
 const HW1=[
- {n:'تأكّد ١',pg:'٢٠١',q:'كم محور تماثل للطائرة الورقية؟',f:FIG.kite,ax:[90],p:[{l:'عدد المحاور =',a:1}],s:'محورها الرأسي فقط.'},
- {n:'تأكّد ٢',pg:'٢٠١',q:'كم محور تماثل للشكل الصليبي؟',f:FIG.plus,ax:[0,45,90,135],p:[{l:'عدد المحاور =',a:4}],s:'أفقي، ورأسي، وقطران.'},
- {n:'تأكّد ٣',pg:'٢٠١',q:'كم محور تماثل لمتوازي الأضلاع؟',f:FIG.para,p:[{l:'عدد المحاور =',a:0}],s:'لا يوجد محور تماثل.'},
- {n:'تأكّد ٤',pg:'٢٠١',q:'كم محور تماثل للخماسي المنتظم؟',f:FIG.pent,ax:[18,54,90,126,162],p:[{l:'عدد المحاور =',a:5}],s:'لكل رأس محور يمرّ به، ومنتصف الضلع المقابل له.'},
- {n:'تدرّب ٥',pg:'٢٠٢',q:'كم محور تماثل للسهم المفتوح؟',f:FIG.chev,ax:[0],p:[{l:'عدد المحاور =',a:1}],s:'محوره أفقي.'},
- {n:'تدرّب ٦',pg:'٢٠٢',q:'كم محور تماثل لشعار الحلقات الأولمبية؟',f:FIG.rings,ax:[90],p:[{l:'عدد المحاور =',a:1}],s:'محوره رأسي يمرّ بالحلقة الوسطى.'},
- {n:'تدرّب ٧',pg:'٢٠٢',q:'كم محور تماثل للنجمة الخماسية؟',f:FIG.star,ax:[18,54,90,126,162],p:[{l:'عدد المحاور =',a:5}],s:'خمسة محاور، كل منها يمرّ برأس ومنتصف الضلع المقابل.'}
+ {n:'تأكّد ١ (أ)',pg:'٢٠١',q:'صوّر: حددي ما إذا كان للشكل تماثل حول محور، وإذا كان كذلك فاذكري عدد محاور التماثل، وإلا فاكتبي ٠ (لا يوجد).',f:IM('bear',184,151,'الدب'),ax:[90],p:[CNT(0,1)],s:'للدب محور تماثل رأسي واحد.'},
+ {n:'تأكّد ٢ (أ)',pg:'٢٠١',q:'صوّر: حددي ما إذا كان للشكل تماثل حول محور، وإلا فاكتبي ٠ (لا يوجد).',f:IM('redstar',126,122,'النجمة'),p:[CNT(0,0)],s:'لا يوجد محور تماثل لهذا الشكل.'},
+ {n:'تدرّب ٤ (أ)',pg:'٢٠٢',q:'زجاج ملوّن: حددي ما إذا كان النمط متماثلًا حول محور، واذكري عدد محاور التماثل.',f:IM('q4',130,131,'نمط الزجاج الملون ٤'),ax:[0,90,45,135],p:[CNT(0,4)],s:'محوران أفقي ورأسي، وقطران: ٤ محاور.'},
+ {n:'تدرّب ٥ (أ)',pg:'٢٠٢',q:'زجاج ملوّن: حددي ما إذا كان النمط متماثلًا حول محور، واذكري عدد محاور التماثل.',f:IM('q5',132,131,'نمط الزجاج الملون ٥'),ax:[90],p:[CNT(0,1)],s:'محور تماثل رأسي واحد في منتصف القلب.'},
+ {n:'مهارات التفكير ١٣',pg:'٢٠٣',q:'تحدّ: بيّني ما إذا كانت الجملة صحيحة أو خاطئة: «إذا كان للشكل محور تماثل أفقي وآخر رأسي، فإن له تماثلًا دورانيًا حول نقطة».',p:[{c:['صحيحة','خاطئة'],a:0}],s:'صحيحة: الانعكاس حول المحورين معًا يعطي دورانًا بزاوية ١٨٠° حول نقطة تقاطعهما.'}
 ];
 const HW2=[
- {n:'تأكّد ١',pg:'٢٠١',q:'ما أصغر زاوية دوران للنجمة الخماسية؟',f:FIG.star,ax:[18,54,90,126,162],p:[{l:'زاوية الدوران =',a:72}],s:'٣٦٠ ÷ ٥ = ٧٢°.'},
- {n:'تأكّد ٢',pg:'٢٠١',q:'ما أصغر زاوية دوران للخماسي المنتظم؟',f:FIG.pent,ax:[18,54,90,126,162],p:[{l:'زاوية الدوران =',a:72}],s:'٣٦٠ ÷ ٥ = ٧٢°.'},
- {n:'تأكّد ٣',pg:'٢٠١',q:'ما أصغر زاوية دوران لمتوازي الأضلاع؟',f:FIG.para,p:[{l:'زاوية الدوران =',a:180}],s:'ينطبق على نفسه بعد دوران ١٨٠°.'},
- {n:'تأكّد ٤',pg:'٢٠١',q:'ما أصغر زاوية دوران للشكل الصليبي؟',f:FIG.plus,ax:[0,45,90,135],p:[{l:'زاوية الدوران =',a:90}],s:'٣٦٠ ÷ ٤ = ٩٠°.'},
- {n:'تدرّب ٥',pg:'٢٠٢',q:'ما أصغر زاوية دوران للإشارة (الدائرة بالخط الأبيض)؟',f:FIG.sign0,ax:[0,90],p:[{l:'زاوية الدوران =',a:180}],s:'ينطبق على نفسه بعد دوران ١٨٠°.'},
- {n:'تدرّب ٦',pg:'٢٠٢',q:'ما أصغر زاوية دوران للحرف H؟',f:LET('H'),ax:[0,90],p:[{l:'زاوية الدوران =',a:180}],s:'ينطبق على نفسه بعد دوران ١٨٠°.'},
- {n:'تدرّب ٧',pg:'٢٠٢',q:'ما أصغر زاوية دوران للحرف S؟',f:LET('S'),p:[{l:'زاوية الدوران =',a:180}],s:'ينطبق على نفسه بعد دوران ١٨٠°.'}
+ {n:'تأكّد ١ (ب)',pg:'٢٠١',q:'صوّر: حددي ما إذا كان للشكل تماثل دوراني حول نقطة، اكتبي نعم أو لا. وإذا كانت الإجابة نعم فاذكري زاوية الدوران.',f:IM('bear',184,151,'الدب'),p:ROT(0),s:'لا يوجد تماثل دوراني للدب.'},
+ {n:'تأكّد ٢ (ب)',pg:'٢٠١',q:'صوّر: حددي ما إذا كان للشكل تماثل دوراني حول نقطة، اكتبي نعم أو لا. وإذا كانت الإجابة نعم فاذكري زاوية الدوران.',f:IM('redstar',126,122,'النجمة'),p:ROT(72),s:'نعم، ينطبق على نفسه كل ٧٢° (٣٦٠ ÷ ٥).'},
+ {n:'تدرّب ٤ (ب)',pg:'٢٠٢',q:'زجاج ملوّن: حددي ما إذا كان للنمط تماثل دوراني حول نقطة، اكتبي نعم أو لا. وإذا كانت الإجابة نعم فاذكري أصغر زاوية دوران.',f:IM('q4',130,131,'نمط الزجاج الملون ٤'),ax:[0,90,45,135],p:ROT(90),s:'نعم، زوايا الدوران ٩٠° و١٨٠° و٢٧٠°.'},
+ {n:'تدرّب ٥ (ب)',pg:'٢٠٢',q:'زجاج ملوّن: حددي ما إذا كان للنمط تماثل دوراني حول نقطة، اكتبي نعم أو لا. وإذا كانت الإجابة نعم فاذكري أصغر زاوية دوران.',f:IM('q5',132,131,'نمط الزجاج الملون ٥'),p:ROT(0),s:'لا يوجد تماثل دوراني لهذا النمط.'},
+ {n:'تدرّب ١٢',pg:'٢٠٢',q:'حروف: أيُّ حروف كلمة (MATHEMATICS) يكرر نفسه بزاوية دوران قياسها ١٨٠°؟',f:FIG.letters,p:[{l:'M',c:['نعم','لا'],a:1},{l:'A',c:['نعم','لا'],a:1},{l:'T',c:['نعم','لا'],a:1},{l:'H',c:['نعم','لا'],a:0},{l:'E',c:['نعم','لا'],a:1},{l:'I',c:['نعم','لا'],a:0},{l:'C',c:['نعم','لا'],a:1},{l:'S',c:['نعم','لا'],a:0}],s:'الحروف H و I و S.'},
+ {n:'مهارات التفكير ١٤',pg:'٢٠٣',q:'تحدّ: بيّني ما إذا كانت الجملة صحيحة أو خاطئة: «إذا كان الشكل متماثلًا بالدوران حول نقطة فإن له محور تماثل».',p:[{c:['صحيحة','خاطئة'],a:1}],s:'خاطئة: متوازي الأضلاع له تماثل دوراني ولا يوجد له محور تماثل.'}
 ];
 
 /* ===== تحدي الصف: بنك الأسئلة والأشكال (من الكتاب) ===== */
@@ -893,7 +868,6 @@ const pub=(t,o)=>{if(NET.client)NET.client.publish(t,o==null?'':JSON.stringify(o
 /* teacher */
 const TC=Object.assign({pin:randPin(),g:'',s:'lobby',ty:'tf',opts:['صح','خطأ'],k:-1,text:'',f:'',set:'',idx:-1,rv:false,pts:{},done:[]},st('al_tc')||{});
 TC.show=false;TC.names=false;TC.pl={};TC.arr={};let tcOn=false;
-if(TC.s!=='lobby'){TC.s='lobby';TC.set='';TC.idx=-1;TC.f='';TC.rv=false}
 const saveTC=()=>st('al_tc',{pin:TC.pin,g:TC.g,s:TC.s,ty:TC.ty,opts:TC.opts,k:TC.k,text:TC.text,f:TC.f,set:TC.set,idx:TC.idx,rv:TC.rv,pts:TC.pts,done:TC.done,arr:TC.arr});
 const board=()=>Object.entries(TC.pts).sort((a,b)=>b[1]-a[1]);
 function drawEditor(){document.querySelectorAll('[data-ty]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ty===TC.ty));
@@ -921,7 +895,7 @@ function renderLive(){const now=Date.now(),act=Object.values(TC.pl).filter(p=>no
  const answered=new Set(ans.map(p=>p.n));$('chWho').innerHTML=[...names].sort((a,b)=>a.localeCompare(b,'ar')).map(n=>`<span class="${answered.has(n)?'ans':''}">${esc(n)}</span>`).join('');
  $('chShow').textContent=TC.show?'أخفي الإجابات':'أظهري الإجابات';$('chNames').textContent=TC.names?'أخفي الأسماء':'أظهري الأسماء'}
 function renderBoard(){const L=Object.entries(TC.pts).sort((a,b)=>b[1]-a[1]);$('chBoard').innerHTML=L.map(([n,v],i)=>`<li><b style="min-width:2em">${AR(i+1)}.</b> ${esc(n)} <span style="margin-inline-start:auto;font-weight:800">${AR(v)}</span></li>`).join('')||'<li class="idea">تظهر النقاط بعد إظهار الإجابة الصحيحة.</li>'}
-function chView(){const live=TC.s==='live',end=TC.s==='end';{const T=$('tmChal');if(T){T.hidden=end;if(live)$('chQ').after(T);else document.querySelector('.chHead').after(T)}}$('chEdit').hidden=live||end;$('chReady').hidden=live||end;$('chLive').hidden=!live;$('chEnd').hidden=!end;
+function chView(){const live=TC.s==='live',end=TC.s==='end';$('chEdit').hidden=live||end;$('chReady').hidden=live||end;$('chLive').hidden=!live;$('chEnd').hidden=!end;
  if(live){$('chQ').textContent=TC.text;$('chFig').innerHTML=TC.f&&QF[TC.f]||'';$('chProg').textContent=TC.set&&SETS[TC.set].length>1?`السؤال ${AR(TC.idx+1)} من ${AR(SETS[TC.set].length)}`:'';
   $('chNextQ').hidden=!TC.set;$('chNextQ').textContent=TC.set&&TC.idx+1>=SETS[TC.set].length?'إنهاء وعرض الترتيب':'السؤال التالي';$('chNext').hidden=!!TC.set;renderLive()}
  else if(end){$('chPodium').innerHTML=board().slice(0,40).map(([n,v],i)=>`<li><b style="min-width:3.5em">${i<3?ORD[i]:AR(i+1)}</b> ${esc(n)} <span style="margin-inline-start:auto;font-weight:800">${AR(v)} نقطة</span></li>`).join('')||'<li class="idea">لا توجد نقاط.</li>';renderBoard()}
@@ -931,7 +905,6 @@ document.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()
  TC.set=b.dataset.set;TC.idx=0;TC.pts={};TC.done=[];sendQ(SETS[TC.set][0])}));
 $('chNextQ').addEventListener('click',()=>{if(!TC.rv)$('chReveal').click();const L=SETS[TC.set];if(TC.idx+1>=L.length){TC.s='end';saveTC();pushHost();chView();return}TC.idx++;sendQ(L[TC.idx])});
 $('chAgain').addEventListener('click',()=>{TC.set='';TC.idx=-1;TC.s='lobby';TC.f='';saveTC();pushHost();chView()});
-$('chBack').addEventListener('click',()=>{TC.set='';TC.idx=-1;TC.s='lobby';TC.f='';saveTC();pushHost();chView()});
 $('openChal').addEventListener('click',()=>{$('chal').showModal();$('chErr').hidden=true;if(!tcOn){tcOn=true;tcSubscribe();NET.onUp.push(pushHost);netStart();if(NET.up)pushHost()}chView()});
 $('chSend').addEventListener('click',()=>{TC.text=$('chText').value.trim();const x=$('chErr');
  if(!TC.text||TC.opts.some(o=>!o.trim())||TC.k<0){x.hidden=false;x.textContent='اكتبي السؤال والخيارات، وحدّدي الإجابة الصحيحة.';return}
@@ -1109,8 +1082,8 @@ function makeHWg(P,HW,intro){
  try{const r=JSON.parse(localStorage.getItem(key)||'null');if(r&&r.a&&r.a.length===HW.length)show(r)}catch(e){}
 }
 
-makeHWg('1',HW1,'من تأكّد وتدرّب في الحصة الأولى. اكتبي عدد المحاور في كل شكل،');
-makeHWg('2',HW2,'من تأكّد وتدرّب في الحصة الثانية. اكتبي زاوية الدوران الصغرى في كل شكل،');
+makeHWg('1',HW1,'من تأكّد وتدرّب في الحصة الأولى. هذه أسئلة الكتاب نفسها (الصور من كتابكِ).');
+makeHWg('2',HW2,'من تأكّد وتدرّب في الحصة الثانية. هذه أسئلة الكتاب نفسها (الصور من كتابكِ).');
 HW1.forEach((e,i)=>{if(e.ax)addAxes(document.querySelectorAll('#hwSec1 .exc')[i],e.ax)});
 HW2.forEach((e,i)=>{if(e.ax)addAxes(document.querySelectorAll('#hwSec2 .exc')[i],e.ax)});
 
@@ -1220,39 +1193,6 @@ HW2.forEach((e,i)=>{if(e.ax)addAxes(document.querySelectorAll('#hwSec2 .exc')[i]
  W.querySelector('[data-a="side"]').addEventListener('click',e=>{if(W.classList.contains('free')){e.currentTarget.dataset.wasFree=1;W.classList.remove('free');W.style.left=W.style.top=W.style.width=W.style.height='';try{localStorage.removeItem(KP)}catch(e){}}},true)}
 
 }
-</script>
-<script>
-(function(){const C=553;
- function mkTimer(host,small){
-  host.innerHTML=`<div class="tmw${small?' sm':''}" data-s="ok"><div class="clock"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="bg" cx="100" cy="100" r="88"/><circle class="rg" cx="100" cy="100" r="88" stroke-dasharray="553" stroke-dashoffset="0"/></svg><div class="dg" aria-live="off"><b data-t>02:00</b><span data-l>جاهز</span></div></div>
-  <div class="ctl"><div class="row" data-pre><button type="button" data-m="2" aria-pressed="true">٢ دقيقة</button><button type="button" data-m="3" aria-pressed="false">٣ دقائق</button><button type="button" data-m="4" aria-pressed="false">٤ دقائق</button></div>
-  <div class="row"><button type="button" class="main" data-go>ابدئي</button><button type="button" data-rs>إعادة</button></div></div></div>`;
-  const R=host.firstElementChild,q=s=>R.querySelector(s);
-  let total=120e3,left=120e3,run=false,endAt=0,tick=null;
-  const st=()=>left<=0?'end':left<=Math.min(60e3,total*.25)?'low':left<=total*.5?'mid':'ok';
-  function draw(){const s=Math.max(0,Math.ceil(left/1000)),m=Math.floor(s/60),r=s%60,k=st();
-   q('[data-t]').textContent=String(m).padStart(2,'0')+':'+String(r).padStart(2,'0');
-   q('.rg').style.strokeDashoffset=String(left<=0?0:C*(1-left/total));
-   R.dataset.s=k;q('[data-l]').textContent=k==='end'?'انتهى الوقت ⏰':run?(k==='low'?'اقترب الوقت':'جارٍ العدّ'):(left<total?'متوقف':'جاهز');
-   q('[data-go]').textContent=run?'إيقاف':(left<total&&left>0?'متابعة':'ابدئي')}
-  const stop=()=>{run=false;clearInterval(tick);tick=null};
-  const loop=()=>{left=endAt-Date.now();if(left<=0){left=0;stop()}draw()};
-  q('[data-go]').addEventListener('click',()=>{if(run){left=endAt-Date.now();stop();draw();return}if(left<=0)left=total;endAt=Date.now()+left;run=true;tick=setInterval(loop,200);draw()});
-  q('[data-rs]').addEventListener('click',()=>{stop();left=total;draw()});
-  q('[data-pre]').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;stop();total=left=+b.dataset.m*60e3;q('[data-pre]').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
-  draw();return{reset(){stop();left=total;draw()}}}
- const g=id=>document.getElementById(id),D=g('tmr');
- mkTimer(g('tmFloat'),false);
- if(g('tmChal'))mkTimer(g('tmChal'),true);
- const place=(x,y)=>{const w=D.offsetWidth||340,h=D.offsetHeight||440;x=Math.min(Math.max(4,x),innerWidth-w-4);y=Math.min(Math.max(4,y),innerHeight-h-4);D.style.left=x+'px';D.style.top=y+'px'};
- g('openTimer').addEventListener('click',()=>{if(D.open){D.close();return}D.show();let p=null;try{p=JSON.parse(localStorage.getItem('elim-tmr-pos')||'null')}catch(e){}
-  if(p)place(p[0],p[1]);else place(innerWidth-D.offsetWidth-16,90)});
- {const hd=D.querySelector('header');let sx,sy,ox,oy,d=false;
-  hd.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;d=true;hd.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;ox=D.offsetLeft;oy=D.offsetTop});
-  hd.addEventListener('pointermove',e=>{if(d)place(ox+e.clientX-sx,oy+e.clientY-sy)});
-  const en=()=>{if(!d)return;d=false;try{localStorage.setItem('elim-tmr-pos',JSON.stringify([D.offsetLeft,D.offsetTop]))}catch(e){}};
-  hd.addEventListener('pointerup',en);hd.addEventListener('pointercancel',en);addEventListener('resize',()=>{if(D.open)place(D.offsetLeft,D.offsetTop)})}
-})();
 </script>
 </body>
 </html>
