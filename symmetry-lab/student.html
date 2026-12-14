@@ -228,6 +228,15 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 h2[data-pg]::after{content:attr(data-pg);display:inline-block;margin-inline-start:10px;vertical-align:middle;font:700 14px 'Cairo',sans-serif;color:#7a5a2a;background:#FFF1D6;border:1px solid #E7C98B;border-radius:999px;padding:2px 12px}
 .exc .tag .pgb{font-weight:700;color:#7a5a2a;background:#FFF1D6;border-radius:999px;padding:1px 10px;margin-inline-start:6px}
 #fSign0b .ctl{margin-top:6px}
+.tl{margin:8px 0;padding:8px;border:1.5px dashed #BFD3E6;border-radius:14px;background:#F7FAFE}
+.tl .ts{position:relative;margin:6px auto;background:#FAFCFF;border-radius:12px;overflow:hidden;border:1px solid #E3ECF6}
+.tl .tb,.tl .tr{position:absolute;inset:0}.tl .tf,.tl .ti{position:absolute;transform-origin:50% 50%}.tl .tf{clip-path:inset(50% 0 0 0)}
+.tl .tb>svg,.tl .tb>img,.tl .ti>svg,.tl .ti>img,.tl .tr>svg,.tl .tr>img{position:absolute;inset:0;width:100%;height:100%;display:block;background:none!important;border-radius:0!important;object-fit:contain}
+.tl .tx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;background:none!important}
+.tl .tc{display:flex;align-items:center;gap:10px;justify-content:center}.tl .tc input{flex:1;max-width:260px}
+.tl .tm{margin:6px 0 0;font-weight:800;text-align:center;min-height:1.6em}.tl .tn{margin:2px 0 0;text-align:center;color:var(--muted);font-weight:700}.tl .tn.warn{color:#B07A12}
+.tl .tsel{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.tl .tsel button{min-width:44px;font-weight:800}.tl .tsel [aria-pressed="true"]{background:#DCEBFB;border-color:#3A86C4}
+.exc.needTry .part,.exc.needTry .parts{opacity:.45}
 .exc svg.axov{background:none!important;height:100%!important;border-radius:0!important}
 .bk{display:block;max-width:100%;height:auto;margin:6px auto;border-radius:8px}
 /* أشكال المختبرات */
@@ -709,6 +718,64 @@ function addAxes(el,angles){
  b.addEventListener('click',()=>{const on=g.style.display==='none';g.style.display=on?'':'none';b.textContent=on?'أخفي المحاور':'أظهري المحاور'});
  (img?host.parentElement:host).insertAdjacentElement('afterend',b);
 }
+
+/* ===== مختبر التجربة داخل أسئلة تحقق/تأكد/تدرب: الطالبة تجرّب بنفسها ثم تجيب ===== */
+const IMG=f=>`<img src="img/${f}.png" alt="">`;
+function tryLab(card,sp){
+ if(!card||!sp)return;
+ const stu=document.body.classList.contains('stu'),SW=260,SH=Math.round(SW*sp.H/sp.W),D=Math.hypot(SW,SH),TOL=3;
+ const ax=sp.ax||[],rot=sp.rot||[];let fig=sp.fig,mode=sp.mode,a=mode==='ax'?90:0,t=0,busy=false;const found=new Set();let tried=false;
+ const sel=sp.sel;const selRot=ch=>(sp.selRot||{})[ch]||[];let curRot=rot;
+ const w=document.createElement('div');w.className='tl';
+ w.innerHTML=`${sel?`<div class="tsel">${sel.map((ch,i)=>`<button type="button" data-ch="${ch}" aria-pressed="${i===0}">${ch}</button>`).join('')}</div>`:''}
+ <div class="ts" style="width:${SW}px;height:${SH}px">
+  <div class="tb"></div>
+  ${mode==='ax'?`<div class="tf" style="left:${SW/2-D/2}px;top:${SH/2-D/2}px;width:${D}px;height:${D}px"><div class="ti" style="left:${D/2-SW/2}px;top:${D/2-SH/2}px;width:${SW}px;height:${SH}px"></div></div>
+  <svg class="tx" viewBox="0 0 ${SW} ${SH}"><g class="kn" style="display:none"></g><line class="al" stroke="#C2185B" stroke-width="2.5" stroke-dasharray="7 5"/><circle cx="${SW/2}" cy="${SH/2}" r="3.5" fill="#C2185B"/></svg>`
+  :`<div class="tr"></div><svg class="tx" viewBox="0 0 ${SW} ${SH}"><circle cx="${SW/2}" cy="${SH/2}" r="4" fill="#222"/></svg>`}
+ </div>
+ <div class="tc"><label>${mode==='ax'?'اتجاه المحور':'زاوية الدوران'} <output>٠°</output></label><input type="range" min="0" max="${mode==='ax'?179:360}" step="1" value="${a}" aria-label="${mode==='ax'?'اتجاه المحور':'زاوية الدوران'}"></div>
+ <div class="row tp" style="flex-wrap:wrap;gap:6px;justify-content:center">${mode==='ax'?`<button type="button" data-a="0">أفقي</button><button type="button" data-a="90">رأسي</button><button type="button" data-a="45">مائل ٤٥°</button><button type="button" data-a="135">مائل ١٣٥°</button><button type="button" class="main" data-fold>اطوي الشكل</button><button type="button" data-un>أعيدي</button>${stu?'':'<button type="button" class="main tOnly" data-show>أظهري المحاور</button>'}`:`${(sp.pre||[90,180]).map(p=>`<button type="button" data-a="${p}">${AR(p)}°</button>`).join('')}<button type="button" data-a="0">رجوع إلى ٠°</button>`}</div>
+ <p class="tm" aria-live="polite">${mode==='ax'?'حرّكي المؤشر لتغيّري اتجاه المحور، ثم اطوي الشكل وانظري هل ينطبق النصفان.':'حرّكي المؤشر لتدوّري الشكل، ثم انظري هل ينطبق على الأصل (الأصل بلون باهت).'}</p>
+ <p class="tn"></p>`;
+ const q=s=>w.querySelector(s);
+ const B=q('.tb'),TF=q('.ti'),TR=q('.tr'),R=q('input[type=range]'),O=q('output'),M=q('.tm'),N=q('.tn'),L=q('.al');
+ const put=()=>{B.innerHTML=fig;if(TF)TF.innerHTML=fig;if(TR)TR.innerHTML=fig;if(mode==='rot')B.style.opacity='.3'};
+ const near=(x,list)=>list.find(v=>{const d=Math.abs(((x-v)%(mode==='ax'?180:360)+(mode==='ax'?180:360))%(mode==='ax'?180:360));return Math.min(d,(mode==='ax'?180:360)-d)<=TOL});
+ const unlock=()=>{if(tried)return;tried=true;card.querySelectorAll('[data-lk]').forEach(x=>{x.inert=false;x.removeAttribute('data-lk')});card.classList.remove('needTry')};
+ const count=()=>{N.textContent=mode==='ax'?`عدد محاور التماثل التي اكتشفتِها حتى الآن: ${AR(found.size)}`:`عدد زوايا الدوران التي اكتشفتِها حتى الآن: ${AR(found.size)}`};
+ function draw(){
+  O.textContent=AR(Math.round(a))+'°';R.value=a;
+  if(mode==='ax'){const r=a*Math.PI/180,cx=SW/2,cy=SH/2;L.setAttribute('x1',cx-D*Math.cos(r));L.setAttribute('y1',cy+D*Math.sin(r));L.setAttribute('x2',cx+D*Math.cos(r));L.setAttribute('y2',cy-D*Math.sin(r));
+   const tf=q('.tf');tf.style.transform=`rotate(${-a}deg) scaleY(${Math.cos(t*Math.PI/180)})`;q('.ti').style.transform=`rotate(${a}deg)`;tf.style.visibility=t>0?'visible':'hidden'}
+  else TR.style.transform=`rotate(${a}deg)`}
+ function judge(){
+  if(mode==='ax'){const m=near(a,curAx());const k=m!==undefined?Math.round(m)%180:null;
+   if(m!==undefined){M.textContent='✓ انطبق النصفان: هذا محور تماثل.';M.style.color='var(--ok)';found.add(k)}
+   else{M.textContent='✗ لا ينطبق النصفان: هذا ليس محور تماثل.';M.style.color='var(--bad)'}}
+  else{const aa=((Math.round(a)%360)+360)%360;
+   if(aa===0||aa===360){M.textContent='هذا الوضع الأصلي.';M.style.color='var(--ink)'}
+   else{const m=near(aa,curRot);if(m!==undefined){M.textContent='✓ انطبق الشكل على الأصل بعد دوران '+AR(Math.round(a))+'°.';M.style.color='var(--ok)';found.add(Math.round(m))}
+    else{M.textContent='✗ لا ينطبق على الأصل بعد دوران '+AR(Math.round(a))+'°.';M.style.color='var(--bad)'}}}
+  count();unlock()}
+ const curAx=()=>sel?selRot(w.dataset.cur):ax;
+ if(sel){curRot=selRot(sel[0]);w.dataset.cur=sel[0];fig=sp.figOf(sel[0])}
+ put();draw();count();
+ R.addEventListener('input',()=>{a=+R.value;t=0;draw();if(mode==='ax')M.textContent='اطوي الشكل لتري هل ينطبق النصفان.'});
+ R.addEventListener('change',()=>{if(mode==='rot')judge()});
+ w.addEventListener('click',e=>{
+  const ch=e.target.closest('button[data-ch]');if(ch){w.querySelectorAll('button[data-ch]').forEach(b=>b.setAttribute('aria-pressed',b===ch));w.dataset.cur=ch.dataset.ch;curRot=selRot(ch.dataset.ch);fig=sp.figOf(ch.dataset.ch);found.clear();a=0;t=0;put();draw();count();M.textContent='دوّري الحرف وانظري هل ينطبق على الأصل.';M.style.color='var(--ink)';return}
+  const pb=e.target.closest('[data-a]');if(pb&&!busy){const to=+pb.dataset.a;t=0;
+   if(mode==='ax'){a=to;draw();M.textContent='اطوي الشكل لتري هل ينطبق النصفان.';M.style.color='var(--ink)'}
+   else{busy=true;ANIM(a,to,Math.max(400,Math.abs(to-a)*7),v=>{a=v},()=>{a=to;busy=false;draw();judge()},draw)}return}
+  if(e.target.closest('[data-fold]')&&!busy){busy=true;t=0;ANIM(0,180,1100,v=>{t=v},()=>{t=180;busy=false;draw();judge()},draw);return}
+  if(e.target.closest('[data-un]')){t=0;draw();M.textContent='اختاري اتجاهًا آخر ثم اطوي الشكل.';M.style.color='var(--ink)';return}
+  if(e.target.closest('[data-show]')){const g=q('.kn'),on=g.style.display==='none';if(on){const r0=curAx();g.innerHTML=r0.map(d=>{const r=d*Math.PI/180;return `<line x1="${SW/2-D*Math.cos(r)}" y1="${SH/2+D*Math.sin(r)}" x2="${SW/2+D*Math.cos(r)}" y2="${SH/2-D*Math.sin(r)}" stroke="#2E7D32" stroke-width="2.5"/>`}).join('')}g.style.display=on?'':'none';e.target.closest('[data-show]').textContent=on?'أخفي المحاور':'أظهري المحاور'}
+ });
+ const anchor=card.querySelector('.parts')||card.querySelector('.part');anchor.parentNode.insertBefore(w,anchor);
+ if(stu){const lk=card.querySelectorAll('.parts,.part,[data-act="chk"]');lk.forEach(x=>{if(x.closest('[data-lk]'))return;x.setAttribute('data-lk','');x.inert=true});card.classList.add('needTry');
+  const hint=document.createElement('p');hint.className='tn warn';hint.textContent='جرّبي الشكل أولًا ثم أجيبي.';w.appendChild(hint);w.addEventListener('click',()=>hint.remove(),{once:true})}
+}
 /* ===== محتوى الدرس (من الكتاب ص ١٩٩–٢٠٢) ===== */
 const V1=[['التماثل حول محور','يقال: إن الشكل متماثل حول محور إذا أمكن طيه فوق مستقيم، ونتج عن ذلك نصفان متطابقان.'],
 ['محور التماثل','خط الطي في هذه الحالة.']];
@@ -763,12 +830,12 @@ flagInit('yem',FLAGP.yem);flagInit('egy',FLAGP.egy);flagInit('alg',FLAGP.alg);
 
 /* تحقّق من فهمك: التماثل الدوراني */
 renderEx('th2',[
- {n:'و',pg:'٢٠٠',f:FIG.star,p:[{l:'هل له تماثل دوراني؟',c:['نعم','لا'],a:0},{l:'زاوية الدوران الصغرى =',a:72}],s:'نعم، ينطبق على نفسه كل ٧٢°، فزواياه: ٧٢° و١٤٤° و٢١٦° و٢٨٨°.'},
- {n:'هـ',pg:'٢٠٠',f:FIG.rings,p:[{l:'هل له تماثل دوراني؟',c:['نعم','لا'],a:1}],s:'لا؛ لا ينطبق الشكل على نفسه بأي دوران أقل من ٣٦٠°.'}
+ {n:'و',pg:'٢٠٠',f:'',p:[{l:'هل له تماثل دوراني؟',c:['نعم','لا'],a:0},{l:'زاوية الدوران الصغرى =',a:72}],s:'نعم، ينطبق على نفسه كل ٧٢°، فزواياه: ٧٢° و١٤٤° و٢١٦° و٢٨٨°.'},
+ {n:'هـ',pg:'٢٠٠',f:'',p:[{l:'هل له تماثل دوراني؟',c:['نعم','لا'],a:1}],s:'لا؛ لا ينطبق الشكل على نفسه بأي دوران أقل من ٣٦٠°.'}
 ]);
 
 /* أزرار المحاور في التحقق */
-{const T2=document.querySelectorAll('#th2 .exc');addAxes(T2[0],[18,54,90,126,162]);addAxes(T2[1],[90]);}
+{const T2=document.querySelectorAll('#th2 .exc');tryLab(T2[0],{fig:FIG.star,W:300,H:200,mode:'rot',rot:[72,144,216,288],pre:[72,90,144,180]});tryLab(T2[1],{fig:FIG.rings,W:300,H:200,mode:'rot',rot:[],pre:[90,180]});}
 addAxes($('fPentAct'),[18,54,90,126,162]);addAxes($('fChev'),[0]);addAxes($('fKite'),[90]);addAxes($('fPlus'),[0,45,90,135]);
 
 /* تدرّب وحل المسائل: حروف (من الكتاب) وفقرة الأشكال الرباعية */
@@ -781,18 +848,18 @@ const IM=(f,w,h,t)=>`<img class="bk" src="img/${f}.png" width="${w}" height="${h
 const CNT=(s,a)=>({l:'عدد محاور التماثل (اكتبي ٠ إذا لا يوجد) =',a});
 const ROT=a=>[{l:'هل له تماثل دوراني حول نقطة؟',c:['نعم','لا'],a:a?0:1},{l:'أصغر زاوية دوران (اكتبي ٠ إذا لا يوجد) =',a:a}];
 const HW1=[
- {n:'تأكّد ١ (أ)',pg:'٢٠١',q:'صوّر: حددي ما إذا كان للشكل تماثل حول محور، وإذا كان كذلك فاذكري عدد محاور التماثل، وإلا فاكتبي ٠ (لا يوجد).',f:IM('bear',184,151,'الدب'),ax:[90],p:[CNT(0,1)],s:'للدب محور تماثل رأسي واحد.'},
- {n:'تأكّد ٢ (أ)',pg:'٢٠١',q:'صوّر: حددي ما إذا كان للشكل تماثل حول محور، وإلا فاكتبي ٠ (لا يوجد).',f:IM('redstar',126,122,'النجمة'),p:[CNT(0,0)],s:'لا يوجد محور تماثل لهذا الشكل.'},
- {n:'تدرّب ٤ (أ)',pg:'٢٠٢',q:'زجاج ملوّن: حددي ما إذا كان النمط متماثلًا حول محور، واذكري عدد محاور التماثل.',f:IM('q4',130,131,'نمط الزجاج الملون ٤'),ax:[0,90,45,135],p:[CNT(0,4)],s:'محوران أفقي ورأسي، وقطران: ٤ محاور.'},
- {n:'تدرّب ٥ (أ)',pg:'٢٠٢',q:'زجاج ملوّن: حددي ما إذا كان النمط متماثلًا حول محور، واذكري عدد محاور التماثل.',f:IM('q5',132,131,'نمط الزجاج الملون ٥'),ax:[90],p:[CNT(0,1)],s:'محور تماثل رأسي واحد في منتصف القلب.'},
+ {n:'تأكّد ١ (أ)',pg:'٢٠١',q:'صوّر: حددي ما إذا كان للشكل تماثل حول محور، وإذا كان كذلك فاذكري عدد محاور التماثل، وإلا فاكتبي ٠ (لا يوجد).',lab:{fig:IMG('bear'),W:184,H:151,mode:'ax',ax:[90]},p:[CNT(0,1)],s:'للدب محور تماثل رأسي واحد.'},
+ {n:'تأكّد ٢ (أ)',pg:'٢٠١',q:'صوّر: حددي ما إذا كان للشكل تماثل حول محور، وإلا فاكتبي ٠ (لا يوجد).',lab:{fig:IMG('redstar'),W:126,H:122,mode:'ax',ax:[]},p:[CNT(0,0)],s:'لا يوجد محور تماثل لهذا الشكل.'},
+ {n:'تدرّب ٤ (أ)',pg:'٢٠٢',q:'زجاج ملوّن: حددي ما إذا كان النمط متماثلًا حول محور، واذكري عدد محاور التماثل.',lab:{fig:IMG('q4'),W:130,H:131,mode:'ax',ax:[0,90,45,135]},p:[CNT(0,4)],s:'محوران أفقي ورأسي، وقطران: ٤ محاور.'},
+ {n:'تدرّب ٥ (أ)',pg:'٢٠٢',q:'زجاج ملوّن: حددي ما إذا كان النمط متماثلًا حول محور، واذكري عدد محاور التماثل.',lab:{fig:IMG('q5'),W:132,H:131,mode:'ax',ax:[90]},p:[CNT(0,1)],s:'محور تماثل رأسي واحد في منتصف القلب.'},
  {n:'مهارات التفكير ١٣',pg:'٢٠٣',q:'تحدّ: بيّني ما إذا كانت الجملة صحيحة أو خاطئة: «إذا كان للشكل محور تماثل أفقي وآخر رأسي، فإن له تماثلًا دورانيًا حول نقطة».',p:[{c:['صحيحة','خاطئة'],a:0}],s:'صحيحة: الانعكاس حول المحورين معًا يعطي دورانًا بزاوية ١٨٠° حول نقطة تقاطعهما.'}
 ];
 const HW2=[
- {n:'تأكّد ١ (ب)',pg:'٢٠١',q:'صوّر: حددي ما إذا كان للشكل تماثل دوراني حول نقطة، اكتبي نعم أو لا. وإذا كانت الإجابة نعم فاذكري زاوية الدوران.',f:IM('bear',184,151,'الدب'),p:ROT(0),s:'لا يوجد تماثل دوراني للدب.'},
- {n:'تأكّد ٢ (ب)',pg:'٢٠١',q:'صوّر: حددي ما إذا كان للشكل تماثل دوراني حول نقطة، اكتبي نعم أو لا. وإذا كانت الإجابة نعم فاذكري زاوية الدوران.',f:IM('redstar',126,122,'النجمة'),p:ROT(72),s:'نعم، ينطبق على نفسه كل ٧٢° (٣٦٠ ÷ ٥).'},
- {n:'تدرّب ٤ (ب)',pg:'٢٠٢',q:'زجاج ملوّن: حددي ما إذا كان للنمط تماثل دوراني حول نقطة، اكتبي نعم أو لا. وإذا كانت الإجابة نعم فاذكري أصغر زاوية دوران.',f:IM('q4',130,131,'نمط الزجاج الملون ٤'),ax:[0,90,45,135],p:ROT(90),s:'نعم، زوايا الدوران ٩٠° و١٨٠° و٢٧٠°.'},
- {n:'تدرّب ٥ (ب)',pg:'٢٠٢',q:'زجاج ملوّن: حددي ما إذا كان للنمط تماثل دوراني حول نقطة، اكتبي نعم أو لا. وإذا كانت الإجابة نعم فاذكري أصغر زاوية دوران.',f:IM('q5',132,131,'نمط الزجاج الملون ٥'),p:ROT(0),s:'لا يوجد تماثل دوراني لهذا النمط.'},
- {n:'تدرّب ١٢',pg:'٢٠٢',q:'حروف: أيُّ حروف كلمة (MATHEMATICS) يكرر نفسه بزاوية دوران قياسها ١٨٠°؟',f:FIG.letters,p:[{l:'M',c:['نعم','لا'],a:1},{l:'A',c:['نعم','لا'],a:1},{l:'T',c:['نعم','لا'],a:1},{l:'H',c:['نعم','لا'],a:0},{l:'E',c:['نعم','لا'],a:1},{l:'I',c:['نعم','لا'],a:0},{l:'C',c:['نعم','لا'],a:1},{l:'S',c:['نعم','لا'],a:0}],s:'الحروف H و I و S.'},
+ {n:'تأكّد ١ (ب)',pg:'٢٠١',q:'صوّر: حددي ما إذا كان للشكل تماثل دوراني حول نقطة، اكتبي نعم أو لا. وإذا كانت الإجابة نعم فاذكري زاوية الدوران.',lab:{fig:IMG('bear'),W:184,H:151,mode:'rot',rot:[],pre:[90,180]},p:ROT(0),s:'لا يوجد تماثل دوراني للدب.'},
+ {n:'تأكّد ٢ (ب)',pg:'٢٠١',q:'صوّر: حددي ما إذا كان للشكل تماثل دوراني حول نقطة، اكتبي نعم أو لا. وإذا كانت الإجابة نعم فاذكري زاوية الدوران.',lab:{fig:IMG('redstar'),W:126,H:122,mode:'rot',rot:[72,144,216,288],pre:[72,90,144,180]},p:ROT(72),s:'نعم، ينطبق على نفسه كل ٧٢° (٣٦٠ ÷ ٥).'},
+ {n:'تدرّب ٤ (ب)',pg:'٢٠٢',q:'زجاج ملوّن: حددي ما إذا كان للنمط تماثل دوراني حول نقطة، اكتبي نعم أو لا. وإذا كانت الإجابة نعم فاذكري أصغر زاوية دوران.',lab:{fig:IMG('q4'),W:130,H:131,mode:'rot',rot:[90,180,270],pre:[90,180,270]},p:ROT(90),s:'نعم، زوايا الدوران ٩٠° و١٨٠° و٢٧٠°.'},
+ {n:'تدرّب ٥ (ب)',pg:'٢٠٢',q:'زجاج ملوّن: حددي ما إذا كان للنمط تماثل دوراني حول نقطة، اكتبي نعم أو لا. وإذا كانت الإجابة نعم فاذكري أصغر زاوية دوران.',lab:{fig:IMG('q5'),W:132,H:131,mode:'rot',rot:[],pre:[90,180]},p:ROT(0),s:'لا يوجد تماثل دوراني لهذا النمط.'},
+ {n:'تدرّب ١٢',pg:'٢٠٢',q:'حروف: أيُّ حروف كلمة (MATHEMATICS) يكرر نفسه بزاوية دوران قياسها ١٨٠°؟',lab:{W:300,H:200,mode:'rot',sel:[...'MATHEICS'],selRot:{H:[180],I:[180],S:[180]},figOf:ch=>LET(ch),pre:[90,180]},p:[{l:'M',c:['نعم','لا'],a:1},{l:'A',c:['نعم','لا'],a:1},{l:'T',c:['نعم','لا'],a:1},{l:'H',c:['نعم','لا'],a:0},{l:'E',c:['نعم','لا'],a:1},{l:'I',c:['نعم','لا'],a:0},{l:'C',c:['نعم','لا'],a:1},{l:'S',c:['نعم','لا'],a:0}],s:'الحروف H و I و S.'},
  {n:'مهارات التفكير ١٤',pg:'٢٠٣',q:'تحدّ: بيّني ما إذا كانت الجملة صحيحة أو خاطئة: «إذا كان الشكل متماثلًا بالدوران حول نقطة فإن له محور تماثل».',p:[{c:['صحيحة','خاطئة'],a:1}],s:'خاطئة: متوازي الأضلاع له تماثل دوراني ولا يوجد له محور تماثل.'}
 ];
 
@@ -1116,8 +1183,8 @@ function makeHWg(P,HW,intro){
 
 makeHWg('1',HW1,'من تأكّد وتدرّب في الحصة الأولى. هذه أسئلة الكتاب نفسها (الصور من كتابكِ).');
 makeHWg('2',HW2,'من تأكّد وتدرّب في الحصة الثانية. هذه أسئلة الكتاب نفسها (الصور من كتابكِ).');
-HW1.forEach((e,i)=>{if(e.ax)addAxes(document.querySelectorAll('#hwSec1 .exc')[i],e.ax)});
-HW2.forEach((e,i)=>{if(e.ax)addAxes(document.querySelectorAll('#hwSec2 .exc')[i],e.ax)});
+HW1.forEach((e,i)=>{if(e.lab)tryLab(document.querySelectorAll('#hwSec1 .exc')[i],e.lab)});
+HW2.forEach((e,i)=>{if(e.lab)tryLab(document.querySelectorAll('#hwSec2 .exc')[i],e.lab)});
 
 /* ===== إرسال نتائج الواجب للمعلمة ===== */
 {let sid=null;try{sid=localStorage.getItem('sym-hwg-id')||null;if(!sid){sid=Math.random().toString(36).slice(2,12);localStorage.setItem('sym-hwg-id',sid)}}catch(e){sid=Math.random().toString(36).slice(2,12)}
