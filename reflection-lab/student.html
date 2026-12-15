@@ -357,6 +357,12 @@ button[aria-pressed=true]{background:#D3ECE7}
 <p style="margin-top:8px">الانعكاس أحد أنواع <span class="hl">التحويلات الهندسية</span>، والتحويل الهندسي عملية نقل شكل إلى آخر. و<span class="hl">الصورة</span> في الرياضيات هي حالة الشكل بعد إجراء التحويل عليه. تُكتب صورة الحرف أ أعلى الشكل هكذا: <b>أَ</b>، وتُقرأ «أ شرطة».</p></div>
 </div></section>
 
+<section class="band" id="mirSec"><div class="wrap">
+<p class="kicker">صفحة ٢٠٤</p><h2>المرآة وكيف ينعكس الشكل</h2>
+<p class="idea">المرآة هي محور الانعكاس. اسحبي المؤشر لترين الشكل وهو ينطوي فوق المرآة، أو اضغطي «اقلبي الشكل».</p>
+<div class="box" id="mirBox"></div>
+</div></section>
+
 <section class="band"><div class="wrap">
 <p class="kicker">صفحة ٢٠٤</p><h2>مثال ١: رسم انعكاس حول محور</h2>
 <div class="box"><p class="q">انسخي △ م ك ل على ورقة الرسم البياني، ثم ارسمي صورته بالانعكاس حول المحور المبيّن.</p><div class="exbox"><div class="steps" id="s1"></div><div id="f1"></div></div></div>
@@ -383,7 +389,7 @@ button[aria-pressed=true]{background:#D3ECE7}
   <div class="rctl"><span class="lbl">محور الانعكاس:</span><button type="button" class="axb on" data-ax="x">محور السينات</button><button type="button" class="axb" data-ax="y">محور الصادات</button></div>
   <div class="rctl"><span class="lbl">الشكل:</span><button type="button" class="shb" data-sh="point">نقطة</button><button type="button" class="shb" data-sh="seg">قطعة مستقيمة</button><button type="button" class="shb" data-sh="angle">زاوية</button><button type="button" class="shb on" data-sh="tri">مثلث</button><button type="button" class="shb" data-sh="quad">رباعي</button></div>
   <div class="rctl"><span class="lbl">من الكتاب:</span><select id="presetSel" aria-label="نماذج من الكتاب"></select></div>
-  <div class="rctl"><label class="sw"><input type="checkbox" id="swMir" checked> إظهار المرآة</label><label class="sw"><input type="checkbox" id="swDist" checked> إظهار الأبعاد عن المحور</label><label class="sw" style="display:none"><input type="checkbox" id="swProps"> إظهار الأطوال والزوايا على الرسم</label><label class="sw"><input type="checkbox" id="swPred"> وضع التوقّع (أكتب الصورة بنفسي)</label></div>
+  <div class="rctl"><label class="sw"><input type="checkbox" id="swDist" checked> إظهار الأبعاد عن المحور</label><label class="sw" style="display:none"><input type="checkbox" id="swProps"> إظهار الأطوال والزوايا على الرسم</label><label class="sw"><input type="checkbox" id="swPred"> وضع التوقّع (أكتب الصورة بنفسي)</label></div>
   <div class="rrule" id="ruleBox"></div>
   <table class="tb" id="pairTb" style="margin-top:8px"></table>
   <div class="rctl"><button type="button" id="chkBtn" style="display:none">تحقّقي</button><button type="button" id="revBtn" style="display:none">أظهري الصورة</button><span class="msg" id="predMsg"></span></div>
@@ -1337,7 +1343,7 @@ var PRESETS=[
   {id:'p6',label:'تدرب ٦ : △ أ ب جـ (السينات)',names:['أ','ب','جـ'],pts:[[-1,-1],[-2,4],[-4,-1]],axis:'x'},
   {id:'p7',label:'تدرب ٧ : المربع ل م ن ك (الصادات)',names:['ل','م','ن','ك'],pts:[[-2,0],[-1,-2],[-3,-3],[-4,-1]],axis:'y'}
 ];
-var L={mirror:true,type:'tri',names:DEFAULTS.tri.names.slice(),pts:DEFAULTS.tri.pts.map(function(a){return{x:a[0],y:a[1]};}),axis:'x',stage:3,showDist:true,showProps:false,predict:false,revealed:false,anim:null,drag:-1};
+var L={type:'tri',names:DEFAULTS.tri.names.slice(),pts:DEFAULTS.tri.pts.map(function(a){return{x:a[0],y:a[1]};}),axis:'x',stage:3,showDist:true,showProps:false,predict:false,revealed:false,anim:null,drag:-1};
 var R=7,HALF=7.8;
 var cv=$('labCanvas'),cx=cv.getContext('2d'),W=560,u=30;
 function SX(x){return W/2+x*u;}function SY(y){return W/2-y*u;}
@@ -1401,17 +1407,6 @@ function draw(){
   var ax=L.axis==='x';
   arrow(SX(-7.6),SY(0),SX(7.6),SY(0),ax?'#be123c':'#444',ax?3.2:1.6);
   arrow(SX(0),SY(-7.6),SX(0),SY(7.6),!ax?'#be123c':'#444',!ax?3.2:1.6);
-  if(L.mirror){
-    var gl=cx.createLinearGradient(ax?0:SX(0)-4,ax?SY(0)-4:0,ax?0:SX(0)+4,ax?SY(0)+4:0);
-    gl.addColorStop(0,'#9fd6df');gl.addColorStop(.5,'#ffffff');gl.addColorStop(1,'#b7e3ea');
-    cx.save();cx.fillStyle=gl;cx.strokeStyle='#4f7780';cx.lineWidth=1.6;
-    if(ax){cx.fillRect(SX(-7.4),SY(0)-4,SX(7.4)-SX(-7.4),8);cx.strokeRect(SX(-7.4),SY(0)-4,SX(7.4)-SX(-7.4),8);}
-    else{cx.fillRect(SX(0)-4,SY(7.4),8,SY(-7.4)-SY(7.4));cx.strokeRect(SX(0)-4,SY(7.4),8,SY(-7.4)-SY(7.4));}
-    cx.strokeStyle='rgba(255,255,255,.95)';cx.lineWidth=2;
-    for(var q=-6;q<=6;q+=4){cx.beginPath();if(ax){cx.moveTo(SX(q),SY(0)+4);cx.lineTo(SX(q)+9,SY(0)-4);}else{cx.moveTo(SX(0)-4,SY(q));cx.lineTo(SX(0)+4,SY(q)-9);}cx.stroke();}
-    cx.strokeStyle='#be123c';cx.lineWidth=1.4;cx.beginPath();if(ax){cx.moveTo(SX(-7.4),SY(0));cx.lineTo(SX(7.4),SY(0));}else{cx.moveTo(SX(0),SY(7.4));cx.lineTo(SX(0),SY(-7.4));}cx.stroke();
-    cx.restore();
-  }
   txt('س',SX(7.35),SY(0)-14,'#333','bold 17px Tajawal, Tahoma, sans-serif');
   txt('ص',SX(0)+14,SY(7.35),'#333','bold 17px Tajawal, Tahoma, sans-serif');
   txt('م',SX(0)+11,SY(0)+12,'#333','bold 13px Tajawal, Tahoma, sans-serif');
@@ -1492,7 +1487,6 @@ function loadLab(names,pts,axis,scroll){
   var pid=PRESETS.filter(function(x){return x.pts&&JSON.stringify(x.pts)===JSON.stringify(pts)&&x.axis===axis;})[0];sel.value=pid?pid.id:'p0';
   if(scroll){$('labCard').scrollIntoView({behavior:'smooth'});}
 }
-$('swMir').addEventListener('change',function(){L.mirror=this.checked;draw();});
 $('swDist').addEventListener('change',function(){L.showDist=this.checked;draw();});
 $('swProps').addEventListener('change',function(){L.showProps=this.checked;draw();});
 $('swPred').addEventListener('change',function(){L.predict=this.checked;L.revealed=false;if(L.predict&&L.stage<3){setStage(3);}refresh();});
@@ -1552,6 +1546,40 @@ window.addEventListener('resize',sizeCanvas);
 document.querySelectorAll('[data-lab]').forEach(function(b){b.addEventListener('click',function(){loadLab(['ق','ل','ك'],[[1,-1],[5,-3],[2,-4]],b.getAttribute('data-ax'),false);$('labCard').scrollIntoView({behavior:'smooth'});});});
 function place(){var p=location.hash==='#p2'?'lab2':'lab1',s=$(p),c=$('labCard');if(s&&c&&c.parentNode!==s){s.appendChild(c);}sizeCanvas();}
 window.addEventListener('hashchange',function(){setTimeout(place,0);});place();
+})();
+
+
+(function(){
+var box=document.getElementById('mirBox');if(!box)return;
+var V={ax:'v',pts:[[60,170],[120,60],[150,190]]},H={ax:'h',pts:[[70,105],[150,45],[235,95]]},M=V,t=0,raf=null;
+var NM=['أ','ب','جـ'],NI=['أَ','بَ','جـَ'];
+box.innerHTML='<div class="seg" style="margin-bottom:8px"><button type="button" class="on" data-m="v">مرآة رأسية</button><button type="button" data-m="h">مرآة أفقية</button></div>'
++'<svg id="mirSvg" viewBox="0 0 360 240" role="img" aria-label="شكل ينعكس فوق مرآة" style="width:100%;max-width:460px;display:block;margin:0 auto;background:#F4FAF9;border:2px solid #CFE3DF;border-radius:14px;touch-action:none"></svg>'
++'<div class="row" style="margin:10px auto 0;max-width:460px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap"><button type="button" class="main" id="mirGo">اقلبي الشكل</button><input type="range" id="mirR" min="0" max="100" value="0" style="flex:1;min-width:140px;accent-color:#D9731A" aria-label="طيّ الشكل فوق المرآة"></div>'
++'<p class="idea" id="mirTx" style="text-align:center;margin-top:8px"></p>';
+var svg=document.getElementById('mirSvg'),R=document.getElementById('mirR'),TX=document.getElementById('mirTx');
+function pt(p,tt){return M.ax==='v'?[180+(p[0]-180)*(1-2*tt),p[1]]:[p[0],120+(p[1]-120)*(1-2*tt)]}
+function pol(A,col,fill,dash){return '<polygon points="'+A.map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1)}).join(' ')+'" fill="'+fill+'" stroke="'+col+'" stroke-width="2.6" stroke-linejoin="round"'+(dash?' stroke-dasharray="6 4"':'')+'/>'}
+function draw(){
+ var h='',i,P=M.pts,Q=P.map(function(p){return pt(p,t)}),v=M.ax==='v';
+ h+='<defs><linearGradient id="gl" x1="'+(v?0:0)+'" y1="0" x2="'+(v?1:0)+'" y2="'+(v?0:1)+'"><stop offset="0" stop-color="#9fd6df"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#b7e3ea"/></linearGradient></defs>';
+ if(v){h+='<rect x="174" y="8" width="12" height="224" rx="3" fill="url(#gl)" stroke="#4f7780" stroke-width="2"/><path d="M180 20V220" stroke="#be123c" stroke-width="1.4"/><path d="M177 30l6 -10M177 90l6 -10M177 150l6 -10" stroke="#fff" stroke-width="2"/>'}
+ else{h+='<rect x="8" y="114" width="344" height="12" rx="3" fill="url(#gl)" stroke="#4f7780" stroke-width="2"/><path d="M20 120H340" stroke="#be123c" stroke-width="1.4"/><path d="M40 123l10 -6M130 123l10 -6M220 123l10 -6" stroke="#fff" stroke-width="2"/>'}
+ h+='<text x="'+(v?170:352)+'" y="'+(v?22:108)+'" font-size="14" font-weight="800" fill="#be123c" text-anchor="start" font-family="Cairo,Tajawal,sans-serif">المرآة</text>';
+ if(t>0.02&&t<0.98){P.forEach(function(p,k){h+='<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+Q[k][0].toFixed(1)+'" y2="'+Q[k][1].toFixed(1)+'" stroke="#999" stroke-dasharray="3 3"/>'})}
+ if(t>=0.98){P.forEach(function(p,k){h+='<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+Q[k][0].toFixed(1)+'" y2="'+Q[k][1].toFixed(1)+'" stroke="#777" stroke-dasharray="4 3" stroke-width="1.5"/>'})}
+ h+=pol(P,'#1D4E89','#1D4E8933',false);
+ if(t>0.02)h+=pol(Q,'#D9731A',t>=0.98?'#D9731A33':'#D9731A18',t<0.98);
+ P.forEach(function(p,k){h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="#1D4E89"/><text x="'+(p[0]+(v?-14:8))+'" y="'+(p[1]-8)+'" font-size="17" font-weight="800" fill="#1D4E89" font-family="Cairo,Tajawal,sans-serif">'+NM[k]+'</text>'});
+ if(t>0.02)Q.forEach(function(p,k){h+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="5" fill="#D9731A"/>'+(t>=0.98?'<text x="'+(p[0]+(v?8:8)).toFixed(1)+'" y="'+(p[1]+(v?-8:20)).toFixed(1)+'" font-size="17" font-weight="800" fill="#D9731A" font-family="Cairo,Tajawal,sans-serif">'+NI[k]+'</text>':'')});
+ svg.innerHTML=h;R.value=Math.round(t*100);
+ TX.textContent=t<0.02?'هذا الشكل أمام المرآة. اسحبي المؤشر لتري كيف ينعكس.':(t<0.98?'الشكل ينطوي فوق المرآة…':'هذه صورة الشكل في المرآة: على نفس البعد من المرآة لكن في الجهة الأخرى، وتبقى أطواله وزواياه كما هي.');
+}
+function go(){if(raf)cancelAnimationFrame(raf);var from=t,to=t<0.5?1:0,t0=null;function f(ts){if(t0===null)t0=ts;var k=Math.min(1,(ts-t0)/1800);var e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;t=from+(to-from)*e;draw();if(k<1)raf=requestAnimationFrame(f);else raf=null}raf=requestAnimationFrame(f)}
+document.getElementById('mirGo').addEventListener('click',go);
+R.addEventListener('input',function(){if(raf){cancelAnimationFrame(raf);raf=null}t=R.value/100;draw()});
+box.querySelectorAll('[data-m]').forEach(function(b){b.addEventListener('click',function(){box.querySelectorAll('[data-m]').forEach(function(x){x.classList.toggle('on',x===b)});M=b.getAttribute('data-m')==='v'?V:H;t=0;draw()})});
+draw();
 })();
 </script>
 </body>
