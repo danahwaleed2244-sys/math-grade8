@@ -383,7 +383,7 @@ button[aria-pressed=true]{background:#D3ECE7}
   <div class="rctl"><span class="lbl">محور الانعكاس:</span><button type="button" class="axb on" data-ax="x">محور السينات</button><button type="button" class="axb" data-ax="y">محور الصادات</button></div>
   <div class="rctl"><span class="lbl">الشكل:</span><button type="button" class="shb" data-sh="point">نقطة</button><button type="button" class="shb" data-sh="seg">قطعة مستقيمة</button><button type="button" class="shb" data-sh="angle">زاوية</button><button type="button" class="shb on" data-sh="tri">مثلث</button><button type="button" class="shb" data-sh="quad">رباعي</button></div>
   <div class="rctl"><span class="lbl">من الكتاب:</span><select id="presetSel" aria-label="نماذج من الكتاب"></select></div>
-  <div class="rctl"><label class="sw"><input type="checkbox" id="swDist" checked> إظهار الأبعاد عن المحور</label><label class="sw" style="display:none"><input type="checkbox" id="swProps"> إظهار الأطوال والزوايا على الرسم</label><label class="sw"><input type="checkbox" id="swPred"> وضع التوقّع (أكتب الصورة بنفسي)</label></div>
+  <div class="rctl"><label class="sw"><input type="checkbox" id="swMir" checked> إظهار المرآة</label><label class="sw"><input type="checkbox" id="swDist" checked> إظهار الأبعاد عن المحور</label><label class="sw" style="display:none"><input type="checkbox" id="swProps"> إظهار الأطوال والزوايا على الرسم</label><label class="sw"><input type="checkbox" id="swPred"> وضع التوقّع (أكتب الصورة بنفسي)</label></div>
   <div class="rrule" id="ruleBox"></div>
   <table class="tb" id="pairTb" style="margin-top:8px"></table>
   <div class="rctl"><button type="button" id="chkBtn" style="display:none">تحقّقي</button><button type="button" id="revBtn" style="display:none">أظهري الصورة</button><span class="msg" id="predMsg"></span></div>
@@ -1337,7 +1337,7 @@ var PRESETS=[
   {id:'p6',label:'تدرب ٦ : △ أ ب جـ (السينات)',names:['أ','ب','جـ'],pts:[[-1,-1],[-2,4],[-4,-1]],axis:'x'},
   {id:'p7',label:'تدرب ٧ : المربع ل م ن ك (الصادات)',names:['ل','م','ن','ك'],pts:[[-2,0],[-1,-2],[-3,-3],[-4,-1]],axis:'y'}
 ];
-var L={type:'tri',names:DEFAULTS.tri.names.slice(),pts:DEFAULTS.tri.pts.map(function(a){return{x:a[0],y:a[1]};}),axis:'x',stage:3,showDist:true,showProps:false,predict:false,revealed:false,anim:null,drag:-1};
+var L={mirror:true,type:'tri',names:DEFAULTS.tri.names.slice(),pts:DEFAULTS.tri.pts.map(function(a){return{x:a[0],y:a[1]};}),axis:'x',stage:3,showDist:true,showProps:false,predict:false,revealed:false,anim:null,drag:-1};
 var R=7,HALF=7.8;
 var cv=$('labCanvas'),cx=cv.getContext('2d'),W=560,u=30;
 function SX(x){return W/2+x*u;}function SY(y){return W/2-y*u;}
@@ -1401,6 +1401,17 @@ function draw(){
   var ax=L.axis==='x';
   arrow(SX(-7.6),SY(0),SX(7.6),SY(0),ax?'#be123c':'#444',ax?3.2:1.6);
   arrow(SX(0),SY(-7.6),SX(0),SY(7.6),!ax?'#be123c':'#444',!ax?3.2:1.6);
+  if(L.mirror){
+    var gl=cx.createLinearGradient(ax?0:SX(0)-4,ax?SY(0)-4:0,ax?0:SX(0)+4,ax?SY(0)+4:0);
+    gl.addColorStop(0,'#9fd6df');gl.addColorStop(.5,'#ffffff');gl.addColorStop(1,'#b7e3ea');
+    cx.save();cx.fillStyle=gl;cx.strokeStyle='#4f7780';cx.lineWidth=1.6;
+    if(ax){cx.fillRect(SX(-7.4),SY(0)-4,SX(7.4)-SX(-7.4),8);cx.strokeRect(SX(-7.4),SY(0)-4,SX(7.4)-SX(-7.4),8);}
+    else{cx.fillRect(SX(0)-4,SY(7.4),8,SY(-7.4)-SY(7.4));cx.strokeRect(SX(0)-4,SY(7.4),8,SY(-7.4)-SY(7.4));}
+    cx.strokeStyle='rgba(255,255,255,.95)';cx.lineWidth=2;
+    for(var q=-6;q<=6;q+=4){cx.beginPath();if(ax){cx.moveTo(SX(q),SY(0)+4);cx.lineTo(SX(q)+9,SY(0)-4);}else{cx.moveTo(SX(0)-4,SY(q));cx.lineTo(SX(0)+4,SY(q)-9);}cx.stroke();}
+    cx.strokeStyle='#be123c';cx.lineWidth=1.4;cx.beginPath();if(ax){cx.moveTo(SX(-7.4),SY(0));cx.lineTo(SX(7.4),SY(0));}else{cx.moveTo(SX(0),SY(7.4));cx.lineTo(SX(0),SY(-7.4));}cx.stroke();
+    cx.restore();
+  }
   txt('س',SX(7.35),SY(0)-14,'#333','bold 17px Tajawal, Tahoma, sans-serif');
   txt('ص',SX(0)+14,SY(7.35),'#333','bold 17px Tajawal, Tahoma, sans-serif');
   txt('م',SX(0)+11,SY(0)+12,'#333','bold 13px Tajawal, Tahoma, sans-serif');
@@ -1481,6 +1492,7 @@ function loadLab(names,pts,axis,scroll){
   var pid=PRESETS.filter(function(x){return x.pts&&JSON.stringify(x.pts)===JSON.stringify(pts)&&x.axis===axis;})[0];sel.value=pid?pid.id:'p0';
   if(scroll){$('labCard').scrollIntoView({behavior:'smooth'});}
 }
+$('swMir').addEventListener('change',function(){L.mirror=this.checked;draw();});
 $('swDist').addEventListener('change',function(){L.showDist=this.checked;draw();});
 $('swProps').addEventListener('change',function(){L.showProps=this.checked;draw();});
 $('swPred').addEventListener('change',function(){L.predict=this.checked;L.revealed=false;if(L.predict&&L.stage<3){setStage(3);}refresh();});
