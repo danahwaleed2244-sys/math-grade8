@@ -801,11 +801,12 @@ initPads();
  function render(){const p=PRS[+sel.value],O=p.pts,I=p.img,N=p.names,dx=I[0][0]-O[0][0],dy=I[0][1]-O[0][1];
   steps.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.stg===stage));
   const fig=st=>gridFig({x0:-7,x1:7,y0:-7,y1:7,U:18,axes:true,names:N,pts:O,img:I,st});
-  if(stage===1){body.innerHTML='<p class="idea">هذا هو الشكل الأصلي. سنحرّكه بالانسحاب.</p>'+fig({origPoly:true})}
-  else if(stage===2){body.innerHTML=`<p class="idea">الانسحاب: كل نقطة تنتقل ${vtxt(dx,dy)}.</p>`+fig({origPoly:true,arrows:N.length})}
+  const Q='<p class="idea"><b>المثال:</b> ارسمي △ '+N.join(' ')+' الذي إحداثيات رؤوسه '+N.map((n,i)=>n+' '+PH(O[i][0],O[i][1])).join('، ')+'، ثم اكتبي إحداثيات رؤوس صورته بعد انسحاب '+PH(dx,dy)+'.</p>';
+  if(stage===1){body.innerHTML=Q+'<p class="idea">هذا هو الشكل الأصلي. سنحرّكه بالانسحاب.</p>'+fig({origPoly:true})}
+  else if(stage===2){body.innerHTML=Q+`<p class="idea">الانسحاب: كل نقطة تنتقل ${vtxt(dx,dy)}.</p>`+fig({origPoly:true,arrows:N.length})}
   else if(stage===3){const rows=N.map((n,i)=>`<tr><td style="padding:4px;text-align:center"><b>${n}</b></td><td style="padding:4px;text-align:center">${PH(O[i][0],O[i][1])}</td><td style="padding:4px;text-align:center">${PH(dx,dy)}</td><td style="padding:4px;text-align:center">${pr(n)} ${PH(I[i][0],I[i][1])}</td></tr>`).join('');
-   body.innerHTML='<table style="width:100%;border-collapse:collapse;font-size:16px;margin-bottom:8px"><tr><th style="padding:4px;text-align:center">الرأس</th><th style="padding:4px;text-align:center">الأصل</th><th style="padding:4px;text-align:center">الانسحاب</th><th style="padding:4px;text-align:center">الصورة</th></tr>'+rows+'</table><p class="note ok">القاعدة: (س '+sg(dx)+' ، ص '+sg(dy)+'). نضيف مقدار الانسحاب إلى إحداثيات كل رأس.</p>'+fig({origPoly:true,imgDots:N.length})}
-  else{body.innerHTML='<p class="idea">ارسمي الصورة: اضغطي على المكان الصحيح لكل رأس من رؤوس الصورة، ثم اكتبي إحداثياتها.</p><div class="dpad" data-n="'+N.join(',')+'" data-w=\''+JSON.stringify(I)+'\' data-o=\''+JSON.stringify(O)+'\'></div>';initPads()}}
+   body.innerHTML=Q+'<table style="width:100%;border-collapse:collapse;font-size:16px;margin-bottom:8px"><tr><th style="padding:4px;text-align:center">الرأس</th><th style="padding:4px;text-align:center">الأصل</th><th style="padding:4px;text-align:center">الانسحاب</th><th style="padding:4px;text-align:center">الصورة</th></tr>'+rows+'</table><p class="note ok">القاعدة: (س '+sg(dx)+' ، ص '+sg(dy)+'). نضيف مقدار الانسحاب إلى إحداثيات كل رأس.</p>'+fig({origPoly:true,imgDots:N.length})}
+  else{body.innerHTML=Q+'<p class="idea">ارسمي الصورة: اضغطي على المكان الصحيح لكل رأس من رؤوس الصورة، ثم اكتبي إحداثياتها.</p><div class="dpad" data-n="'+N.join(',')+'" data-w=\''+JSON.stringify(I)+'\' data-o=\''+JSON.stringify(O)+'\'></div>';initPads()}}
  sel.addEventListener('change',()=>{stage=1;render()});
  steps.addEventListener('click',e=>{const b=e.target.closest('button[data-stg]');if(!b)return;stage=+b.dataset.stg;render()});
  render();
