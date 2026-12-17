@@ -325,7 +325,7 @@ button[aria-pressed=true]{background:#D3ECE7}
 .arCtl select{min-height:44px;font:700 16px 'Tajawal',Tahoma,sans-serif;border-radius:12px;border:2px solid #CFE3DF;padding:4px 10px;background:#fff;max-width:100%}
 #arFig svg,.wrFig svg{width:100%;height:auto;display:block;margin:auto;background:#fff;border-radius:12px;touch-action:manipulation}
 #arFig svg{max-width:460px}
-.wrFig svg{max-height:170px;max-width:240px}
+.wrFig svg{max-height:150px;max-width:220px}
 .wrCard{padding:8px;gap:4px}.wrCard h3{font-size:16px}.wrCard .ln{font-size:14px;line-height:1.5}.wrCard .pick{font-size:14px;min-height:40px;padding:6px 8px}
 .arPh{font:800 18px 'Cairo',sans-serif;color:var(--trans);text-align:center;min-height:1.6em;margin:6px 0}
 .arTab{width:100%;border-collapse:collapse;font-size:16px;margin-top:8px}
@@ -337,7 +337,7 @@ button[aria-pressed=true]{background:#D3ECE7}
 .wrCard .ln{font-size:16px}
 .wrCard .ln.badLn{background:var(--badbg);color:var(--bad);border-radius:8px;padding:2px 6px}
 .wrCard.isOk{border-color:#9ED9BD;background:#F3FBF6}.wrCard.isBad{border-color:#F0B7B0;background:#FFF8F7}
-.wrCard .pick{margin-top:auto}
+.wrCard .pick{margin-top:2px}
 .wrNav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
 .wrNav button{min-width:46px}
 .wrNav button.done{border-color:#9ED9BD}
@@ -885,9 +885,10 @@ function axSvg(c){const U=c.U||22,P=30,W=(c.x1-c.x0)*U+2*P,H=(c.y1-c.y0)*U+2*P,X
  for(let y=c.y0;y<=c.y1;y++)h+=`<line x1="${X(c.x0)}" y1="${Y(y)}" x2="${X(c.x1)}" y2="${Y(y)}" stroke="#ECE7FA"/>`;
  h+=`<line x1="${X(0)}" y1="${Y(c.y0)}" x2="${X(0)}" y2="${Y(c.y1)}" stroke="#444" stroke-width="1.6"/><line x1="${X(c.x0)}" y1="${Y(0)}" x2="${X(c.x1)}" y2="${Y(0)}" stroke="#444" stroke-width="1.6"/>`;
  h+=`<text x="${X(c.x1)+12}" y="${Y(0)+5}" font-size="14" font-weight="800" fill="#444" text-anchor="middle" ${FF}>س</text><text x="${X(0)}" y="${Y(c.y1)-10}" font-size="14" font-weight="800" fill="#444" text-anchor="middle" ${FF}>ص</text>`;
- const tk=Math.max(1,Math.ceil(16/U));
- for(let x=c.x0;x<=c.x1;x++)if(x&&x%tk===0)h+=`<text x="${X(x)}" y="${Y(0)+13}" font-size="10" fill="#8A8FA0" text-anchor="middle" ${FF}>${AR(x)}</text>`;
- for(let y=c.y0;y<=c.y1;y++)if(y&&y%tk===0)h+=`<text x="${X(0)-9}" y="${Y(y)+4}" font-size="10" fill="#8A8FA0" text-anchor="middle" ${FF}>${AR(y)}</text>`;
+ const tk=Math.max(1,Math.ceil(16/U)),tkT=v=>v<0?AR(-v)+'−':AR(v);
+ if(!c.noTicks){
+ for(let x=c.x0;x<=c.x1;x++)if(x&&x%tk===0)h+=`<text x="${X(x)}" y="${Y(0)+13}" font-size="10" fill="#8A8FA0" text-anchor="middle" direction="ltr" unicode-bidi="bidi-override" ${FF}>${tkT(x)}</text>`;
+ for(let y=c.y0;y<=c.y1;y++)if(y&&y%tk===0)h+=`<text x="${X(0)-10}" y="${Y(y)+4}" font-size="10" fill="#8A8FA0" text-anchor="middle" direction="ltr" unicode-bidi="bidi-override" ${FF}>${tkT(y)}</text>`}
  const poly=(A,col,fill,dash)=>A.length>1?`<polygon points="${A.map(a=>X(a[0])+','+Y(a[1])).join(' ')}" fill="${fill}" stroke="${col}" stroke-width="2.5" stroke-linejoin="round" ${dash?'stroke-dasharray="6 4"':''}/>`:'';
  const cen=A=>[A.reduce((s,q)=>s+q[0],0)/A.length,A.reduce((s,q)=>s+q[1],0)/A.length];
  const tag=(A,q,txt,col,w,bg)=>{const px=X(q[0]),py=Y(q[1]),m=cen(A);let ux=px-X(m[0]),uy=py-Y(m[1]);const d=Math.hypot(ux,uy);if(d<1){ux=0;uy=-1}else{ux/=d;uy/=d}
@@ -983,8 +984,8 @@ function axSvg(c){const U=c.U||22,P=30,W=(c.x1-c.x0)*U+2*P,H=(c.y1-c.y0)*U+2*P,X
    const lines=idx.map(i=>{const wrong=bad&&(I[i][0]!==good[i][0]||I[i][1]!==good[i][1]);return `<p class="ln${wrong?' badLn':''}">${R.N[i]} ${PH(R.O[i][0],R.O[i][1])} ← <b>${pr(R.N[i])}</b> ${PH(I[i][0],I[i][1])}</p>`}).join('');
    return `<div class="wrCard${ans?(j===R.ok?' isOk':' isBad'):''}"><h3>حل ${NM[j]}${ans?(j===R.ok?' ✓':' ✗'):''}</h3>
     <p class="ln${bad?' badLn':''}">القاعدة: <span class="prh">${ruleT(r[0],r[1])}</span></p>${lines}
-    <div class="wrFig">${axSvg({x0:Math.min(...xs)-1,x1:Math.max(...xs)+1,y0:Math.min(...ys)-1,y1:Math.max(...ys)+1,U:20,O:R.O,N:R.N,img:I,only:R.only,lbls:'name',aria:'رسم حل '+NM[j]})}</div>
-    <button type="button" class="main pick" data-j="${j}" ${ans?'disabled':''}>حلّ ${NM[j]} هو الصحيح</button></div>`}).join('');
+    <button type="button" class="main pick" data-j="${j}" ${ans?'disabled':''}>حلّ ${NM[j]} هو الصحيح</button>
+    <div class="wrFig">${axSvg({x0:Math.min(...xs)-1,x1:Math.max(...xs)+1,y0:Math.min(...ys)-1,y1:Math.max(...ys)+1,U:20,O:R.O,N:R.N,img:I,only:R.only,lbls:'name',noTicks:true,aria:'رسم حل '+NM[j]})}</div></div>`}).join('');
   if(ans){fb.hidden=false;fb.className='note '+(ans.ok?'ok':'bad');fb.textContent=(ans.ok?'أحسنتِ! حل '+NM[R.ok]+' هو الصحيح. ':'ليس كذلك، حل '+NM[R.ok]+' هو الصحيح. ')+R.why.replace('{B}',NM[1-R.ok])}else fb.hidden=true;
   nx.textContent=k===WR.length-1?'أعيدي من البداية':'السؤال التالي';score()}
  cols.addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b||done[k])return;done[k]={ok:+b.dataset.j===WR[k].ok};show()});
