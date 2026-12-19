@@ -291,7 +291,7 @@ table.tb td{border:1px solid #D8D2EA;padding:5px 8px;text-align:center}
 #labCard .same{color:var(--muted)}
 #labCard .onaxis{font-size:13px;background:#EEEAFB;border-radius:6px;padding:0 6px;margin-inline-start:4px}
 #labCard .prin{display:inline-flex;direction:rtl;align-items:center;gap:3px}
-#labCard input.in{width:78px;min-width:78px;flex:none;font:700 17px 'Cairo',sans-serif;padding:6px;text-align:center;border:2px solid #D8D2EA;border-radius:8px;direction:rtl}
+#labCard input.in{width:78px;min-width:78px;flex:none;font:700 17px 'Cairo',sans-serif;padding:6px;text-align:center;border:2px solid #D8D2EA;border-radius:8px;direction:ltr}
 #labCard input.in.ok{border-color:var(--ok);background:var(--okbg)}
 #labCard input.in.bad{border-color:var(--bad);background:var(--badbg)}
 #labCard .msg{font-weight:800;margin:4px 6px;min-height:26px}
@@ -658,12 +658,12 @@ rotExample('s2','f2','tri',270);
 
 const TYPES=['حل واحد','لا يوجد حل','عدد لا نهائي من الحلول'];
 const TY=a=>[{l:'عدد حلول النظام:',c:TYPES,a}];
-function partsHTML(id,P){if(P[0]&&P[0].vp){const box=(j,k)=>`<span class="part" data-j="${j}"><input type="text" id="${id}-${j}" inputmode="decimal" autocomplete="off" aria-label="${k}" placeholder="${k}"></span>`;
+function partsHTML(id,P){if(P[0]&&P[0].vp){const box=(j,k)=>`<span class="part" data-j="${j}"><input type="text" dir="ltr" id="${id}-${j}" inputmode="decimal" autocomplete="off" aria-label="${k}" placeholder="${k}"></span>`;
  let h='',g='';for(let j=0;j<P.length;j+=2){if(P[j].grp&&P[j].grp!==g){g=P[j].grp;h+=`<p class="grp">${g}</p>`}
   h+=`<div class="parts pair vpr"><span class="pp">${P[j].nm}</span><span class="pb">(</span>${box(j,'س′')}<span class="pb">،</span>${box(j+1,'ص′')}<span class="pb">)</span></div>`}return h}
-if(P.length===2&&P[0].pair){const box=j=>`<span class="part" data-j="${j}"><input type="text" id="${id}-${j}" inputmode="decimal" autocomplete="off" aria-label="${P[j].l}" placeholder="${P[j].l}"></span>`;
+if(P.length===2&&P[0].pair){const box=j=>`<span class="part" data-j="${j}"><input type="text" dir="ltr" id="${id}-${j}" inputmode="decimal" autocomplete="off" aria-label="${P[j].l}" placeholder="${P[j].l}"></span>`;
  return `<div class="parts pair"><span class="pp">الحل:</span><span class="pb">(</span>${box(0)}<span class="pb">،</span>${box(1)}<span class="pb">)</span></div>`}
- return `<div class="parts">${P.map((q,j)=>q.c?`<div class="part c" data-j="${j}">${q.l?`<b>${q.l}</b>`:''}<div class="seg">${q.c.map((c,k)=>`<button type="button" data-k="${k}" aria-pressed="false">${c}</button>`).join('')}</div></div>`:`<div class="part row" data-j="${j}"><label for="${id}-${j}">${q.l||'س ='}</label><input type="text" id="${id}-${j}" inputmode="${q.time?'text':'decimal'}" autocomplete="off" ${q.time?'placeholder="١:٥٠"':''}></div>`).join('')}</div>`}
+ return `<div class="parts">${P.map((q,j)=>q.c?`<div class="part c" data-j="${j}">${q.l?`<b>${q.l}</b>`:''}<div class="seg">${q.c.map((c,k)=>`<button type="button" data-k="${k}" aria-pressed="false">${c}</button>`).join('')}</div></div>`:`<div class="part row" data-j="${j}"><label for="${id}-${j}">${q.l||'س ='}</label><input type="text" dir="ltr" id="${id}-${j}" inputmode="${q.time?'text':'decimal'}" autocomplete="off" ${q.time?'placeholder="١:٥٠"':''}></div>`).join('')}</div>`}
 const valOf=(card,j,q)=>{const part=card.querySelector(`[data-j="${j}"]`);if(q.c){const b=part.querySelector('[aria-pressed=true]');return b?b.dataset.k:''}return EN(part.querySelector('input').value)};
 function numOf(v,q){if(q.time&&v.includes(':')){const t=v.split(':').map(Number);return t.length===3?Math.round(t[0]*60+t[1]+t[2]/60):t[0]*60+t[1]}return Number(v)}
 const isRight=(q,v)=>v!==''&&(q.c?+v===q.a:Math.abs(numOf(v,q)-q.a)<=(q.tol||1e-9));
