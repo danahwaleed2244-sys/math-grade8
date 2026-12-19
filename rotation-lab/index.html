@@ -880,6 +880,35 @@ initPads();
  cq('cmNext').addEventListener('click',()=>{stop();if(i>=STEPS.length)return;next()});
  cq('cmReset').addEventListener('click',reset);
 })();
+/* إشارة السالب: زر على يمين الرقم، والحقل يحفظ الإشارة للتصحيح */
+(function(){
+ const nd=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
+ const isAns=el=>el.tagName==='INPUT'&&el.type==='text'&&el.matches('main input[type=text]')&&!el._sg&&!/^hwOther/.test(el.id);
+ function up(el){
+  const w=document.createElement('span');
+  w.style.cssText='display:inline-flex;align-items:center;gap:4px;direction:ltr;vertical-align:middle';
+  const tag=document.createElement('span');
+  tag.textContent='−';tag.hidden=true;tag.setAttribute('aria-hidden','true');
+  tag.style.cssText="font:800 24px 'Cairo',sans-serif;color:var(--ink);line-height:1";
+  el._sg=true;el._neg=false;el._tag=tag;
+  el.parentNode.insertBefore(w,el);w.appendChild(el);w.appendChild(tag);
+  Object.defineProperty(el,'value',{configurable:true,
+    get(){const r=nd.get.call(this);return this._neg&&r?r+'−':r},
+    set(v){v=String(v==null?'':v);nd.set.call(this,v.replace(/[−–\-]/g,''));this._neg=/[−–\-]/.test(v);this._tag.hidden=!this._neg}});
+ }
+ const scan=root=>{if(!root.querySelectorAll)return;const list=[...root.querySelectorAll('main input[type=text]')];if(root.matches&&root.matches('main input[type=text]'))list.push(root);list.forEach(el=>{if(isAns(el))up(el)})};
+ const start=()=>{scan(document.body);
+  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)scan(n)}))).observe(document.body,{childList:true,subtree:true});
+  document.getElementById('kp').addEventListener('click',e=>{
+   if(!e.target.closest('[data-kp="−"]'))return;
+   const el=document.activeElement;if(!el||!el._sg)return;
+   e.stopImmediatePropagation();
+   el._neg=!el._neg;el._tag.hidden=!el._neg;
+   el.dispatchEvent(new Event('input',{bubbles:true}));
+  },true);
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
 /* tools: calculator */
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
