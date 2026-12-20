@@ -898,6 +898,10 @@ initPads();
  }
  const scan=root=>{if(!root.querySelectorAll)return;const list=[...root.querySelectorAll('main input[type=text]')];if(root.matches&&root.matches('main input[type=text]'))list.push(root);list.forEach(el=>{if(isAns(el))up(el)})};
  const start=()=>{scan(document.body);
+  /* أي علامة ناقص تنكتب في الحقل (من لوحة الجوال أو غيرها) تتحول إلى زر الإشارة على اليمين */
+  document.addEventListener('input',e=>{const el=e.target;if(!el||!el._sg)return;
+   const nat=nd.get.call(el);if(!/[−–\-]/.test(nat))return;
+   el._neg=true;el._tag.hidden=false;nd.set.call(el,nat.replace(/[−–\-]/g,''));},true);
   new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)scan(n)}))).observe(document.body,{childList:true,subtree:true});
   document.getElementById('kp').addEventListener('click',e=>{
    if(!e.target.closest('[data-kp="−"]'))return;
