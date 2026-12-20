@@ -369,7 +369,7 @@ button[aria-pressed=true]{background:#EEEAFB}
   <div class="rctl"><span class="lbl">زاوية الدوران:</span><button type="button" class="angb on" data-ang="90">٩٠°</button><button type="button" class="angb" data-ang="180">١٨٠°</button><button type="button" class="angb" data-ang="270">٢٧٠°</button></div>
   <div class="rrule" id="ruleBox"></div>
   <table class="tb" id="pairTb" style="margin-top:8px"></table>
-  <div class="row" style="margin-top:8px"><button type="button" class="main" id="labChk">تحقّقي</button><button type="button" id="labShow">أظهري الحل</button></div>
+  <div class="row" style="margin-top:8px"><button type="button" class="main" id="labChk">تحقّقي</button><button type="button" id="labShow">أظهري الحل</button><button type="button" id="labPlay" hidden>شاهدي الدوران ▶</button></div>
   <p class="note" id="labNote" style="margin-top:6px"></p>
   <div class="note">الدوران حول نقطة الأصل (٠ ، ٠) عكس اتجاه عقارب الساعة.</div>
  </div>
@@ -404,7 +404,7 @@ button[aria-pressed=true]{background:#EEEAFB}
   <div class="rctl"><span class="lbl">زاوية الدوران:</span><button type="button" class="angb2 on" data-ang="180">١٨٠°</button><button type="button" class="angb2" data-ang="270">٢٧٠°</button></div>
   <div class="rrule" id="ruleBox2"></div>
   <table class="tb" id="pairTb2" style="margin-top:8px"></table>
-  <div class="row" style="margin-top:8px"><button type="button" class="main" id="labChk2">تحقّقي</button><button type="button" id="labShow2">أظهري الحل</button></div>
+  <div class="row" style="margin-top:8px"><button type="button" class="main" id="labChk2">تحقّقي</button><button type="button" id="labShow2">أظهري الحل</button><button type="button" id="labPlay2" hidden>شاهدي الدوران ▶</button></div>
   <p class="note" id="labNote2" style="margin-top:6px"></p>
   <div class="note">الدوران حول نقطة الأصل (٠ ، ٠) عكس اتجاه عقارب الساعة.</div>
  </div>
@@ -836,11 +836,39 @@ function makeLab(S,shC,angC,defAng){
   const num=s=>Number(EN(String(s)).replace(/−/g,'-').trim());
   im.forEach((p,k)=>{const v=LAB.vals[k];const ok=v[0].trim()!==''&&v[1].trim()!==''&&num(v[0])===p[0]&&num(v[1])===p[1];LAB.ok[k]=ok;if(!ok)bad++});
   $$('labNote').textContent=bad?'بعض الإحداثيات غير صحيحة، راجعي الخانات التي بدون ✓.':'كل الرؤوس صحيحة، ظهرت الصورة كاملة.';
-  labDraw();
+  labStop();labDraw();if(!bad)labPlay();
  });
- $$('labShow').addEventListener('click',()=>{const sh=SHAPES[LAB.sh],im=sh.pts.map(p=>rotp(p,LAB.ang));LAB.ok=im.map(()=>true);LAB.vals=im.map(p=>[AR(p[0]),AR(p[1])]);$$('labNote').textContent='';labDraw()});
- document.querySelectorAll('.'+shC).forEach(b=>b.addEventListener('click',()=>{LAB.sh=b.dataset.sh;labReset();$$('labNote').textContent='';labDraw()}));
- document.querySelectorAll('.'+angC).forEach(b=>b.addEventListener('click',()=>{LAB.ang=+b.dataset.ang;labReset();$$('labNote').textContent='';labDraw()}));
+ $$('labShow').addEventListener('click',()=>{const sh=SHAPES[LAB.sh],im=sh.pts.map(p=>rotp(p,LAB.ang));LAB.ok=im.map(()=>true);LAB.vals=im.map(p=>[AR(p[0]),AR(p[1])]);$$('labNote').textContent='';labStop();labDraw();labPlay()});
+ /* حركة توضيحية: الشكل يدور حول نقطة الأصل حتى يصل إلى صورته */
+ let animId=0;
+ function labStop(){animId++}
+ function labFrame(t,done){
+  const sh=SHAPES[LAB.sh],L=sh.labels,A=LAB.ang,r=t*Math.PI/180,c=Math.cos(r),s=Math.sin(r);
+  const cur=sh.pts.map(p=>done?rotp(p,A):[p[0]*c-p[1]*s,p[0]*s+p[1]*c]);
+  const p0=sh.pts[0],a0=Math.atan2(p0[1],p0[0]),R=Math.max(28,Math.hypot(p0[0],p0[1])*GS*0.5);
+  const ax=a=>GC+R*Math.cos(a),ay=a=>GC-R*Math.sin(a);
+  let g=rgBase()+rgPoly(sh.pts,PRI,PRI)+sh.pts.map((p,i)=>rgLab(p,L[i],PRI,sh.pts)).join('');
+  g+=`<line x1="${GC}" y1="${GC}" x2="${gX(p0[0])}" y2="${gY(p0[1])}" stroke="${PRI}" stroke-width="2" stroke-dasharray="6 5"/>`;
+  if(t>0.5){const a1=a0+r;g+=`<path d="M${ax(a0)} ${ay(a0)} A${R} ${R} 0 ${t>180?1:0} 0 ${ax(a1)} ${ay(a1)}" fill="none" stroke="#BE123C" stroke-width="2.6"/>`;
+   const am=a0+r/2;g+=`<text x="${GC+(R+20)*Math.cos(am)}" y="${GC-(R+20)*Math.sin(am)+6}" text-anchor="middle" font-size="17" font-weight="800" fill="#BE123C">${AR(Math.round(t))}°</text>`}
+  g+=`<line x1="${GC}" y1="${GC}" x2="${gX(cur[0][0])}" y2="${gY(cur[0][1])}" stroke="${GOLD}" stroke-width="2" stroke-dasharray="6 5"/>`;
+  g+=rgPoly(cur,GOLD,GOLD)+cur.map(p=>rgDot(p,GOLD)).join('');
+  if(done)g+=cur.map((p,i)=>rgLab(p,L[i]+'′',GOLD,cur)).join('');
+  g+=`<circle cx="${GC}" cy="${GC}" r="5" fill="#BE123C"/>`;
+  $$('labSvg').innerHTML=g;
+ }
+ function labPlay(){
+  const id=++animId,A=LAB.ang,dur=900+A*14,pause=700;let t0=null;
+  $$('labPlay').hidden=false;$$('labPlay').textContent='أعيدي الدوران ↻';
+  const step=ts=>{if(id!==animId)return;if(t0===null)t0=ts;const e=ts-t0;
+   if(e<pause){labFrame(0,false)}else{const k=Math.min(1,(e-pause)/dur),q=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    if(k>=1){labFrame(A,true);return}labFrame(A*q,false)}
+   requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+ }
+ $$('labPlay').addEventListener('click',labPlay);
+ document.querySelectorAll('.'+shC).forEach(b=>b.addEventListener('click',()=>{labStop();$$('labPlay').hidden=true;LAB.sh=b.dataset.sh;labReset();$$('labNote').textContent='';labDraw()}));
+ document.querySelectorAll('.'+angC).forEach(b=>b.addEventListener('click',()=>{labStop();$$('labPlay').hidden=true;LAB.ang=+b.dataset.ang;labReset();$$('labNote').textContent='';labDraw()}));
  labReset();labDraw();
 }
 makeLab('','shb','angb',90);
