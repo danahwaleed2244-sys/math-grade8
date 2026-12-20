@@ -588,7 +588,8 @@ button[aria-pressed=true]{background:#D3ECE7}
 <script>
 {
 const AR=n=>String(n).replace(/-/g,'−').replace(/\./g,'٫').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-const EN=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٫,،]/g,'.').replace(/[−–]/g,'-').replace(/\s|°/g,'').replace(/^(\d+(?:\.\d+)?)-$/,'-$1');
+const EN0=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٫,،]/g,'.').replace(/[−–—‐‑‒﹣－]/g,'-').replace(/[\s°\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]/g,'').replace(/^(\d+(?:\.\d+)?)-$/,'-$1');
+const EN=s=>EN0(s).replace(/^(\d+(?:\.\d+)?)-$/,'-$1');
 const R=Math.PI/180,$=id=>document.getElementById(id);
 /* رابط الطالبات ‎#join يفتح الصفحة بنسخة الطالبات، و‎#teacher يرجعها لنسخة المعلمة */
 try{if(location.hash==='#teacher')sessionStorage.removeItem('transl-stu');else if(location.hash==='#join')sessionStorage.setItem('transl-stu','1');if(sessionStorage.getItem('transl-stu')==='1')document.body.classList.add('stu')}catch(e){if(location.hash==='#join')document.body.classList.add('stu')}

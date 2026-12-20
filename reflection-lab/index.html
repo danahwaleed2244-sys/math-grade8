@@ -585,7 +585,8 @@ button[aria-pressed=true]{background:#D3ECE7}
 <script>
 {
 const AR=n=>String(n).replace(/-/g,'−').replace(/\./g,'٫').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-const EN=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٫,،]/g,'.').replace(/[−–]/g,'-').replace(/\s|°/g,'');
+const EN0=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٫,،]/g,'.').replace(/[−–—‐‑‒﹣－]/g,'-').replace(/[\s°\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]/g,'');
+const EN=s=>EN0(s).replace(/^(\d+(?:\.\d+)?)-$/,'-$1');
 const R=Math.PI/180,$=id=>document.getElementById(id);
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rnd(0,a.length-1)];
 const CLASSES={'ثاني متوسط':["تالا ع","تالا م","تالين","جمانه","جوانا","حور","ديم","ديما","ربا","ربى","رغد","ريفال","رينا","علياء","عليشا","غدير","غنى ف","غنى م","فيروز","لمى","وضحى"]};

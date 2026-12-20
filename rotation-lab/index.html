@@ -562,7 +562,7 @@ button[aria-pressed=true]{background:#EEEAFB}
 <script>
 {
 const AR=n=>String(n).replace(/^-/,'').replace(/\./g,'٫').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+(String(n)[0]==='-'?'−':'');
-const EN0=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٫,،]/g,'.').replace(/[−–]/g,'-').replace(/\s|°/g,'');
+const EN0=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٫,،]/g,'.').replace(/[−–—‐‑‒﹣－]/g,'-').replace(/[\s°\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]/g,'');
 const EN=s=>{const r=EN0(s);return r.replace(/^(\d+(?:\.\d+)?)-$/,'-$1')};
 const R=Math.PI/180,$=id=>document.getElementById(id);
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rnd(0,a.length-1)];
@@ -894,17 +894,23 @@ initPads();
   el.parentNode.insertBefore(w,el);w.appendChild(el);w.appendChild(tag);
   Object.defineProperty(el,'value',{configurable:true,
     get(){const r=nd.get.call(this);return this._neg&&r?r+'−':r},
-    set(v){v=String(v==null?'':v);nd.set.call(this,v.replace(/[−–\-]/g,''));this._neg=/[−–\-]/.test(v);this._tag.hidden=!this._neg}});
+    set(v){v=String(v==null?'':v);nd.set.call(this,v.replace(/[−–—‐‑‒﹣－\-]/g,''));this._neg=/[−–—‐‑‒﹣－\-]/.test(v);this._tag.hidden=!this._neg}});
   el.value=nd.get.call(el);
  }
  const scan=root=>{if(!root.querySelectorAll)return;const list=[...root.querySelectorAll('main input[type=text]')];if(root.matches&&root.matches('main input[type=text]'))list.push(root);list.forEach(el=>{if(isAns(el))up(el)})};
  const start=()=>{scan(document.body);
   /* أي علامة ناقص تنكتب في الحقل (من لوحة الجوال أو غيرها) تتحول إلى زر الإشارة على اليمين */
   document.addEventListener('input',e=>{const el=e.target;if(!el||!el._sg)return;
-   const nat=nd.get.call(el);if(!/[−–\-]/.test(nat))return;
-   el._neg=true;el._tag.hidden=false;nd.set.call(el,nat.replace(/[−–\-]/g,''));},true);
+   const nat=nd.get.call(el);if(!/[−–—‐‑‒﹣－\-]/.test(nat))return;
+   el._neg=true;el._tag.hidden=false;nd.set.call(el,nat.replace(/[−–—‐‑‒﹣－\-]/g,''));},true);
+  document.addEventListener('keydown',e=>{const el=e.target;if(!el||!el._sg||!el._neg||e.key!=='Backspace')return;const n=nd.get.call(el).length;
+   if(n&&(el.selectionStart!==n||el.selectionEnd!==n))return;e.preventDefault();el._neg=false;el._tag.hidden=true;el.dispatchEvent(new Event('input',{bubbles:true}))},true);
   new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)scan(n)}))).observe(document.body,{childList:true,subtree:true});
   document.getElementById('kp').addEventListener('click',e=>{
+   const del=e.target.closest('[data-kp="del"]');
+   if(del){const el=document.activeElement;if(!el||!el._sg||!el._neg)return;const n=nd.get.call(el).length;
+    if(el.selectionStart!=null&&(el.selectionStart!==n||el.selectionEnd!==n)&&n)return;
+    e.stopImmediatePropagation();el._neg=false;el._tag.hidden=true;el.dispatchEvent(new Event('input',{bubbles:true}));return}
    if(!e.target.closest('[data-kp="−"]'))return;
    const el=document.activeElement;if(!el||!el._sg)return;
    e.stopImmediatePropagation();
