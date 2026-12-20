@@ -251,7 +251,8 @@ h2[data-pg]::after{content:attr(data-pg);display:inline-block;margin-inline-star
 <script>/* تخزين مستقل لهذه الصفحة: لا يختلط بصفحات الدروس */
 (function(){try{var P='xlabs:'+location.pathname.split('/').pop()+':',S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;
 S.getItem=function(k){return g.call(this,P+k)};S.setItem=function(k,v){return s.call(this,P+k,v)};S.removeItem=function(k){return r.call(this,P+k)}}catch(e){}})();</script>
-<style>#xRest{display:none!important}#openChal,#openJoin{display:none!important}#wCls{display:none!important}
+<style>#xRest{display:none!important}#openChal,#openJoin,#openWheel,#wheel{display:none!important}
+.xq{background:#FFF8E6;border-right:5px solid #E0A526;border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:17px;line-height:2;color:#2b3445}#wCls{display:none!important}
 .xback{display:inline-block;margin-bottom:6px;font-weight:700;text-decoration:none;color:inherit;border:2px solid currentColor;border-radius:999px;padding:4px 14px;font-size:15px;opacity:.85}
 #teams .tmRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0;font-size:19px;font-weight:700}
 #teams .tmRow span.sc{display:inline-block;min-width:54px;text-align:center;font-size:28px}
@@ -429,7 +430,7 @@ S.getItem=function(k){return g.call(this,P+k)};S.setItem=function(k,v){return s.
 <div class="grp"><button type="button" data-sc="-1" aria-label="للأعلى">▲</button><button type="button" data-sc="1" aria-label="للأسفل">▼</button></div>
 <div class="grp"><button type="button" id="penClear">مسح الكل</button><button type="button" id="penClose" aria-label="إغلاق القلم">✕</button></div>
 </div>
-<div class="dock"><button type="button" id="openTeams">تحدي الصف</button><button type="button" id="openChal">تحدي الصف</button><button type="button" id="openJoin">انضمي للتحدي</button><button type="button" id="openPen">القلم</button><button type="button" id="openCalc">الحاسبة</button><button type="button" id="openTimer">المؤقت</button><button type="button" id="openWheel">عجلة الأسماء</button><button type="button" id="openWB" aria-pressed="false">السبورة</button></div>
+<div class="dock"><button type="button" id="openChal">تحدي الصف</button><button type="button" id="openJoin">انضمي للتحدي</button><button type="button" id="openPen">القلم</button><button type="button" id="openCalc">الحاسبة</button><button type="button" id="openTimer">المؤقت</button><button type="button" id="openWheel">عجلة الأسماء</button><button type="button" id="openWB" aria-pressed="false">السبورة</button></div>
 <dialog id="hwResG" style="max-width:min(96vw,980px)"><div class="dlg">
 <header><h3 id="hwResTitleG">نتائج واجب الحصة الثانية</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
 <p class="idea" id="hwResInfoG" style="margin:0">جارٍ الاتصال…</p>
@@ -1348,18 +1349,5 @@ HW2.forEach((e,i)=>{if(e.lab)tryLab(document.querySelectorAll('#hwSec2 .exc')[i]
   hd.addEventListener('pointerup',en);hd.addEventListener('pointercancel',en);addEventListener('resize',()=>{if(D.open)place(D.offsetLeft,D.offsetTop)})}
 })();
 </script>
-<dialog id="teams"><div class="dlg">
-<header><h3>تحدي الصف</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
-<div class="tmRow"><b>الفريق الأول</b><span class="sc" id="tmS1">٠</span><span><button type="button" data-team="1" data-d="1">+١</button><button type="button" data-team="1" data-d="-1">−١</button></span></div>
-<div class="tmRow"><b>الفريق الثاني</b><span class="sc" id="tmS2">٠</span><span><button type="button" data-team="2" data-d="1">+١</button><button type="button" data-team="2" data-d="-1">−١</button></span></div>
-<div class="row" style="justify-content:center"><button type="button" id="tmReset">تصفير النقاط</button></div>
-</div></dialog>
-<script>(function(){var D=document.getElementById('teams'),sc={1:0,2:0};
-var ar=function(n){var t=String(Math.abs(n)).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]});return n<0?t+'−':t};
-var paint=function(){document.getElementById('tmS1').textContent=ar(sc[1]);document.getElementById('tmS2').textContent=ar(sc[2])};
-document.getElementById('openTeams').addEventListener('click',function(){D.showModal()});
-D.querySelectorAll('[data-team]').forEach(function(b){b.addEventListener('click',function(){sc[b.dataset.team]+=Number(b.dataset.d);paint()})});
-document.getElementById('tmReset').addEventListener('click',function(){sc[1]=0;sc[2]=0;paint()});
-D.querySelector('[data-close]').addEventListener('click',function(){D.close()});})();</script>
 </body>
 </html>

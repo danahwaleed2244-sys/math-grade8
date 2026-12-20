@@ -345,7 +345,8 @@ button[aria-pressed=true]{background:#D3ECE7}
 <script>/* تخزين مستقل لهذه الصفحة: لا يختلط بصفحات الدروس */
 (function(){try{var P='xlabs:'+location.pathname.split('/').pop()+':',S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;
 S.getItem=function(k){return g.call(this,P+k)};S.setItem=function(k,v){return s.call(this,P+k,v)};S.removeItem=function(k){return r.call(this,P+k)}}catch(e){}})();</script>
-<style>#xRest{display:none!important}#openChal,#openJoin{display:none!important}#wCls{display:none!important}
+<style>#xRest{display:none!important}#openChal,#openJoin,#openWheel,#wheel{display:none!important}
+.xq{background:#FFF8E6;border-right:5px solid #E0A526;border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:17px;line-height:2;color:#2b3445}#wCls{display:none!important}
 .xback{display:inline-block;margin-bottom:6px;font-weight:700;text-decoration:none;color:inherit;border:2px solid currentColor;border-radius:999px;padding:4px 14px;font-size:15px;opacity:.85}
 #teams .tmRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0;font-size:19px;font-weight:700}
 #teams .tmRow span.sc{display:inline-block;min-width:54px;text-align:center;font-size:28px}
@@ -534,7 +535,7 @@ S.getItem=function(k){return g.call(this,P+k)};S.setItem=function(k,v){return s.
 <div class="grp"><button type="button" data-sc="-1" aria-label="للأعلى">▲</button><button type="button" data-sc="1" aria-label="للأسفل">▼</button></div>
 <div class="grp"><button type="button" id="penClear">مسح الكل</button><button type="button" id="penClose" aria-label="إغلاق القلم">✕</button></div>
 </div>
-<div class="dock"><button type="button" id="openTeams">تحدي الصف</button><button type="button" id="openChal">تحدي الصف</button><button type="button" id="openJoin">انضمي للتحدي</button><button type="button" id="openPen">القلم</button><button type="button" id="openCalc">الحاسبة</button><button type="button" id="openTimer">المؤقت</button><button type="button" id="openWheel">عجلة الأسماء</button><button type="button" id="openWB" aria-pressed="false">السبورة</button></div>
+<div class="dock"><button type="button" id="openChal">تحدي الصف</button><button type="button" id="openJoin">انضمي للتحدي</button><button type="button" id="openPen">القلم</button><button type="button" id="openCalc">الحاسبة</button><button type="button" id="openTimer">المؤقت</button><button type="button" id="openWheel">عجلة الأسماء</button><button type="button" id="openWB" aria-pressed="false">السبورة</button></div>
 <dialog id="hwRes" style="max-width:min(96vw,980px)"><div class="dlg">
 <header><h3 id="hwResTitle">نتائج الواجب</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
 <p class="idea" id="hwResInfo" style="margin:0">جارٍ الاتصال…</p>
@@ -1396,6 +1397,15 @@ $('jLeave').addEventListener('click',()=>{jShow(1);$('jPin').value=AR(SJ.pin);se
  try{const p=JSON.parse(localStorage.getItem(KP)||'null');if(p&&p[0]){[W.style.left,W.style.top,W.style.width,W.style.height]=p;W.classList.add('free')}}catch(e){}
  W.querySelector('[data-a="side"]').addEventListener('click',e=>{if(W.classList.contains('free')){e.currentTarget.dataset.wasFree=1;W.classList.remove('free');W.style.left=W.style.top=W.style.width=W.style.height='';try{localStorage.removeItem(KP)}catch(e){}}},true)}
 
+/* نص السؤال في قاعدة السهم، يتغير مع الشكل */
+(function(){var sel=document.getElementById('arSel'),C=document.querySelector('#arLab .arCtl');if(!sel||!C)return;
+var q=document.createElement('p');q.className='xq';q.id='xQ';C.parentNode.insertBefore(q,C.nextSibling);
+var ARP=[{h:'مثال ٢',N:['ع','ك','ل'],O:EX2.pts,r:[2,-5]},{h:'مثال ٣',N:['س','ص','ع'],O:EX3.pts,r:[-2,-3]},
+ {h:'تحقّق من فهمك (ب)',N:['أ','ب','جـ'],O:[[4,-3],[0,2],[5,1]],r:[0,-2]},{h:'تحقّق من فهمك (جـ)',N:['أ','ب','جـ'],O:[[4,-3],[0,2],[5,1]],r:[-4,3]}];
+function upd(){var p=ARP[+sel.value]||ARP[0];
+ q.innerHTML='<b>'+p.h+':</b> ارسمي △ '+p.N.join(' ')+' الذي إحداثيات رؤوسه '+p.N.map(function(n,i){return n+' '+PH(p.O[i][0],p.O[i][1])}).join('، ')+'، ثم اكتبي إحداثيات رؤوس صورته بعد انسحاب '+PH(p.r[0],p.r[1])+'.'}
+sel.addEventListener('change',upd);upd();})();
+
 }
 
 </script>
@@ -1466,18 +1476,5 @@ $('jLeave').addEventListener('click',()=>{jShow(1);$('jPin').value=AR(SJ.pin);se
  cq('cmReset').addEventListener('click',reset)}
 })();
 </script>
-<dialog id="teams"><div class="dlg">
-<header><h3>تحدي الصف</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
-<div class="tmRow"><b>الفريق الأول</b><span class="sc" id="tmS1">٠</span><span><button type="button" data-team="1" data-d="1">+١</button><button type="button" data-team="1" data-d="-1">−١</button></span></div>
-<div class="tmRow"><b>الفريق الثاني</b><span class="sc" id="tmS2">٠</span><span><button type="button" data-team="2" data-d="1">+١</button><button type="button" data-team="2" data-d="-1">−١</button></span></div>
-<div class="row" style="justify-content:center"><button type="button" id="tmReset">تصفير النقاط</button></div>
-</div></dialog>
-<script>(function(){var D=document.getElementById('teams'),sc={1:0,2:0};
-var ar=function(n){var t=String(Math.abs(n)).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]});return n<0?t+'−':t};
-var paint=function(){document.getElementById('tmS1').textContent=ar(sc[1]);document.getElementById('tmS2').textContent=ar(sc[2])};
-document.getElementById('openTeams').addEventListener('click',function(){D.showModal()});
-D.querySelectorAll('[data-team]').forEach(function(b){b.addEventListener('click',function(){sc[b.dataset.team]+=Number(b.dataset.d);paint()})});
-document.getElementById('tmReset').addEventListener('click',function(){sc[1]=0;sc[2]=0;paint()});
-D.querySelector('[data-close]').addEventListener('click',function(){D.close()});})();</script>
 </body>
 </html>

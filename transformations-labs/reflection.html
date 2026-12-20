@@ -317,7 +317,8 @@ button[aria-pressed=true]{background:#D3ECE7}
 <script>/* تخزين مستقل لهذه الصفحة: لا يختلط بصفحات الدروس */
 (function(){try{var P='xlabs:'+location.pathname.split('/').pop()+':',S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;
 S.getItem=function(k){return g.call(this,P+k)};S.setItem=function(k,v){return s.call(this,P+k,v)};S.removeItem=function(k){return r.call(this,P+k)}}catch(e){}})();</script>
-<style>#xRest{display:none!important}#openChal,#openJoin{display:none!important}#wCls{display:none!important}
+<style>#xRest{display:none!important}#openChal,#openJoin,#openWheel,#wheel{display:none!important}
+.xq{background:#FFF8E6;border-right:5px solid #E0A526;border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:17px;line-height:2;color:#2b3445}#wCls{display:none!important}
 .xback{display:inline-block;margin-bottom:6px;font-weight:700;text-decoration:none;color:inherit;border:2px solid currentColor;border-radius:999px;padding:4px 14px;font-size:15px;opacity:.85}
 #teams .tmRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0;font-size:19px;font-weight:700}
 #teams .tmRow span.sc{display:inline-block;min-width:54px;text-align:center;font-size:28px}
@@ -531,7 +532,7 @@ S.getItem=function(k){return g.call(this,P+k)};S.setItem=function(k,v){return s.
 <div class="grp"><button type="button" data-sc="-1" aria-label="للأعلى">▲</button><button type="button" data-sc="1" aria-label="للأسفل">▼</button></div>
 <div class="grp"><button type="button" id="penClear">مسح الكل</button><button type="button" id="penClose" aria-label="إغلاق القلم">✕</button></div>
 </div>
-<div class="dock"><button type="button" id="openTeams">تحدي الصف</button><button type="button" id="openChal">تحدي الصف</button><button type="button" id="openJoin">انضمي للتحدي</button><button type="button" id="openPen">القلم</button><button type="button" id="openCalc">الحاسبة</button><button type="button" id="openTimer">المؤقت</button><button type="button" id="openWheel">عجلة الأسماء</button><button type="button" id="openWB" aria-pressed="false">السبورة</button></div>
+<div class="dock"><button type="button" id="openChal">تحدي الصف</button><button type="button" id="openJoin">انضمي للتحدي</button><button type="button" id="openPen">القلم</button><button type="button" id="openCalc">الحاسبة</button><button type="button" id="openTimer">المؤقت</button><button type="button" id="openWheel">عجلة الأسماء</button><button type="button" id="openWB" aria-pressed="false">السبورة</button></div>
 <dialog id="hwRes" style="max-width:min(96vw,980px)"><div class="dlg">
 <header><h3 id="hwResTitle">نتائج الواجب</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
 <p class="idea" id="hwResInfo" style="margin:0">جارٍ الاتصال…</p>
@@ -1565,6 +1566,26 @@ window.addEventListener('resize',sizeCanvas);
 document.querySelectorAll('[data-lab]').forEach(function(b){b.addEventListener('click',function(){loadLab(['ق','ل','ك'],[[1,-1],[5,-3],[2,-4]],b.getAttribute('data-ax'),false);$('labCard').scrollIntoView({behavior:'smooth'});});});
 function place(){var p=location.hash==='#p2'?'lab2':'lab1',s=$(p),c=$('labCard');if(s&&c&&c.parentNode!==s){s.appendChild(c);}sizeCanvas();}
 window.addEventListener('hashchange',function(){setTimeout(place,0);});place();
+/* نص السؤال فوق المختبر، يتغير مع الشكل والمحور */
+(function(){var B=document.getElementById('labCard');if(!B)return;
+var AR=function(n){return String(n).replace(/-/g,'−').replace(/\./g,'٫').replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})},PH=function(x,y){return '<span class="prh">('+AR(x)+' ، '+AR(y)+')</span>'};
+var q=document.createElement('p');q.className='xq';q.id='xQ';B.insertBefore(q,B.firstChild);
+var AXN={x:'محور السينات',y:'محور الصادات'};
+var BOOK={ex2:'ارسمي △ ل ن ر، الذي إحداثيات رؤوسه ل '+PH(-3,4)+'، ن '+PH(4,2)+'، ر '+PH(-1,1)+'، ثم ارسمي صورة المثلث بالانعكاس حول محور السينات، واكتبي إحداثيات رؤوس الصورة.',
+ ex3:'ارسمي الرباعي أ ب جـ د الذي إحداثيات رؤوسه أ '+PH(-4,1)+'، ب '+PH(-2,3)+'، جـ '+PH(0,-3)+'، د '+PH(-3,-2)+'، ثم ارسمي صورة الشكل بالانعكاس حول محور الصادات، واكتبي إحداثيات رؤوس الصورة.'};
+function sameP(p){return p&&p.pts&&p.pts.length===L.pts.length&&p.pts.every(function(a,i){return a[0]===L.pts[i].x&&a[1]===L.pts[i].y})}
+function same(p){return sameP(p)&&p.axis===L.axis}
+function upd(){var p=PRESETS.filter(same)[0],n=L.pts.length,ax=AXN[L.axis]||'المحور';
+ var v=L.names.map(function(m,i){return m+' '+PH(L.pts[i].x,L.pts[i].y)}).join('، ');
+ if(p&&BOOK[p.id]){q.innerHTML='<b>'+p.label.split(' : ')[0]+':</b> '+BOOK[p.id];return}
+ var LD={'تحقق':'تحقّق من فهمك','تأكد ١':'تأكّد ١','تأكد ٢':'تأكّد ٢','تدرب ٦':'تدرّب ٦','تدرب ٧':'تدرّب ٧'},h=p?p.label.split(' : ')[0]:'';var lead=p?'<b>'+(LD[h]||h)+':</b> ':'<b>السؤال:</b> ';
+ var pn=p||PRESETS.filter(sameP)[0];var nm=pn?pn.label.split(' : ')[1].replace(/\s*\(.*\)\s*$/,''):(n===2?'القطعة المستقيمة':n===3?'الشكل':'الشكل');
+ if(n===1){q.innerHTML=lead+'ارسمي النقطة '+v+'، ثم ارسمي صورتها بالانعكاس حول '+ax+'، واكتبي إحداثيي الصورة.';return}
+ q.innerHTML=lead+'ارسمي '+nm+' الذي إحداثيات رؤوسه '+v+'، ثم ارسمي صورته بالانعكاس حول '+ax+'، واكتبي إحداثيات رؤوس الصورة.'}
+var t=0,later=function(){clearTimeout(t);t=setTimeout(upd,30)};
+['click','change','pointerup','input'].forEach(function(e){document.addEventListener(e,later,true)});
+var sel=document.getElementById('presetSel');if(sel){sel.value='ex2';sel.dispatchEvent(new Event('change'))}upd();})();
+
 })();
 
 
@@ -1601,18 +1622,5 @@ box.querySelectorAll('[data-m]').forEach(function(b){b.addEventListener('click',
 draw();
 })();
 </script>
-<dialog id="teams"><div class="dlg">
-<header><h3>تحدي الصف</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
-<div class="tmRow"><b>الفريق الأول</b><span class="sc" id="tmS1">٠</span><span><button type="button" data-team="1" data-d="1">+١</button><button type="button" data-team="1" data-d="-1">−١</button></span></div>
-<div class="tmRow"><b>الفريق الثاني</b><span class="sc" id="tmS2">٠</span><span><button type="button" data-team="2" data-d="1">+١</button><button type="button" data-team="2" data-d="-1">−١</button></span></div>
-<div class="row" style="justify-content:center"><button type="button" id="tmReset">تصفير النقاط</button></div>
-</div></dialog>
-<script>(function(){var D=document.getElementById('teams'),sc={1:0,2:0};
-var ar=function(n){var t=String(Math.abs(n)).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]});return n<0?t+'−':t};
-var paint=function(){document.getElementById('tmS1').textContent=ar(sc[1]);document.getElementById('tmS2').textContent=ar(sc[2])};
-document.getElementById('openTeams').addEventListener('click',function(){D.showModal()});
-D.querySelectorAll('[data-team]').forEach(function(b){b.addEventListener('click',function(){sc[b.dataset.team]+=Number(b.dataset.d);paint()})});
-document.getElementById('tmReset').addEventListener('click',function(){sc[1]=0;sc[2]=0;paint()});
-D.querySelector('[data-close]').addEventListener('click',function(){D.close()});})();</script>
 </body>
 </html>
