@@ -826,7 +826,7 @@ function makeLab(S,shC,angC,defAng){
   g+=im.map((p,i)=>LAB.ok[i]?rgDot(p,GOLD)+rgLab(p,L[i]+'′',GOLD,im):'').join('');
   $$('labSvg').innerHTML=g;
   $$('ruleBox').textContent='القاعدة: '+RULE[LAB.ang];
-  $$('pairTb').innerHTML='<tr><th>الرأس</th><th>قبل الدوران</th><th>بعد الدوران (س′ ، ص′)</th></tr>'+sh.pts.map((p,k)=>`<tr><td>${L[k]}</td><td>${PT(p)}</td><td dir="ltr"><input type="text" data-k="${k}" data-c="0" inputmode="numeric" value="${LAB.vals[k][0]}" style="width:60px;text-align:center"> ، <input type="text" data-k="${k}" data-c="1" inputmode="numeric" value="${LAB.vals[k][1]}" style="width:60px;text-align:center"> ${LAB.ok[k]?'✓':''}</td></tr>`).join('');
+  $$('pairTb').innerHTML='<tr><th>الرأس</th><th>قبل الدوران</th><th>بعد الدوران (س′ ، ص′)</th></tr>'+sh.pts.map((p,k)=>`<tr><td>${L[k]}</td><td>${PT(p)}</td><td style="white-space:nowrap">(<input type="text" dir="ltr" data-k="${k}" data-c="0" inputmode="numeric" placeholder="س′" value="${LAB.vals[k][0]}" style="width:60px;text-align:center"> ، <input type="text" dir="ltr" data-k="${k}" data-c="1" inputmode="numeric" placeholder="ص′" value="${LAB.vals[k][1]}" style="width:60px;text-align:center">) ${LAB.ok[k]?'✓':''}</td></tr>`).join('');
   document.querySelectorAll('.'+shC).forEach(b=>b.setAttribute('aria-pressed',b.dataset.sh===LAB.sh));
   document.querySelectorAll('.'+angC).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ang===LAB.ang));
  }
@@ -838,7 +838,7 @@ function makeLab(S,shC,angC,defAng){
   $$('labNote').textContent=bad?'بعض الإحداثيات غير صحيحة، راجعي الخانات التي بدون ✓.':'كل الرؤوس صحيحة، ظهرت الصورة كاملة.';
   labDraw();
  });
- $$('labShow').addEventListener('click',()=>{const sh=SHAPES[LAB.sh],im=sh.pts.map(p=>rotp(p,LAB.ang));LAB.ok=im.map(()=>true);LAB.vals=im.map(p=>[String(p[0]),String(p[1])]);$$('labNote').textContent='';labDraw()});
+ $$('labShow').addEventListener('click',()=>{const sh=SHAPES[LAB.sh],im=sh.pts.map(p=>rotp(p,LAB.ang));LAB.ok=im.map(()=>true);LAB.vals=im.map(p=>[AR(p[0]),AR(p[1])]);$$('labNote').textContent='';labDraw()});
  document.querySelectorAll('.'+shC).forEach(b=>b.addEventListener('click',()=>{LAB.sh=b.dataset.sh;labReset();$$('labNote').textContent='';labDraw()}));
  document.querySelectorAll('.'+angC).forEach(b=>b.addEventListener('click',()=>{LAB.ang=+b.dataset.ang;labReset();$$('labNote').textContent='';labDraw()}));
  labReset();labDraw();
@@ -895,6 +895,7 @@ initPads();
   Object.defineProperty(el,'value',{configurable:true,
     get(){const r=nd.get.call(this);return this._neg&&r?r+'−':r},
     set(v){v=String(v==null?'':v);nd.set.call(this,v.replace(/[−–\-]/g,''));this._neg=/[−–\-]/.test(v);this._tag.hidden=!this._neg}});
+  el.value=nd.get.call(el);
  }
  const scan=root=>{if(!root.querySelectorAll)return;const list=[...root.querySelectorAll('main input[type=text]')];if(root.matches&&root.matches('main input[type=text]'))list.push(root);list.forEach(el=>{if(isAns(el))up(el)})};
  const start=()=>{scan(document.body);
