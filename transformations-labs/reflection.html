@@ -1522,8 +1522,8 @@ function refresh(){renderRule();renderTable();renderProps();draw();}
 function renderRule(){
   var ax=L.axis==='x';
   $('ruleBox').innerHTML=ax?
-   'الانعكاس حول محور السينات: <span class="pair">(س، ص)</span> ← <span class="pair">(س، <span class="ch n">−ص</span>)</span>':
-   'الانعكاس حول محور الصادات: <span class="pair">(س، ص)</span> ← <span class="pair">(<span class="ch n">−س</span>، ص)</span>';
+   'الانعكاس حول محور السينات: <span class="pair">(س، ص)</span> ← <span class="pair">(س، <span class="ch n"><span dir="ltr" style="unicode-bidi:isolate">ص−</span></span>)</span>':
+   'الانعكاس حول محور الصادات: <span class="pair">(س، ص)</span> ← <span class="pair">(<span class="ch n"><span dir="ltr" style="unicode-bidi:isolate">س−</span></span>، ص)</span>';
   $('axNote').innerHTML=ax?
    'لاحظي أن إشارة الإحداثي <b>الصادي</b> للصورة هي عكس إشارة الإحداثي الصادي للنقطة الأصلية، أما الإحداثي السيني فلا يتغير. إذا وقعت النقطة على محور السينات (ص = ٠) فلا تتغير.':
    'لاحظي أن إشارة الإحداثي <b>السيني</b> للصورة هي عكس إشارة الإحداثي السيني للنقطة الأصلية، أما الإحداثي الصادي فلا يتغير. إذا وقعت النقطة على محور الصادات (س = ٠) فلا تتغير.';
