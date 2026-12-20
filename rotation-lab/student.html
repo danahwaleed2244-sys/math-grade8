@@ -909,6 +909,23 @@ initPads();
  cq('cmNext').addEventListener('click',()=>{stop();if(i>=STEPS.length)return;next()});
  cq('cmReset').addEventListener('click',reset);
 })();
+/* إشارة السالب على يمين العدد والمتغير في كل نص الصفحة (ص− ، ٣−):
+   كل حد سالب يُعزل باتجاه من اليسار إلى اليمين، فتبقى الإشارة على يمينه في كل المتصفحات */
+(function(){
+ const RX=/(?:[٠-٩]+(?:٫[٠-٩]+)?|[سص]′?)−/g;
+ const skip=el=>!el||el.closest('svg,script,style,textarea,select,option,.sgfix,#kp');
+ function fixNode(t){const v=t.nodeValue;RX.lastIndex=0;if(!RX.test(v)||skip(t.parentElement))return;
+  const f=document.createDocumentFragment();let last=0;RX.lastIndex=0;let m;
+  while((m=RX.exec(v))){if(m.index>last)f.appendChild(document.createTextNode(v.slice(last,m.index)));
+   const sp=document.createElement('span');sp.className='sgfix';sp.dir='ltr';sp.style.unicodeBidi='isolate';sp.style.whiteSpace='nowrap';sp.textContent=m[0];f.appendChild(sp);last=m.index+m[0].length}
+  if(last<v.length)f.appendChild(document.createTextNode(v.slice(last)));
+  t.parentNode.replaceChild(f,t)}
+ function scan(root){if(root.nodeType===3){fixNode(root);return}if(root.nodeType!==1||skip(root))return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const list=[];while(w.nextNode())list.push(w.currentNode);list.forEach(fixNode)}
+ const go=()=>{scan(document.body);
+  new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='characterData')fixNode(m.target);else m.addedNodes.forEach(scan)})).observe(document.body,{childList:true,subtree:true,characterData:true})};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
 /* إشارة السالب: زر على يمين الرقم، والحقل يحفظ الإشارة للتصحيح */
 (function(){
  const nd=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
