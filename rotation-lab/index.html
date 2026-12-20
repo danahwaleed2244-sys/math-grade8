@@ -845,13 +845,14 @@ function makeLab(S,shC,angC,defAng){
  function labFrame(t,done){
   const sh=SHAPES[LAB.sh],L=sh.labels,A=LAB.ang,r=t*Math.PI/180,c=Math.cos(r),s=Math.sin(r);
   const cur=sh.pts.map(p=>done?rotp(p,A):[p[0]*c-p[1]*s,p[0]*s+p[1]*c]);
-  const p0=sh.pts[0],a0=Math.atan2(p0[1],p0[0]),R=Math.max(28,Math.hypot(p0[0],p0[1])*GS*0.5);
+  const fi=sh.pts.reduce((m,p,i)=>Math.hypot(p[0],p[1])>Math.hypot(sh.pts[m][0],sh.pts[m][1])?i:m,0),p0=sh.pts[fi],a0=Math.atan2(p0[1],p0[0]),R=Math.max(28,Math.hypot(p0[0],p0[1])*GS*0.6);
   const ax=a=>GC+R*Math.cos(a),ay=a=>GC-R*Math.sin(a);
   let g=rgBase()+rgPoly(sh.pts,PRI,PRI)+sh.pts.map((p,i)=>rgLab(p,L[i],PRI,sh.pts)).join('');
   g+=`<line x1="${GC}" y1="${GC}" x2="${gX(p0[0])}" y2="${gY(p0[1])}" stroke="${PRI}" stroke-width="2" stroke-dasharray="6 5"/>`;
   if(t>0.5){const a1=a0+r;g+=`<path d="M${ax(a0)} ${ay(a0)} A${R} ${R} 0 ${t>180?1:0} 0 ${ax(a1)} ${ay(a1)}" fill="none" stroke="#BE123C" stroke-width="2.6"/>`;
-   const am=a0+r/2;g+=`<text x="${GC+(R+20)*Math.cos(am)}" y="${GC-(R+20)*Math.sin(am)+6}" text-anchor="middle" font-size="17" font-weight="800" fill="#BE123C">${AR(Math.round(t))}°</text>`}
-  g+=`<line x1="${GC}" y1="${GC}" x2="${gX(cur[0][0])}" y2="${gY(cur[0][1])}" stroke="${GOLD}" stroke-width="2" stroke-dasharray="6 5"/>`;
+  }
+  g+=`<rect x="300" y="8" width="92" height="34" rx="10" fill="#fff" stroke="#BE123C" stroke-width="2"/><text x="346" y="32" text-anchor="middle" font-size="19" font-weight="800" fill="#BE123C">${AR(Math.round(t))}°</text>`;
+  g+=`<line x1="${GC}" y1="${GC}" x2="${gX(cur[fi][0])}" y2="${gY(cur[fi][1])}" stroke="${GOLD}" stroke-width="2" stroke-dasharray="6 5"/>`;
   g+=rgPoly(cur,GOLD,GOLD)+cur.map(p=>rgDot(p,GOLD)).join('');
   if(done)g+=cur.map((p,i)=>rgLab(p,L[i]+'′',GOLD,cur)).join('');
   g+=`<circle cx="${GC}" cy="${GC}" r="5" fill="#BE123C"/>`;
