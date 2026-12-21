@@ -334,6 +334,28 @@ button[aria-pressed=true]{background:#EEEAFB}
 <div class="rrule">الدوران ١٨٠°: (س ، ص) ← (س− ، ص−)<br><span class="note">نثبّت مكان الإحداثيين ونغيّر إشارة السين والصاد</span></div>
 <div class="rrule">الدوران ٢٧٠°: (س ، ص) ← (ص ، س−)<br><span class="note">نبدّل مكان الإحداثيين ونغيّر إشارة السين</span></div>
 </div>
+<div class="box tvBox" id="tvBox">
+<style>
+.tvBox .tvRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.tvL{font-weight:800;color:var(--ink);margin-inline-end:4px}
+.tvb,.tvp{font:800 18px 'Cairo',sans-serif;padding:8px 14px;border:2px solid #D8D2EA;border-radius:12px;background:#fff;color:var(--ink);cursor:pointer;min-height:44px}
+.tvb.on,.tvp.on{background:#EEEAFB;border-color:#5B4BA8}
+.tvn{font:800 18px 'Cairo',sans-serif;padding:10px 18px;border-radius:12px;background:#C8891C;color:#fff;border:0;cursor:pointer;min-height:44px}
+.tvBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;align-items:center}
+.tvSvg{width:100%;max-width:300px;background:#fff;border:2px solid #E4E0EF;border-radius:12px}
+.tvSteps{font:700 18px 'Cairo',sans-serif;line-height:1.9}
+.tvSteps .st{padding:6px 10px;border-radius:10px;background:#F4F1FB;margin:4px 0}
+.tvSteps .st.cur{background:#FFF4D9;border:2px solid #C8891C}
+@media(max-width:600px){.tvBody{grid-template-columns:1fr}}
+</style>
+<p class="idea">اختاري الزاوية والنقطة، ثم اضغطي «الخطوة التالية» وشوفي كيف تتبدّل الإحداثيات وتتغيّر الإشارة. كل زاوية لها طريقة واحدة تتكرر، فلاحظي الفرق بين الزوايا الثلاث.</p>
+<div class="tvRow"><span class="tvL">الزاوية:</span><button class="tvb" data-a="90">٩٠°</button><button class="tvb" data-a="180">١٨٠°</button><button class="tvb" data-a="270">٢٧٠°</button></div>
+<div class="tvRow"><span class="tvL">النقطة:</span><button class="tvp" data-p='[2,3]'>(٢ ، ٣)</button><button class="tvp" data-p='[-1,4]'>(١− ، ٤)</button><button class="tvp" data-p='[-3,-2]'>(٣− ، ٢−)</button><button class="tvp" data-p='[4,-1]'>(٤ ، ١−)</button></div>
+<div class="tvBody">
+<svg id="tvSvg" class="tvSvg" viewBox="-6 -6 12 12" role="img" aria-label="شبكة الإحداثيات"></svg>
+<div><div class="tvSteps" id="tvSteps"></div><div class="tvRow"><button class="tvn" id="tvNext" type="button">الخطوة التالية</button><button class="tvb" id="tvRst" type="button">إعادة</button></div></div>
+</div>
+</div>
 </div></section>
 
 <section class="band" style="padding-bottom:0"><div class="wrap"><div class="toc" data-toc="p1"></div></div></section>
@@ -965,6 +987,64 @@ initPads();
   },true);
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+/* شرح تفاعلي: تبدّل الإحداثيات وتغيّر الإشارة حسب الزاوية */
+(function(){
+ const init=()=>{
+  const box=document.getElementById('tvBox'); if(!box)return;
+  const svg=document.getElementById('tvSvg'), stepsEl=document.getElementById('tvSteps'), nextB=document.getElementById('tvNext');
+  let ang=90, P=[2,3], st=0;
+  const neg=n=>n===0?0:-n;
+  function steps(){
+   const x=P[0], y=P[1];
+   const o=[{t:'النقطة الأصلية '+PT([x,y]),p:[x,y]}];
+   if(ang===90){
+    o.push({t:'نبدّل مكان الإحداثيين: '+PT([y,x]),p:[y,x]});
+    o.push({t:'نغيّر إشارة الصاد، وهي الآن في المكان الأول: '+PT([neg(y),x]),p:[neg(y),x]});
+   }
+   if(ang===180){
+    o.push({t:'نغيّر إشارة السين: '+PT([neg(x),y]),p:[neg(x),y]});
+    o.push({t:'ونغيّر إشارة الصاد: '+PT([neg(x),neg(y)]),p:[neg(x),neg(y)]});
+   }
+   if(ang===270){
+    o.push({t:'نبدّل مكان الإحداثيين: '+PT([y,x]),p:[y,x]});
+    o.push({t:'نغيّر إشارة السين، وهي الآن في المكان الثاني: '+PT([y,neg(x)]),p:[y,neg(x)]});
+   }
+   return o;
+  }
+  function draw(cur){
+   let g='';
+   for(let i=-6;i<=6;i++){g+=`<line x1="${i}" y1="-6" x2="${i}" y2="6" stroke="#E4E0EF" stroke-width="0.05"/><line x1="-6" y1="${i}" x2="6" y2="${i}" stroke="#E4E0EF" stroke-width="0.05"/>`}
+   g+='<line x1="-6" y1="0" x2="6" y2="0" stroke="#2A2540" stroke-width="0.12"/><line x1="0" y1="-6" x2="0" y2="6" stroke="#2A2540" stroke-width="0.12"/>';
+   const o=P, c=cur.p;
+   g+=`<line x1="0" y1="0" x2="${o[0]}" y2="${-o[1]}" stroke="#8A80B0" stroke-width="0.08" stroke-dasharray="0.3 0.2"/>`;
+   g+=`<line x1="0" y1="0" x2="${c[0]}" y2="${-c[1]}" stroke="#C8891C" stroke-width="0.12"/>`;
+   g+=`<circle cx="${o[0]}" cy="${-o[1]}" r="0.3" fill="#8A80B0"/><circle cx="${c[0]}" cy="${-c[1]}" r="0.36" fill="#C8891C"/>`;
+   g+=`<text x="${o[0]+0.4}" y="${-o[1]-0.4}" font-size="0.9" font-weight="800" fill="#4B4672">أ</text>`;
+   g+=`<text x="${c[0]+0.4}" y="${-c[1]-0.4}" font-size="0.9" font-weight="800" fill="#8A5A0B">أ′</text>`;
+   svg.innerHTML=g;
+  }
+  function mark(){
+   box.querySelectorAll('[data-a]').forEach(b=>b.classList.toggle('on',+b.dataset.a===ang));
+   box.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',JSON.stringify(JSON.parse(b.dataset.p))===JSON.stringify(P)));
+  }
+  function render(){
+   const list=steps(); if(st>list.length-1)st=list.length-1;
+   stepsEl.innerHTML=list.map((s,i)=>`<div class="st${i===st?' cur':''}">${AR(i+1)}. ${s.t}</div>`).join('');
+   draw(list[st]);
+   nextB.textContent=st<list.length-1?'الخطوة التالية':'من البداية';
+   mark();
+  }
+  box.addEventListener('click',e=>{
+   const a=e.target.closest('[data-a]'), p=e.target.closest('[data-p]');
+   if(a){ang=+a.dataset.a;st=0;render();return}
+   if(p){P=JSON.parse(p.dataset.p);st=0;render();return}
+   if(e.target.closest('#tvNext')){st=(st+1)%steps().length;render();return}
+   if(e.target.closest('#tvRst')){st=0;render()}
+  });
+  render();
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 /* tools: calculator */
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
