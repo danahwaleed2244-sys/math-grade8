@@ -817,23 +817,41 @@ const SETS={
 function initPads(){document.querySelectorAll('.dpad:not([data-ok])').forEach(h=>{h.dataset.ok=1;
  const names=h.dataset.n.split(','),pts=h.dataset.p.split(';').map(s=>s.split(',').map(Number)),ax=h.dataset.ax,n=names.length,G=Math.max(7,...pts.map(q=>rf(q,ax)).concat(pts).flat().map(v=>Math.ceil(Math.abs(v))+1)),S=320,u=S/(2*G),o=S/2,X=x=>o+x*u,Y=y=>o-y*u;
  const want=pts.map(q=>rf(q,ax));let mine=[];
- h.innerHTML=`<p class="idea" style="margin:6px 0 4px"><b>ارسمي:</b> اضغطي على المكان الصحيح لكل رأس من رؤوس الصورة بالترتيب: ${names.map(pr).join('، ')}.</p><canvas width="${S*2}" height="${S*2}" style="width:100%;max-width:340px;touch-action:none;border:2px solid var(--line);border-radius:12px;background:#fff;display:block"></canvas><div class="row" style="margin-top:6px"><button type="button" data-u>تراجع</button><button type="button" data-c>مسح</button><button type="button" class="main" data-k>تحقّقي من الرسم</button></div><p class="note" hidden></p>`;
+ const RM=/^r(\d+)(?:@(-?\d+),(-?\d+))?$/.exec(ax),RA=RM?+RM[1]:0,RC=RM&&RM[2]!=null?[+RM[2],+RM[3]]:[0,0],isHW=!!h.closest('#hwSec1,#hwSec2');let anim=null,animId=0;
+ h.innerHTML=`<p class="idea" style="margin:6px 0 4px"><b>ارسمي:</b> اضغطي على المكان الصحيح لكل رأس من رؤوس الصورة بالترتيب: ${names.map(pr).join('، ')}.</p><canvas width="${S*2}" height="${S*2}" style="width:100%;max-width:340px;touch-action:none;border:2px solid var(--line);border-radius:12px;background:#fff;display:block"></canvas><div class="row" style="margin-top:6px"><button type="button" data-u>تراجع</button><button type="button" data-c>مسح</button><button type="button" class="main" data-k>تحقّقي من الرسم</button><button type="button" data-a hidden>أعيدي الدوران ↻</button></div><p class="note" hidden></p>`;
  const cv=h.querySelector('canvas'),cx=cv.getContext('2d'),nt=h.querySelector('.note');cx.scale(2,2);
  const lab=(t,x,y,col)=>{cx.font='700 14px Cairo,Tajawal,sans-serif';cx.fillStyle=col;cx.textAlign='center';cx.fillText(t,x,y)};
  const poly=(A,col,fill,close)=>{if(A.length<2)return;cx.beginPath();A.forEach((a,i)=>i?cx.lineTo(X(a[0]),Y(a[1])):cx.moveTo(X(a[0]),Y(a[1])));if(close&&A.length>2)cx.closePath();if(fill&&close&&A.length>2){cx.fillStyle=fill;cx.fill()}cx.strokeStyle=col;cx.lineWidth=2.5;cx.lineJoin='round';cx.stroke()};
  const draw=()=>{cx.clearRect(0,0,S,S);cx.lineWidth=1;cx.strokeStyle='#DDE7E4';for(let i=-G;i<=G;i++){cx.beginPath();cx.moveTo(X(i),0);cx.lineTo(X(i),S);cx.moveTo(0,Y(i));cx.lineTo(S,Y(i));cx.stroke()}
   cx.lineWidth=1.5;cx.strokeStyle='#555';cx.beginPath();cx.moveTo(o,0);cx.lineTo(o,S);cx.moveTo(0,o);cx.lineTo(S,o);cx.stroke();
-  cx.lineWidth=3;cx.strokeStyle='#BE123C';cx.beginPath();if(ax==='x'){cx.moveTo(0,o);cx.lineTo(S,o)}else{cx.moveTo(o,0);cx.lineTo(o,S)}cx.stroke();
+  if(!RM){cx.lineWidth=3;cx.strokeStyle='#BE123C';cx.beginPath();if(ax==='x'){cx.moveTo(0,o);cx.lineTo(S,o)}else{cx.moveTo(o,0);cx.lineTo(o,S)}cx.stroke();}
   lab('س',S-10,o-6,'#444');lab('ص',o+10,12,'#444');
   poly(pts,'#1D4E89','#1D4E8922',true);pts.forEach((q,i)=>{cx.fillStyle='#1D4E89';cx.beginPath();cx.arc(X(q[0]),Y(q[1]),4.5,0,7);cx.fill();lab(names[i],X(q[0])+(q[0]<0?-10:10),Y(q[1])-7,'#1D4E89')});
-  poly(mine,'#C98A12','#C98A1222',mine.length===n);mine.forEach((q,i)=>{cx.fillStyle='#C98A12';cx.beginPath();cx.arc(X(q[0]),Y(q[1]),5,0,7);cx.fill();lab(pr(names[i]),X(q[0])+(q[0]<0?-10:10),Y(q[1])-7,'#C98A12')})};
+  if(RM&&anim){const t=anim.t,r=t*Math.PI/180,c=Math.cos(r),sn=Math.sin(r),GR='#0F766E';
+   const cur=anim.done?want:pts.map(q=>{const dx=q[0]-RC[0],dy=q[1]-RC[1];return [RC[0]+dx*c-dy*sn,RC[1]+dx*sn+dy*c]});
+   const fi=pts.reduce((m,q,i)=>Math.hypot(q[0]-RC[0],q[1]-RC[1])>Math.hypot(pts[m][0]-RC[0],pts[m][1]-RC[1])?i:m,0),a0=Math.atan2(pts[fi][1]-RC[1],pts[fi][0]-RC[0]),R=Math.max(14,Math.hypot(pts[fi][0]-RC[0],pts[fi][1]-RC[1])*u*0.6);
+   cx.setLineDash([5,4]);cx.lineWidth=1.8;cx.strokeStyle='#1D4E89';cx.beginPath();cx.moveTo(X(RC[0]),Y(RC[1]));cx.lineTo(X(pts[fi][0]),Y(pts[fi][1]));cx.stroke();
+   cx.strokeStyle=GR;cx.beginPath();cx.moveTo(X(RC[0]),Y(RC[1]));cx.lineTo(X(cur[fi][0]),Y(cur[fi][1]));cx.stroke();cx.setLineDash([]);
+   if(t>0.5){cx.lineWidth=2.5;cx.strokeStyle='#BE123C';cx.beginPath();cx.arc(X(RC[0]),Y(RC[1]),R,-a0,-(a0+r),true);cx.stroke()}
+   poly(cur,GR,'#0F766E33',true);cur.forEach((q,i)=>{cx.fillStyle=GR;cx.beginPath();cx.arc(X(q[0]),Y(q[1]),4.5,0,7);cx.fill();if(anim.done)lab(pr(names[i]),X(q[0])+(q[0]<RC[0]?-12:12),Y(q[1])+16,GR)});
+   cx.fillStyle='#fff';cx.strokeStyle='#BE123C';cx.lineWidth=2;cx.beginPath();cx.roundRect?cx.roundRect(6,6,62,26,8):cx.rect(6,6,62,26);cx.fill();cx.stroke();
+   cx.font='800 15px Cairo,Tajawal,sans-serif';cx.fillStyle='#BE123C';cx.textAlign='center';cx.fillText(AR(Math.round(t))+'°',37,24)}
+  poly(mine,'#C98A12','#C98A1222',mine.length===n);mine.forEach((q,i)=>{cx.fillStyle='#C98A12';cx.beginPath();cx.arc(X(q[0]),Y(q[1]),5,0,7);cx.fill();lab(pr(names[i]),X(q[0])+(q[0]<0?-10:10),Y(q[1])-7,'#C98A12')});
+  if(RM){cx.fillStyle='#BE123C';cx.beginPath();cx.arc(X(RC[0]),Y(RC[1]),5,0,7);cx.fill()}};
+ const play=()=>{if(!RM)return;const id=++animId,dur=900+RA*11,pause=600;let t0=null;h.querySelector('[data-a]').hidden=false;
+  const step=ts=>{if(id!==animId)return;if(t0===null)t0=ts;const e=ts-t0;
+   if(e<pause)anim={t:0,done:false};else{const k=Math.min(1,(e-pause)/dur),q=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;anim={t:RA*q,done:k>=1}}
+   draw();if(!anim.done)requestAnimationFrame(step)};requestAnimationFrame(step)};
+ const stopAnim=()=>{animId++;anim=null;h.querySelector('[data-a]').hidden=true};
+ h.querySelector('[data-a]').addEventListener('click',play);
  cv.addEventListener('pointerdown',e=>{e.preventDefault();if(mine.length>=n)return;const r=cv.getBoundingClientRect(),gx=Math.round(((e.clientX-r.left)/r.width*S-o)/u),gy=Math.round((o-(e.clientY-r.top)/r.height*S)/u);if(Math.abs(gx)>G||Math.abs(gy)>G)return;mine.push([gx,gy]);nt.hidden=true;draw()});
- h.querySelector('[data-u]').addEventListener('click',()=>{mine.pop();nt.hidden=true;draw()});
- h.querySelector('[data-c]').addEventListener('click',()=>{mine=[];nt.hidden=true;draw()});
+ h.querySelector('[data-u]').addEventListener('click',()=>{mine.pop();nt.hidden=true;stopAnim();draw()});
+ h.querySelector('[data-c]').addEventListener('click',()=>{mine=[];nt.hidden=true;stopAnim();draw()});
  h.querySelector('[data-k]').addEventListener('click',()=>{nt.hidden=false;
   if(mine.length<n){nt.className='note';nt.textContent='بقي لكِ '+(n-mine.length===1?'رأس واحد':AR(n-mine.length)+' رؤوس')+' لم تعيّنيه بعد.';return}
   const bad=names.filter((_,i)=>mine[i][0]!==want[i][0]||mine[i][1]!==want[i][1]);
-  if(!bad.length){nt.className='note ok';nt.textContent='أحسنتِ! رسمتِ الصورة صحيحة. اكتبي الآن إحداثيات رؤوسها.'}else{nt.className='note bad';nt.textContent='الرؤوس التي ليست في مكانها: '+bad.map(pr).join('، ')+'. تذكّري أن بُعد كل نقطة عن المحور يساوي بُعد صورتها.'}});
+  if(!bad.length){nt.className='note ok';nt.textContent='أحسنتِ! رسمتِ الصورة صحيحة. اكتبي الآن إحداثيات رؤوسها.'}else{nt.className='note bad';nt.textContent='الرؤوس التي ليست في مكانها: '+bad.map(pr).join('، ')+'. '+(RM?'تذكّري أن كل رأس يدور حول مركز الدوران بالزاوية نفسها عكس اتجاه عقارب الساعة، ويبقى على البعد نفسه عن المركز.':'تذكّري أن بُعد كل نقطة عن المحور يساوي بُعد صورتها.')}
+  if(RM&&(!isHW||!bad.length)){if(!isHW||!bad.length)nt.textContent+=bad.length?' شاهدي الشكل يدور (بالأخضر) وقارني رسمكِ بمكانه الصحيح.':' شاهدي الشكل يدور حتى يصل إلى صورته.';play()}});
  draw()})}
 
 /* ===== مختبر الدوران (تكرار لكل حصة) ===== */
