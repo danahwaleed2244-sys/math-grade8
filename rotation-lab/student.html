@@ -273,30 +273,31 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 @media (prefers-reduced-motion:reduce){.cm .nd,.cm .ed{transition:none!important}}
 
 /* ===== الانعكاس: مختبر الإحداثيات ===== */
-#labCard .rlab{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px}
-@media(max-width:860px){#labCard .rlab{grid-template-columns:1fr}}
+#labSvg,#labSvg2{display:block;width:100%;max-width:min(100%,460px,60vh);height:auto;margin:0 auto}
+.labCard .rlab{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px}
+@media(max-width:860px){.labCard .rlab{grid-template-columns:1fr}}
 #labCanvas{width:100%;display:block;background:#fff;border:2px solid var(--line);border-radius:14px;touch-action:none;cursor:crosshair}
-#labCard .rctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
-#labCard .lbl{font-weight:800;margin-inline-end:6px;color:var(--line)}
-#labCard button.on{background:#EEEAFB;border-color:var(--line)}
-#labCard .sw{display:inline-flex;align-items:center;gap:6px;margin:4px 10px;font-size:16px}
-#labCard .sw input{width:22px;height:22px}
-#labCard .rrule{background:var(--soft);border-radius:12px;padding:8px 12px;font-weight:700}
+.labCard .rctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+.labCard .lbl{font-weight:800;margin-inline-end:6px;color:var(--line)}
+.labCard button.on{background:#EEEAFB;border-color:var(--line)}
+.labCard .sw{display:inline-flex;align-items:center;gap:6px;margin:4px 10px;font-size:16px}
+.labCard .sw input{width:22px;height:22px}
+.labCard .rrule{background:var(--soft);border-radius:12px;padding:8px 12px;font-weight:700}
 table.tb{border-collapse:collapse;width:100%;background:#fff;border-radius:10px;overflow:hidden;font-size:17px}
 table.tb th{background:var(--line);color:#fff;padding:6px 8px;font-size:15px}
 table.tb td{border:1px solid #D8D2EA;padding:5px 8px;text-align:center}
-#labCard .props td:nth-child(1){text-align:right}
-#labCard .n,#labCard .pair,.prh{direction:rtl;unicode-bidi:isolate;white-space:nowrap}
-#labCard .ch{color:#BE123C;font-weight:800}
-#labCard .same{color:var(--muted)}
-#labCard .onaxis{font-size:13px;background:#EEEAFB;border-radius:6px;padding:0 6px;margin-inline-start:4px}
-#labCard .prin{display:inline-flex;direction:rtl;align-items:center;gap:3px}
-#labCard input.in{width:78px;min-width:78px;flex:none;font:700 17px 'Cairo',sans-serif;padding:6px;text-align:center;border:2px solid #D8D2EA;border-radius:8px;direction:ltr}
-#labCard input.in.ok{border-color:var(--ok);background:var(--okbg)}
-#labCard input.in.bad{border-color:var(--bad);background:var(--badbg)}
-#labCard .msg{font-weight:800;margin:4px 6px;min-height:26px}
-#labCard .msg.ok{color:var(--ok)}#labCard .msg.bad{color:var(--bad)}
-#labCard td.req{color:var(--ok);font:800 20px 'Cairo',sans-serif;text-align:center}
+.labCard .props td:nth-child(1){text-align:right}
+.labCard .n,.labCard .pair,.prh{direction:rtl;unicode-bidi:isolate;white-space:nowrap}
+.labCard .ch{color:#BE123C;font-weight:800}
+.labCard .same{color:var(--muted)}
+.labCard .onaxis{font-size:13px;background:#EEEAFB;border-radius:6px;padding:0 6px;margin-inline-start:4px}
+.labCard .prin{display:inline-flex;direction:rtl;align-items:center;gap:3px}
+.labCard input.in{width:78px;min-width:78px;flex:none;font:700 17px 'Cairo',sans-serif;padding:6px;text-align:center;border:2px solid #D8D2EA;border-radius:8px;direction:ltr}
+.labCard input.in.ok{border-color:var(--ok);background:var(--okbg)}
+.labCard input.in.bad{border-color:var(--bad);background:var(--badbg)}
+.labCard .msg{font-weight:800;margin:4px 6px;min-height:26px}
+.labCard .msg.ok{color:var(--ok)}.labCard .msg.bad{color:var(--bad)}
+.labCard td.req{color:var(--ok);font:800 20px 'Cairo',sans-serif;text-align:center}
 .dm{font-weight:900;font-family:Arial,sans-serif;padding:0 1px}
 /* رموز الأطوال والزوايا: الحروف منفصلة، وخط فوق القطعة، وعلامة الزاوية غير معكوسة */
 .lt{display:inline-block;margin:0 2px}
@@ -383,7 +384,7 @@ button[aria-pressed=true]{background:#EEEAFB}
 <section class="band"><div class="wrap">
 <h2>مختبر الدوران</h2>
 <p class="idea">اختاري الشكل والزاوية، وشاهدي كيف يتغير زوج كل رأس بعد الدوران حول نقطة الأصل. الشكل الأصلي بنفسجي، والصورة ذهبية.</p>
-<div class="box" id="lab1"><div id="labCard">
+<div class="box" id="lab1"><div id="labCard" class="labCard">
 <div class="rlab">
  <div><svg id="labSvg" viewBox="0 0 400 400" role="img" aria-label="المستوى الإحداثي"></svg></div>
  <div>
@@ -418,7 +419,7 @@ button[aria-pressed=true]{background:#EEEAFB}
 <section class="band" id="labSec2"><div class="wrap">
 <h2>مختبر الدوران</h2>
 <p class="idea">اختاري الشكل والزاوية، وشاهدي كيف يتغير زوج كل رأس بعد الدوران حول نقطة الأصل. الشكل الأصلي بنفسجي، والصورة ذهبية.</p>
-<div class="box" id="lab2"><div id="labCard2">
+<div class="box" id="lab2"><div id="labCard2" class="labCard">
 <div class="rlab">
  <div><svg id="labSvg2" viewBox="0 0 400 400" role="img" aria-label="المستوى الإحداثي"></svg></div>
  <div>
