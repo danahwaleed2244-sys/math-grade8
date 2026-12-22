@@ -273,6 +273,13 @@ body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(m
 @media (prefers-reduced-motion:reduce){.cm .nd,.cm .ed{transition:none!important}}
 
 /* ===== الانعكاس: مختبر الإحداثيات ===== */
+#cwSec .cwgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+@media(max-width:700px){#cwSec .cwgrid{grid-template-columns:1fr}}
+#cwSec .cwp{background:#fff;border:2px solid #E4E0EF;border-radius:14px;padding:8px}
+#cwSec .cwh{font-weight:800;color:var(--line);text-align:center;margin:2px 0 6px}
+#cwSvgA,#cwSvgB{display:block;width:100%;max-width:min(100%,400px,48vh);height:auto;margin:0 auto}
+#cwSec .rrule{margin-top:6px;text-align:center}
+#cwSec .cwc{text-align:center;font-weight:700;margin-top:4px;line-height:1.9}
 #labSvg,#labSvg2{display:block;width:100%;max-width:min(100%,460px,60vh);height:auto;margin:0 auto}
 .labCard .rlab{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px}
 @media(max-width:860px){.labCard .rlab{grid-template-columns:1fr}}
@@ -454,7 +461,7 @@ button[aria-pressed=true]{background:#EEEAFB}
 </div></section>
 
 <section class="band"><div class="wrap">
-<p class="kicker">صفحة ٢١٩</p><h2>مسائل مهارات التفكير العليا</h2>
+<p class="kicker">صفحة ٢٢٠</p><h2>مسائل مهارات التفكير العليا</h2>
 <div class="ex" id="ex3"></div>
 </div></section>
 
@@ -468,6 +475,21 @@ button[aria-pressed=true]{background:#EEEAFB}
 <p class="idea tOnly">اضغطي «ابني الخريطة» لتُبنى الخريطة أمام الطالبات فكرة بعد فكرة، أو «الخطوة التالية» لتعرضيها بنفسكِ، و«إعادة» لتبدئي من جديد.</p>
 <div class="row"><button type="button" class="main" id="cmBuild">ابني الخريطة</button><button type="button" id="cmNext">الخطوة التالية</button><button type="button" id="cmReset">إعادة</button></div>
 <div class="cmw"><div class="cm" id="cmBox"><svg id="cmSvg" viewBox="0 0 960 600" preserveAspectRatio="none" role="img" aria-label="خريطة مفاهيم الدوران"></svg></div></div>
+</div></section>
+<section class="band" id="cwSec"><div class="wrap">
+<p class="kicker">تدريب إضافي · سؤال ١٨ · صفحة ٢٢٠</p><h2>الدوران مع اتجاه عقارب الساعة وعكسه</h2>
+<div class="box labCard"><p class="q"><b>هندسة:</b> ارسمي شكلًا هندسيًا ثم دوّريه حول نقطة الأصل مرة عكس عقارب الساعة ومرة مع عقارب الساعة بالزوايا ٩٠°، ١٨٠°، ٢٧٠°. ماذا تلاحظين؟</p>
+<div class="rctl"><span class="lbl">الشكل:</span><button type="button" class="cwsh on" data-sh="tri">المثلث</button><button type="button" class="cwsh" data-sh="quad">شبه المنحرف</button><button type="button" class="cwsh" data-sh="rect">المستطيل</button></div>
+<div class="rctl"><span class="lbl">زاوية الدوران:</span><button type="button" class="cwang on" data-ang="90">٩٠°</button><button type="button" class="cwang" data-ang="180">١٨٠°</button><button type="button" class="cwang" data-ang="270">٢٧٠°</button><button type="button" class="main" id="cwPlay">شاهدي الاتجاهين ▶</button></div>
+<div class="cwgrid">
+ <div class="cwp"><p class="cwh">عكس اتجاه عقارب الساعة ↺</p><svg id="cwSvgA" viewBox="0 0 400 400" role="img" aria-label="الدوران عكس اتجاه عقارب الساعة"></svg><p class="rrule" id="cwRuleA"></p><p class="cwc" id="cwImgA"></p></div>
+ <div class="cwp"><p class="cwh">مع اتجاه عقارب الساعة ↻</p><svg id="cwSvgB" viewBox="0 0 400 400" role="img" aria-label="الدوران مع اتجاه عقارب الساعة"></svg><p class="rrule" id="cwRuleB"></p><p class="cwc" id="cwImgB"></p></div>
+</div>
+<p class="note" style="margin-top:10px"><b>من درس التماثل · صفحة ٢٠١:</b> زاوية الدوران ٩٠° مع اتجاه عقارب الساعة تساوي زاوية الدوران ٢٧٠° بعكس اتجاه عقارب الساعة.</p>
+<p class="note">إذا لم يُذكر اتجاه الدوران في السؤال، فهو عكس اتجاه عقارب الساعة (صفحة ٢١٤).</p>
+<div class="row" style="margin-top:8px"><button type="button" id="cwAnsBtn">ماذا نلاحظ؟</button></div>
+<div class="note ok" id="cwAns" hidden>الدوران ١٨٠° يعطي الصورة نفسها في الاتجاهين. والدوران ٩٠° مع عقارب الساعة يعطي صورة الدوران ٢٧٠° عكسها، والدوران ٢٧٠° مع عقارب الساعة يعطي صورة الدوران ٩٠° عكسها.</div>
+</div>
 </div></section>
 <section class="band"><div class="wrap">
 <p class="kicker">واجب الحصة الثانية · تدرّب</p><h2>واجباتي · الحصة الثانية: تدرّب</h2>
@@ -735,9 +757,9 @@ renderEx('ex2',[
  {n:'تدرّب ٨',pg:'٢١٨',q:'اختيار من متعدد: إذا أُجري دوران المثلث س ص ع إحداثيات رؤوسه: س(٠ ، ٢)، ص(٣− ، ٥)، ع(٥− ، ١−) بزاوية ١٨٠° حول نقطة الأصل، فما إحداثيات النقطة ع′؟',p:[{c:['أ) (١− ، ٥−)','ب) (٥ ، ١)','ج) (٥− ، ١)','د) (١ ، ٥−)'],a:1}],s:'ع(٥− ، ١−) بالدوران ١٨٠° تصبح ع′(٥ ، ١).'},
  ROTX('تدرّب ١٤','٢١٩','المثلث هـ و ع إحداثيات رؤوسه: هـ(٥− ، ٢)، و(٣− ، ٦)، ع(١− ، ٣)، أوجدي صورته بدوران ١٨٠° حول النقطة (٤− ، ١)، واكتبي إحداثيات رؤوس الصورة.',['هـ','و','ع'],[[-5,2],[-3,6],[-1,3]],'r180@-4,1',true)]);
 renderEx('ex3',[
- OPEN('١','٢١٩','<b>تبرير:</b> هل العبارة (محيط شكل رباعي يساوي محيط صورته بالدوران) صحيحة دائمًا، أم صحيحة أحيانًا، أم أنها غير صحيحة أبدًا؟ فسّري إجابتك.','صحيحة دائمًا، لأن الدوران يحافظ على أطوال الأضلاع.'),
- OPEN('٢','٢١٩','<b>هندسة:</b> ارسمي شكلًا هندسيًا ثم دوّريه حول نقطة الأصل مرة عكس عقارب الساعة ومرة مع عقارب الساعة بالزوايا ٩٠°، ١٨٠°، ٢٧٠°. ماذا تلاحظين؟','الدوران ١٨٠° في الاتجاهين يعطي الصورة نفسها، أما ٩٠° مع عقارب الساعة فتعادل ٢٧٠° عكس عقارب الساعة.'),
- OPEN('٣','٢١٩','<b>اكتبي:</b> هل هناك حالات تبقى فيها النقاط ثابتة عند تدويرها؟ اشرحي ذلك.','نعم، نقطة الأصل (مركز الدوران) تبقى ثابتة عند أي دوران حولها.')]);
+ OPEN('١٧','٢٢٠','<b>تبرير:</b> هل العبارة (محيط شكل رباعي يساوي محيط صورته بالدوران) صحيحة دائمًا، أم صحيحة أحيانًا، أم أنها غير صحيحة أبدًا؟ فسّري إجابتك.','صحيحة دائمًا، لأن الدوران يحافظ على أطوال الأضلاع.'),
+ OPEN('١٨','٢٢٠','<b>هندسة:</b> ارسمي شكلًا هندسيًا ثم دوّريه حول نقطة الأصل مرة عكس عقارب الساعة ومرة مع عقارب الساعة بالزوايا ٩٠°، ١٨٠°، ٢٧٠°. ماذا تلاحظين؟','الدوران ١٨٠° في الاتجاهين يعطي الصورة نفسها، أما ٩٠° مع عقارب الساعة فتعادل ٢٧٠° عكس عقارب الساعة.'),
+ OPEN('١٩','٢٢٠','<b>اكتبي:</b> هل هناك حالات تبقى فيها النقاط ثابتة عند تدويرها؟ اشرحي ذلك.','نعم، نقطة الأصل (مركز الدوران) تبقى ثابتة عند أي دوران حولها.')]);
 renderEx('th2',[
  {n:'اختيار من متعدد',pg:'٢٢٠',q:'صورة النقطة أ(٣ ، ٥−) هي أ′(٥− ، ٣−) بدوران مركزه نقطة الأصل وزاويته:',p:[{c:['أ) ٩٠°','ب) ١٨٠°','ج) ٢٧٠°','د) ٣٦٠°'],a:2}],s:'بالدوران ٢٧٠° تصبح (س ، ص) ← (ص ، س−): (٣ ، ٥−) ← (٥− ، ٣−).'},
  ROTX('إجابة قصيرة','٢٢٠','أوجدي صورة القطعة المستقيمة أ ب بدوران مركزه نقطة الأصل وزاويته ٩٠°، حيث أ(٤ ، ٩)، ب(٣ ، ١٠). اكتبي إحداثيات أ′ وب′.',['أ','ب'],[[4,9],[3,10]],'r90',true)]);
@@ -884,7 +906,7 @@ function makeLab(S,shC,angC,defAng){
  let animId=0;
  function labStop(){animId++}
  function labFrame(t,done){
-  const sh=SHAPES[LAB.sh],L=sh.labels,A=LAB.ang,r=t*Math.PI/180,c=Math.cos(r),s=Math.sin(r);
+  const sh=SHAPES[LAB.sh],L=sh.labels,A=LAB.ang,r=t*Math.PI/180,c=Math.cos(r),s=Math.sin(r);rgFit(sh.pts.concat(sh.pts.map(p=>rotp(p,A))));
   const cur=sh.pts.map(p=>done?rotp(p,A):[p[0]*c-p[1]*s,p[0]*s+p[1]*c]);
   const fi=sh.pts.reduce((m,p,i)=>Math.hypot(p[0],p[1])>Math.hypot(sh.pts[m][0],sh.pts[m][1])?i:m,0),p0=sh.pts[fi],a0=Math.atan2(p0[1],p0[0]),R=Math.max(28,Math.hypot(p0[0],p0[1])*GS*0.6);
   const ax=a=>GC+R*Math.cos(a),ay=a=>GC-R*Math.sin(a);
@@ -949,6 +971,45 @@ initPads();
  cq('cmBuild').addEventListener('click',()=>{if(timer){stop();return}if(i>=STEPS.length)reset();cq('cmBuild').textContent='إيقاف مؤقت';next();timer=setInterval(next,1500)});
  cq('cmNext').addEventListener('click',()=>{stop();if(i>=STEPS.length)return;next()});
  cq('cmReset').addEventListener('click',reset);
+})();
+/* ===== تدريب إضافي: الدوران مع اتجاه عقارب الساعة وعكسه (سؤال ١٨ صفحة ٢٢٠) ===== */
+(function(){const q=id=>document.getElementById(id);if(!q('cwSec'))return;
+ const ST={sh:'tri',ang:90};let aid=0;
+ const CW={90:'(س ، ص) ← (ص ، س−)',180:'(س ، ص) ← (س− ، ص−)',270:'(س ، ص) ← (ص− ، س)'};
+ function frame(svg,t,dir,done){
+  const sh=SHAPES[ST.sh],L=sh.labels,A=ST.ang,all=[];[90,180,270].forEach(a=>sh.pts.forEach(p=>all.push(rotp(p,a))));rgFit(sh.pts.concat(all));
+  const r=dir*t*Math.PI/180,c=Math.cos(r),sn=Math.sin(r);
+  const fin=dir>0?A:(360-A)%360||360;
+  const cur=sh.pts.map(p=>done?rotp(p,fin===360?0:fin):[p[0]*c-p[1]*sn,p[0]*sn+p[1]*c]);
+  const fi=sh.pts.reduce((m,p,i)=>Math.hypot(p[0],p[1])>Math.hypot(sh.pts[m][0],sh.pts[m][1])?i:m,0),p0=sh.pts[fi],a0=Math.atan2(p0[1],p0[0]),R=Math.max(28,Math.hypot(p0[0],p0[1])*GS*0.6);
+  const ax=a=>GC+R*Math.cos(a),ay=a=>GC-R*Math.sin(a);
+  let g=rgBase()+rgPoly(sh.pts,PRI,PRI)+sh.pts.map((p,i)=>rgLab(p,L[i],PRI,sh.pts)).join('');
+  g+=`<line x1="${GC}" y1="${GC}" x2="${gX(p0[0])}" y2="${gY(p0[1])}" stroke="${PRI}" stroke-width="2" stroke-dasharray="6 5"/>`;
+  if(t>0.5){const a1=a0+r;g+=`<path d="M${ax(a0)} ${ay(a0)} A${R} ${R} 0 ${t>180?1:0} ${dir>0?0:1} ${ax(a1)} ${ay(a1)}" fill="none" stroke="#BE123C" stroke-width="2.6"/>`}
+  g+=`<line x1="${GC}" y1="${GC}" x2="${gX(cur[fi][0])}" y2="${gY(cur[fi][1])}" stroke="${GOLD}" stroke-width="2" stroke-dasharray="6 5"/>`;
+  g+=rgPoly(cur,GOLD,GOLD)+cur.map(p=>rgDot(p,GOLD)).join('');
+  if(done)g+=cur.map((p,i)=>rgLab(p,L[i]+'′',GOLD,cur)).join('');
+  g+=`<circle cx="${GC}" cy="${GC}" r="5" fill="#BE123C"/>`;
+  g+=`<rect x="300" y="8" width="92" height="34" rx="10" fill="#fff" stroke="#BE123C" stroke-width="2"/><text x="346" y="32" text-anchor="middle" font-size="19" font-weight="800" fill="#BE123C">${AR(Math.round(t))}°</text>`;
+  q(svg).innerHTML=g;
+ }
+ function texts(show){const sh=SHAPES[ST.sh],L=sh.labels,A=ST.ang;
+  q('cwRuleA').textContent='القاعدة: '+RULE[A];q('cwRuleB').textContent='القاعدة: '+CW[A];
+  const im=a=>sh.pts.map((p,i)=>{const z=rotp(p,a);return `${L[i]}′(${AR(z[0])} ، ${AR(z[1])})`}).join('، ');
+  q('cwImgA').textContent=show?im(A):'';q('cwImgB').textContent=show?im(A===180?180:360-A):''}
+ function still(){aid++;frame('cwSvgA',0,1,false);frame('cwSvgB',0,-1,false);texts(false)}
+ function play(){const id=++aid,A=ST.ang,dur=900+A*11,pause=600;let t0=null;texts(false);
+  const step=ts=>{if(id!==aid)return;if(t0===null)t0=ts;const e=ts-t0;
+   if(e<pause){frame('cwSvgA',0,1,false);frame('cwSvgB',0,-1,false)}
+   else{const k=Math.min(1,(e-pause)/dur),qq=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    if(k>=1){frame('cwSvgA',A,1,true);frame('cwSvgB',A,-1,true);texts(true);q('cwPlay').textContent='أعيدي الدوران ↻';return}
+    frame('cwSvgA',A*qq,1,false);frame('cwSvgB',A*qq,-1,false)}
+   requestAnimationFrame(step)};requestAnimationFrame(step)}
+ const pick=(cls,key)=>document.querySelectorAll('.'+cls).forEach(b=>b.addEventListener('click',()=>{ST[key]=key==='ang'?+b.dataset.ang:b.dataset.sh;document.querySelectorAll('.'+cls).forEach(x=>x.classList.toggle('on',x===b));q('cwPlay').textContent='شاهدي الاتجاهين ▶';still()}));
+ pick('cwsh','sh');pick('cwang','ang');
+ q('cwPlay').addEventListener('click',play);
+ q('cwAnsBtn').addEventListener('click',()=>{q('cwAns').hidden=!q('cwAns').hidden});
+ still();
 })();
 /* إشارة السالب على يمين العدد والمتغير في كل نص الصفحة (ص− ، ٣−):
    كل حد سالب يُعزل باتجاه من اليسار إلى اليمين، فتبقى الإشارة على يمينه في كل المتصفحات */
