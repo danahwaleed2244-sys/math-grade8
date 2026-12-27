@@ -8,6 +8,11 @@
   - ٣-١ العلاقات المتناسبة وغير المتناسبة: `proportion-lab/` (نسخة المعلمة)، و`proportion-lab/student.html` (نسخة الطالبات).
   - ٣-٢ معدل التغير: `rate-of-change-lab/` (نسخة المعلمة)، و`rate-of-change-lab/student.html` (نسخة الطالبات).
   - ٣-٣ المعدل الثابت للتغير: `constant-rate-lab/` (نسخة المعلمة)، و`constant-rate-lab/student.html` (نسخة الطالبات).
+  - ٣-٤ حل التناسب: `solve-proportion-lab/` (نسخة المعلمة)، و`solve-proportion-lab/student.html` (نسخة الطالبات).
+  - ٣-٥ استراتيجية حل المسألة: الرسم: `draw-strategy-lab/` (نسخة المعلمة)، و`draw-strategy-lab/student.html` (نسخة الطالبات).
+  - ٣-٦ تشابه المضلعات: `similar-polygons-lab/` (نسخة المعلمة)، و`similar-polygons-lab/student.html` (نسخة الطالبات).
+  - ٣-٧ التكبير والتصغير: `dilation-lab/` (نسخة المعلمة)، و`dilation-lab/student.html` (نسخة الطالبات).
+  - ٣-٨ القياس غير المباشر: `indirect-measure-lab/` (نسخة المعلمة)، و`indirect-measure-lab/student.html` (نسخة الطالبات).
 - الفصل ٤: النسبة المئوية
   - ٤-٥ التغير المئوي: `percent-change/`
   - مختبر التغير المئوي للطالبات: `percent-lab/`
