@@ -334,7 +334,7 @@ button[aria-pressed=true]{background:#E7F0DF}
 .eqline{font:700 20px 'Cairo',sans-serif;line-height:2.4;margin:8px 0;direction:rtl}
 .mx{display:inline-flex;align-items:center;gap:2px;direction:rtl;unicode-bidi:isolate;vertical-align:middle}
 .fr .fr{font-size:.9em}
-.twoLab{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-top:14px}
+.twoLab{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
 .lcard{background:var(--paper);border:2px solid var(--border2);border-radius:18px;padding:16px;overflow-x:auto}
 .lcard .msg{font-weight:800;min-height:24px;margin-top:6px}.lcard .msg.ok{color:var(--ok)}.lcard .msg.bad{color:var(--bad)}
 .rv{display:inline-block;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;padding:2px 6px;border-radius:8px;white-space:nowrap}
@@ -729,7 +729,7 @@ function PLOT(o){const W=440,H=330,L=62,Rm=18,T=o.title?40:16,Bm=52;
  if(o.line&&P.length>1){const a=o.line;s+=`<line x1="${X(a[0][0])}" y1="${Y(a[0][1])}" x2="${X(a[1][0])}" y2="${Y(a[1][1])}" stroke="var(--trans)" stroke-width="3" ${o.dash?'stroke-dasharray="8 6"':''} marker-end="url(#ah${o.id||''})"/>`}
  else if(P.length>1)s+=`<polyline points="${P.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="var(--trans)" stroke-width="3" ${o.dash===false?'':'stroke-dasharray="8 6"'}/>`;
  if(o.line)s+=`<defs><marker id="ah${o.id||''}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--trans)"/></marker></defs>`;
- P.forEach((p,i)=>{s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="var(--line)"/>`;if(o.lab){const t=typeof o.lab==='function'?o.lab(p,i):`(${AR(p[1])} ، ${AR(p[0])})`;s+=`<text x="${X(p[0])+(o.labDx||8)}" y="${Y(p[1])-9}" font-family="Cairo" font-weight="700" font-size="12" fill="var(--line)" direction="ltr">${t}</text>`}});
+ P.forEach((p,i)=>{s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="var(--line)"/>`;if(o.lab){const t=typeof o.lab==='function'?o.lab(p,i):`(${AR(p[1])} ، ${AR(p[0])})`;s+=`<text x="${X(p[0])+(o.labDx||8)}" y="${Y(p[1])-9}" font-family="Cairo" font-weight="700" font-size="12" fill="var(--line)" direction="ltr" unicode-bidi="bidi-override">${t}</text>`}});
  if(o.names)o.names.forEach((n,i)=>{const p=P[i];s+=`<text x="${X(p[0])+4}" y="${Y(p[1])-10}" font-family="Cairo" font-weight="800" font-size="15" fill="var(--line)">${n}</text>`});
  return s+'</svg>'}
 
@@ -746,7 +746,7 @@ function GL(id,sets,opt={}){const B=$(id);let si=0,sel=[];
   if(sel.length===2){const [a,b]=sel.map(i=>P[i]).sort((p,q)=>p[0]-q[0]),r=(b[1]-a[1])/(b[0]-a[0]),c=r>0?'#1E7A5A':r<0?'#B5392E':'#5B6B7A';
    g+=`<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(a[1])}" stroke="var(--trans)" stroke-width="2.5" stroke-dasharray="4 4"/><line x1="${X(b[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" stroke="var(--trans)" stroke-width="2.5" stroke-dasharray="4 4"/>`;
    g+=`<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" stroke="${c}" stroke-width="5" stroke-linecap="round" class="grow"/>`}
-  P.forEach((p,i)=>{const on=sel.includes(i);g+=`<g data-p="${i}" style="cursor:pointer"><circle cx="${X(p[0])}" cy="${Y(p[1])}" r="20" fill="transparent"/><circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${on?9:6}" fill="${on?'var(--trans)':'var(--line)'}" stroke="#fff" stroke-width="2"/><text x="${X(p[0])}" y="${Y(p[1])-14}" text-anchor="middle" font-family="Cairo" font-weight="700" font-size="12" fill="var(--line)" direction="ltr">(${AR(p[1])} ، ${S.xt?S.xt(p[0]):AR(p[0])})</text></g>`});
+  P.forEach((p,i)=>{const on=sel.includes(i);g+=`<g data-p="${i}" style="cursor:pointer"><circle cx="${X(p[0])}" cy="${Y(p[1])}" r="20" fill="transparent"/><circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${on?9:6}" fill="${on?'var(--trans)':'var(--line)'}" stroke="#fff" stroke-width="2"/><text x="${X(p[0])}" y="${Y(p[1])-14}" text-anchor="middle" font-family="Cairo" font-weight="700" font-size="12" fill="var(--line)" direction="ltr" unicode-bidi="bidi-override">(${AR(p[1])} ، ${AR(p[0])})</text></g>`});
   B.querySelector('svg').innerHTML=g;
   const out=B.querySelector('[data-out]');
   if(sel.length<2){out.innerHTML=`<p class="idea">${sel.length?'اختاري النقطة الثانية.':'اضغطي على نقطتين من التمثيل.'}</p>`;return}
