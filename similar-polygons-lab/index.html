@@ -941,7 +941,7 @@ function DILLAB(id,sets){const B=$(id);let si=0,ki=0;
   B.querySelector('[data-t]').innerHTML=`<div class="scrollx"><table class="ptb"><tr><th>الإحداثيات الأصلية</th><th>إحداثيات الصورة (م س ، م ص)</th></tr>${S.pts.map((p,i)=>`<tr><td>${S.lab[i]} ${PR(p[0],p[1])}</td><td><span class="vpi">${S.lab[i]}′ (<input data-i="${i}" data-c="0" class="lin" inputmode="decimal" aria-label="س′"> ، <input data-i="${i}" data-c="1" class="lin" inputmode="decimal" aria-label="ص′">)</span></td></tr>`).join('')}</table></div>`;
   B.querySelector('[data-o]').innerHTML=''}
  B.innerHTML=`<div class="seg" data-sets style="margin-bottom:8px;flex-direction:row">${sets.map((s,i)=>`<button type="button" data-s="${i}" aria-pressed="${i===0}">${s.name}</button>`).join('')}</div>
- <div class="seg" data-ks style="flex-direction:row;margin-bottom:8px"></div><div class="glw"><div data-g></div><div><div data-t></div>
+ <div class="seg" data-ks style="flex-direction:row;margin-bottom:8px"></div><div><div data-g></div><div><div data-t></div>
  <div class="row" style="margin-top:8px"><button type="button" class="main" data-chk>تحقّقي من إحداثيات الصورة</button><button type="button" data-show>ارسمي الصورة</button></div><div data-o></div></div></div>`;
  B.addEventListener('click',e=>{const s=e.target.closest('[data-s]'),kk=e.target.closest('[data-k]');
   if(s){si=+s.dataset.s;ki=0;B.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===s));draw(false)}
