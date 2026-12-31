@@ -246,8 +246,13 @@ h2[data-pg]::after{content:attr(data-pg);display:inline-block;margin-inline-star
 .hnd{fill:#fff;stroke:#E2574C;stroke-width:3;cursor:grab}
 .piv{fill:#1E2B45;stroke:#fff;stroke-width:2;cursor:move}
 .rad{stroke:#E2574C;stroke-width:2.5}
+.shp.hit{fill:#CDEBD3;stroke:#2E7D32;animation:hitP .9s ease-out}
+@keyframes hitP{0%{stroke-width:9}100%{stroke-width:3}}
+.rgo{font-weight:800}
 .lab svg{touch-action:none;user-select:none;-webkit-user-select:none}
 </style>
+<style id="calc-sqrt-css">.sqRt{display:inline-block;white-space:nowrap;padding-right:.62em;margin:0 .1em;vertical-align:bottom;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 24' preserveAspectRatio='none'%3E%3Cpath d='M1 1 L6 23 L10 14 L13.5 16' fill='none' stroke='%23333' stroke-width='1.8' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") right bottom/.62em 100% no-repeat;direction:ltr;unicode-bidi:isolate}.sqRad{display:inline-block;border-top:2px solid #333;padding:2px 2px 0;line-height:1.25;direction:ltr;unicode-bidi:bidi-override}.sqk{grid-column:1/-1;direction:rtl}.sqk .sqs{font-size:1.2em;margin-left:.4em}.sqDec{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-style:normal;padding:0 .04em}</style>
+<script id="calc-sqrt-js">function __dc(t){return String(t).replace(/[٫.]/g,'<span class="sqDec">,</span>')}function __sqE(t,p){if(t[p]==='r')return __sqE(t,p+1);if(t[p]==='('){var d=0;for(var j=p;j<t.length;j++){if(t[j]==='(')d++;else if(t[j]===')'&&!--d)return j+1}return t.length}var k=p;while(k<t.length&&/[0-9.]/.test(t[k]))k++;return k}function __sqH(t,cv){var o='',b='',i=0;while(i<t.length){if(t[i]==='r'){if(b){o+=cv(b);b=''}var e=__sqE(t,i+1),n=t.slice(i+1,e);if(n.length>1&&n[0]==='('&&n[n.length-1]===')'&&__sqE(n,0)===n.length)n=n.slice(1,-1);o+='<span class="sqRt"><span class="sqRad">'+(n?__sqH(n,cv):'&nbsp;&nbsp;')+'</span></span>';i=e}else b+=t[i++]}return o+(b?cv(b):'')}function __sqK(c,eq){if(eq&&c!==''&&!/^[0-9.]+$/.test(c))return{c:'r('+c+')',e:1};if(/^[0-9.]+$/.test(c))return{c:'r'+c,e:1};var m=c.match(/[0-9.]+$/);if(m)return{c:c.slice(0,c.length-m[0].length)+'r'+m[0],e:0};if(/\)$/.test(c)){var d=0;for(var j=c.length-1;j>=0;j--){if(c[j]===')')d++;else if(c[j]==='('&&!--d)return{c:c.slice(0,j)+'r'+c.slice(j),e:0}}}return{c:c+'r',e:0}}</script><script id="calc-fix-js">var __cE=false;function __cg(c,k,eq,ev){c=String(c==null?'':c);if(k==='C'){__cE=false;return{c:c,k:k,j:eq}}if(__cE){__cE=false;if(k!=='B'){c='';eq=false}}if(k==='B')return{c:c,k:k,j:eq};var isOp=/^[+*\/]$/.test(k);if(isOp||k==='-'){if(eq&&c==='')return null;if(isOp){c=c.replace(/[+\-*\/]+$/,'');if(c===''||/[(]$/.test(c))return null}else if(/(^|[+\-*\/(r])-$/.test(c))return null;return{c:c,k:k,j:eq}}if(k==='.'){var sg=eq?'':((c.match(/[0-9.]*$/)||[''])[0]);if(sg.indexOf('.')>=0)return null;if(sg==='')k='0.'}if(!eq&&/^[0-9.]/.test(k)&&/\)$/.test(c))c+='*';if(k==='('&&!eq&&/[0-9.)]$/.test(c)&&(c.match(/\(/g)||[]).length<=(c.match(/\)/g)||[]).length)c+='*';if(k==='='){c=c.replace(/[+\-*\/(r]+$/,'').replace(/([0-9.)])(?=\()/g,'$1*').replace(/\)(?=[0-9.])/g,')*');if(c==='')c='0';try{var v=ev(c);if(!isFinite(v))__cE=true}catch(e){__cE=true}}return{c:c,k:k,j:eq}}(function(){try{if(document.getElementById('calc-fix-css'))return;var s=document.createElement('style');s.id='calc-fix-css';s.textContent='#calc button,#ckeys button,#keys button,button[data-k]{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}';(document.head||document.documentElement).appendChild(s)}catch(e){}})();</script>
 <script>/* تخزين مستقل لهذه الصفحة: لا يختلط بصفحات الدروس */
 (function(){try{var P='xlabs:'+location.pathname.split('/').pop()+':',S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;
 S.getItem=function(k){return g.call(this,P+k)};S.setItem=function(k,v){return s.call(this,P+k,v)};S.removeItem=function(k){return r.call(this,P+k)}}catch(e){}})();</script>
@@ -257,8 +262,6 @@ S.getItem=function(k){return g.call(this,P+k)};S.setItem=function(k,v){return s.
 #teams .tmRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0;font-size:19px;font-weight:700}
 #teams .tmRow span.sc{display:inline-block;min-width:54px;text-align:center;font-size:28px}
 #teams .tmRow button{min-width:56px;font-size:20px}</style>
-<style id="calc-sqrt-css">.sqRt{display:inline-block;white-space:nowrap;padding-right:.62em;margin:0 .1em;vertical-align:bottom;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 24' preserveAspectRatio='none'%3E%3Cpath d='M1 1 L6 23 L10 14 L13.5 16' fill='none' stroke='%23333' stroke-width='1.8' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") right bottom/.62em 100% no-repeat;direction:ltr;unicode-bidi:isolate}.sqRad{display:inline-block;border-top:2px solid #333;padding:2px 2px 0;line-height:1.25;direction:ltr;unicode-bidi:bidi-override}.sqk{grid-column:1/-1;direction:rtl}.sqk .sqs{font-size:1.2em;margin-left:.4em}.sqDec{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-style:normal;padding:0 .04em}</style>
-<script id="calc-sqrt-js">function __dc(t){return String(t).replace(/[٫.]/g,'<span class="sqDec">,</span>')}function __sqE(t,p){if(t[p]==='r')return __sqE(t,p+1);if(t[p]==='('){var d=0;for(var j=p;j<t.length;j++){if(t[j]==='(')d++;else if(t[j]===')'&&!--d)return j+1}return t.length}var k=p;while(k<t.length&&/[0-9.]/.test(t[k]))k++;return k}function __sqH(t,cv){var o='',b='',i=0;while(i<t.length){if(t[i]==='r'){if(b){o+=cv(b);b=''}var e=__sqE(t,i+1),n=t.slice(i+1,e);if(n.length>1&&n[0]==='('&&n[n.length-1]===')'&&__sqE(n,0)===n.length)n=n.slice(1,-1);o+='<span class="sqRt"><span class="sqRad">'+(n?__sqH(n,cv):'&nbsp;&nbsp;')+'</span></span>';i=e}else b+=t[i++]}return o+(b?cv(b):'')}function __sqK(c,eq){if(eq&&c!==''&&!/^[0-9.]+$/.test(c))return{c:'r('+c+')',e:1};if(/^[0-9.]+$/.test(c))return{c:'r'+c,e:1};var m=c.match(/[0-9.]+$/);if(m)return{c:c.slice(0,c.length-m[0].length)+'r'+m[0],e:0};if(/\)$/.test(c)){var d=0;for(var j=c.length-1;j>=0;j--){if(c[j]===')')d++;else if(c[j]==='('&&!--d)return{c:c.slice(0,j)+'r'+c.slice(j),e:0}}}return{c:c+'r',e:0}}</script><script id="calc-fix-js">var __cE=false;function __cg(c,k,eq,ev){c=String(c==null?'':c);if(k==='C'){__cE=false;return{c:c,k:k,j:eq}}if(__cE){__cE=false;if(k!=='B'){c='';eq=false}}if(k==='B')return{c:c,k:k,j:eq};var isOp=/^[+*\/]$/.test(k);if(isOp||k==='-'){if(eq&&c==='')return null;if(isOp){c=c.replace(/[+\-*\/]+$/,'');if(c===''||/[(]$/.test(c))return null}else if(/(^|[+\-*\/(r])-$/.test(c))return null;return{c:c,k:k,j:eq}}if(k==='.'){var sg=eq?'':((c.match(/[0-9.]*$/)||[''])[0]);if(sg.indexOf('.')>=0)return null;if(sg==='')k='0.'}if(!eq&&/^[0-9.]/.test(k)&&/\)$/.test(c))c+='*';if(k==='('&&!eq&&/[0-9.)]$/.test(c)&&(c.match(/\(/g)||[]).length<=(c.match(/\)/g)||[]).length)c+='*';if(k==='='){c=c.replace(/[+\-*\/(r]+$/,'').replace(/([0-9.)])(?=\()/g,'$1*').replace(/\)(?=[0-9.])/g,')*');if(c==='')c='0';try{var v=ev(c);if(!isFinite(v))__cE=true}catch(e){__cE=true}}return{c:c,k:k,j:eq}}(function(){try{if(document.getElementById('calc-fix-css'))return;var s=document.createElement('style');s.id='calc-fix-css';s.textContent='#calc button,#ckeys button,#keys button,button[data-k]{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}';(document.head||document.documentElement).appendChild(s)}catch(e){}})();</script>
 </head>
 <body>
 <header class="band" style="padding-bottom:6px"><div class="wrap">
@@ -274,7 +277,7 @@ S.getItem=function(k){return g.call(this,P+k)};S.setItem=function(k,v){return s.
 </div></section>
 <section class="band"><div class="wrap">
 <h2>المختبر: دوّري الشكل حول مركزه</h2>
-<p class="idea">اختاري الشكل، ثم حرّكي زاوية الدوران أو اضغطي «دوران تلقائي». النقطة الداكنة هي مركز الدوران، ويمكنكِ سحبها.</p>
+<p class="idea">اختاري الشكل، ثم اضغطي «دوّري حتى ينطبق»: يدور الشكل ويقف وحده عند أول زاوية ينطبق فيها على الأصل (الأصل بخط متقطع). اضغطي مرة ثانية ليكمل إلى الزاوية التالية حتى ٣٦٠°. ويمكنكِ أيضًا تحريك المؤشر أو سحب الدائرة الحمراء، فيقف الشكل عند زاوية الانطباق. النقطة الداكنة مركز الدوران.</p>
 <div id="slot-D1"></div>
 </div></section>
 </main>
@@ -585,7 +588,85 @@ const QA=s=>[...document.querySelectorAll(s)];
 const ANIM=(a,b,d,set,done,draw)=>{const t0=performance.now();const step=now=>{const t=Math.min(1,(now-t0)/d);set(a+(b-a)*t);draw();if(t<1)requestAnimationFrame(step);else done()};requestAnimationFrame(step)};
 
 /* ===== المختبرات: تُبنى داخل الدرس بين الأمثلة والتمارين ===== */
+/* مختبر التماثل الدوراني: يدور الشكل ويقف عند كل زاوية ينطبق فيها على الأصل */
+function mkRotLab(p,o){
+ $('slot-'+p).innerHTML=`<div class="sheet lab"><div class="stage"><svg id="svg-${p}" viewBox="0 0 600 400" role="img" aria-label="مختبر التماثل الدوراني"></svg></div>
+ <div class="panel">
+  <div><h3 style="margin-bottom:8px">١) اختاري الشكل</h3><div class="seg" id="sh-${p}">${o.shapes.map(k=>`<button type="button" data-s="${k}" aria-pressed="false">${LSH[k][0]}</button>`).join('')}</div></div>
+  <div><h3 style="margin-bottom:8px">٢) دوّري الشكل</h3><div class="seg"><button type="button" class="main rgo" id="anim-${p}">دوّري حتى ينطبق</button><button type="button" id="reset-${p}">ابدئي من جديد</button></div></div>
+  <div class="ctl"><label for="ctl-${p}">زاوية الدوران <output id="out-${p}"></output></label><input type="range" id="ctl-${p}" min="0" max="360" step="1" value="0"></div>
+  <p id="msg-${p}" class="note" aria-live="polite"></p>
+  <div><h3 style="margin-bottom:8px">زوايا الدوران التي وجدتِها</h3><div class="seg" id="list-${p}"></div></div>
+ </div></div>
+ <ol class="tasks">${o.tasks}</ol>`;
+ const svg=$('svg-'+p),btn=$('anim-'+p),S={k:o.start,pts:[],rc:[300,200],ang:0,M:[],found:new Set(),drag:null,busy:false,last:null};
+ const norm=d=>((d%360)+360)%360;
+ const cdiff=(x,y)=>{const d=Math.abs(norm(x)-norm(y));return Math.min(d,360-d)};
+ /* زوايا الانطباق حول مركز الدوران الحالي (بين ١° و٣٥٩°) */
+ const calcM=()=>{const raw=[];for(let d=1;d<360;d++)if(same(S.pts.map(v=>rotPt(v,S.rc,d*R)),S.pts))raw.push(d);
+  const out=[];let g=[];raw.forEach(d=>{if(g.length&&d!==g[g.length-1]+1){out.push(g[Math.floor(g.length/2)]);g=[]}g.push(d)});if(g.length)out.push(g[Math.floor(g.length/2)]);S.M=out};
+ const isHit=a=>S.M.includes(Math.round(a));
+ /* مغناطيس: إذا اقتربت الزاوية من زاوية انطباق يقف الشكل عليها */
+ const snap=a=>{a=Math.max(0,Math.min(360,a));for(const v of S.M)if(Math.abs(a-v)<=5)return v;if(a>=355)return 360;if(a<=5)return 0;return Math.round(a)};
+ const offC=()=>{const c=cent(S.pts);return Math.hypot(S.rc[0]-c[0],S.rc[1]-c[1])>3};
+ const fmt=L=>L.map(d=>AR(d)+'°').join('، ');
+ const msg=()=>{const a=Math.round(S.ang);
+  if(S.busy)return['يدور الشكل…',''];
+  if(a===0)return['هذا الوضع الأصلي. اضغطي «دوّري حتى ينطبق»، أو حرّكي المؤشر.',''];
+  if(a>=360){const n=S.M.length+1;
+   if(!S.M.length)return['أكملتِ دورة كاملة ٣٦٠°، ولم ينطبق الشكل على الأصل قبلها؛ إذن ليس له تماثل دوراني حول هذه النقطة.'+(offC()?' النقطة الداكنة ليست في مركز الشكل، اسحبيها إلى منتصفه.':''),'bad'];
+   return[`أكملتِ دورة كاملة ٣٦٠°: انطبق الشكل على الأصل ${n===2?'مرتين':AR(n)+' مرات'}. زاوية الدوران الأولى = ٣٦٠° ÷ ${AR(n)} = ${AR(S.M[0])}°، وزوايا الدوران: ${fmt(S.M)}.`,'ok']}
+  if(isHit(a))return[`✓ انطبق الشكل على الأصل بعد دوران ${AR(a)}°. هذه زاوية دوران.`,'ok'];
+  return[`✗ بعد دوران ${AR(a)}° لا ينطبق الشكل على الأصل.`+(offC()?' النقطة الداكنة ليست في مركز الشكل.':''),'bad']};
+ const draw=()=>{
+  const poly=q=>q.map(v=>v[0].toFixed(1)+','+v[1].toFixed(1)).join(' ');
+  const a=S.ang*R,Rc=S.rc,ex=Rc[0]+Math.cos(a)*170,ey=Rc[1]+Math.sin(a)*170,hit=!S.busy&&(isHit(S.ang)||Math.round(S.ang)>=360&&S.M.length>0);
+  let g=`<defs><pattern id="gr-${p}" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#ECE8DE"/></pattern></defs><rect width="600" height="400" fill="url(#gr-${p})"/>`;
+  g+=`<g class="ghost"><polygon points="${poly(S.pts)}"/></g>`;
+  g+=`<polygon class="shp${hit?' hit':''}" data-drag="shape" points="${poly(S.pts.map(v=>rotPt(v,Rc,a)))}"/>`;
+  /* خط البداية وقوس زاوية الدوران */
+  g+=`<line x1="${Rc[0]}" y1="${Rc[1]}" x2="${Rc[0]+170}" y2="${Rc[1]}" stroke="#9AA8BC" stroke-width="2" stroke-dasharray="6 5"/>`;
+  const r0=46,d=Math.min(359.99,S.ang);
+  if(d>0.5){const x1=Rc[0]+r0*Math.cos(d*R),y1=Rc[1]+r0*Math.sin(d*R);
+   g+=`<path d="M${Rc[0]+r0} ${Rc[1]} A${r0} ${r0} 0 ${d>180?1:0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" fill="none" stroke="#E0A526" stroke-width="4"/>`;
+   const m=d/2*R;g+=`<text x="${(Rc[0]+72*Math.cos(m)).toFixed(1)}" y="${(Rc[1]+72*Math.sin(m)+6).toFixed(1)}" text-anchor="middle" style="font:800 18px Cairo,Tahoma,sans-serif;fill:#9A6A00;paint-order:stroke;stroke:#fff;stroke-width:4px">${AR(Math.round(S.ang))}°</text>`}
+  g+=`<line class="rad" x1="${Rc[0]}" y1="${Rc[1]}" x2="${ex}" y2="${ey}"/><circle class="hnd" data-drag="ra" cx="${ex}" cy="${ey}" r="13"/><circle class="piv" data-drag="rc" cx="${Rc[0]}" cy="${Rc[1]}" r="9"/>`;
+  svg.innerHTML=g;
+  $('ctl-'+p).value=Math.round(S.ang);$('out-'+p).textContent=AR(Math.round(S.ang))+'°';
+  const [t,c]=msg(),Mm=$('msg-'+p);Mm.textContent=t;Mm.className='note'+(c?' '+c:'');
+  btn.disabled=S.busy;btn.textContent=Math.round(S.ang)>=360?'دوّري من جديد':'دوّري حتى ينطبق';
+ };
+ const list=()=>{const F=[...S.found].sort((x,y)=>x-y);
+  $('list-'+p).innerHTML=F.length?F.map(d=>`<button type="button" data-v="${d}">${AR(d)}°</button>`).join(''):'<span class="idea" style="font-size:15px">لم تجدي زاوية بعد.</span>'};
+ const mark=()=>{const a=Math.round(S.ang);if(a>=360){S.M.forEach(v=>S.found.add(v));list();return}if(isHit(a)&&!S.found.has(a)){S.found.add(a);list()}};
+ const clearFound=()=>{S.found.clear();list()};
+ const setShape=k=>{S.k=k;S.pts=LSH[k][1].map(v=>[v[0]*2,v[1]*2]);S.rc=cent(S.pts);S.ang=0;calcM();clearFound();
+  QA('#sh-'+p+' [data-s]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===k)));draw()};
+ $('sh-'+p).addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b&&!S.busy)setShape(b.dataset.s)});
+ $('list-'+p).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b||S.busy)return;S.ang=+b.dataset.v;draw()});
+ $('ctl-'+p).addEventListener('input',e=>{if(S.busy)return;S.ang=snap(+e.target.value);mark();draw()});
+ /* دوّري حتى ينطبق: يدور ويقف عند زاوية الانطباق التالية، وإن لم توجد يكمل إلى ٣٦٠° */
+ btn.addEventListener('click',()=>{if(S.busy)return;
+  if(Math.round(S.ang)>=360){S.ang=0;clearFound()}
+  const from=S.ang,to=S.M.find(v=>v>from+0.5)??360;S.busy=true;
+  ANIM(from,to,Math.max(700,(to-from)*12),v=>S.ang=v,()=>{S.ang=to;S.busy=false;mark();draw()},draw)});
+ $('reset-'+p).addEventListener('click',()=>{if(!S.busy)setShape(S.k)});
+ const sp=e=>{const q=svg.createSVGPoint();q.x=e.clientX;q.y=e.clientY;const r=q.matrixTransform(svg.getScreenCTM().inverse());return[r.x,r.y]};
+ svg.addEventListener('pointerdown',e=>{const t=e.target.dataset&&e.target.dataset.drag;if(!t||S.busy)return;S.drag=t;S.last=sp(e);try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+ svg.addEventListener('pointermove',e=>{if(!S.drag)return;const q=sp(e);
+  if(S.drag==='shape'){const dx=q[0]-S.last[0],dy=q[1]-S.last[1];S.pts=S.pts.map(v=>[v[0]+dx,v[1]+dy])}
+  else if(S.drag==='rc')S.rc=q;
+  else if(S.drag==='ra'){const raw=norm(Math.atan2(q[1]-S.rc[1],q[0]-S.rc[0])*180/Math.PI);
+   let best=raw;for(const c of [raw-360,raw,raw+360])if(Math.abs(c-S.ang)<Math.abs(best-S.ang))best=c;S.ang=snap(best);mark()}
+  S.last=q;draw()});
+ const end=()=>{if(!S.drag)return;const t=S.drag;S.drag=null;
+  if(t==='rc'||t==='shape'){const c=cent(S.pts);if(Math.hypot(S.rc[0]-c[0],S.rc[1]-c[1])<22)S.rc=c;calcM();clearFound();S.ang=snap(S.ang);mark()}
+  draw()};
+ svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+ setShape(o.start);
+}
 function mkLab(p,o){
+ if(o.mode==='rot')return mkRotLab(p,o);
  const rot=o.mode==='rot';
  $('slot-'+p).innerHTML=`<div class="sheet lab"><div class="stage"><svg id="svg-${p}" viewBox="0 0 600 400" role="img" aria-label="مختبر التماثل"></svg></div>
  <div class="panel">
@@ -760,8 +841,8 @@ function tryLab(card,sp){
   :`<div class="tr"></div><svg class="tx" viewBox="0 0 ${SW} ${SH}"><circle cx="${SW/2}" cy="${SH/2}" r="4" fill="#222"/></svg>`}
  </div>
  <div class="tc"><label>${mode==='ax'?'اتجاه المحور':'زاوية الدوران'} <output>٠°</output></label><input type="range" min="0" max="${mode==='ax'?179:360}" step="1" value="${a}" aria-label="${mode==='ax'?'اتجاه المحور':'زاوية الدوران'}"></div>
- <div class="row tp" style="flex-wrap:wrap;gap:6px;justify-content:center">${mode==='ax'?`<button type="button" data-a="0">أفقي</button><button type="button" data-a="90">رأسي</button><button type="button" data-a="45">مائل ٤٥°</button><button type="button" data-a="135">مائل ١٣٥°</button><button type="button" class="main" data-fold>اطوي الشكل</button><button type="button" data-un>أعيدي</button>${stu?'':'<button type="button" class="main tOnly" data-show>أظهري المحاور</button>'}`:`${(sp.pre||[90,180]).map(p=>`<button type="button" data-a="${p}">${AR(p)}°</button>`).join('')}<button type="button" data-a="0">رجوع إلى ٠°</button>`}</div>
- <p class="tm" aria-live="polite">${mode==='ax'?'حرّكي المؤشر لتغيّري اتجاه المحور، ثم اطوي الشكل وانظري هل ينطبق النصفان.':'حرّكي المؤشر لتدوّري الشكل، ثم انظري هل ينطبق على الأصل (الأصل بلون باهت).'}</p>
+ <div class="row tp" style="flex-wrap:wrap;gap:6px;justify-content:center">${mode==='ax'?`<button type="button" data-a="0">أفقي</button><button type="button" data-a="90">رأسي</button><button type="button" data-a="45">مائل ٤٥°</button><button type="button" data-a="135">مائل ١٣٥°</button><button type="button" class="main" data-fold>اطوي الشكل</button><button type="button" data-un>أعيدي</button>${stu?'':'<button type="button" class="main tOnly" data-show>أظهري المحاور</button>'}`:`<button type="button" class="main" data-go>دوّري حتى ينطبق</button>${(sp.pre||[90,180]).map(p=>`<button type="button" data-a="${p}">${AR(p)}°</button>`).join('')}<button type="button" data-a="0">رجوع إلى ٠°</button>`}</div>
+ <p class="tm" aria-live="polite">${mode==='ax'?'حرّكي المؤشر لتغيّري اتجاه المحور، ثم اطوي الشكل وانظري هل ينطبق النصفان.':'اضغطي «دوّري حتى ينطبق»: يدور الشكل ويقف عند أول زاوية ينطبق فيها على الأصل (الأصل بلون باهت). أو حرّكي المؤشر، فيقف الشكل عند زاوية الانطباق.'}</p>
  <p class="tn"></p>`;
  const q=s=>w.querySelector(s);
  const B=q('.tb'),TF=q('.ti'),TR=q('.tr'),R=q('input[type=range]'),O=q('output'),M=q('.tm'),N=q('.tn'),L=q('.al');
@@ -779,17 +860,21 @@ function tryLab(card,sp){
    if(m!==undefined){M.textContent='✓ انطبق النصفان: هذا محور تماثل.';M.style.color='var(--ok)';found.add(k)}
    else{M.textContent='✗ لا ينطبق النصفان: هذا ليس محور تماثل.';M.style.color='var(--bad)'}}
   else{const aa=((Math.round(a)%360)+360)%360;
-   if(aa===0||aa===360){M.textContent='هذا الوضع الأصلي.';M.style.color='var(--ink)'}
+   if(Math.round(a)>=360){if(curRot.length){M.textContent='✓ أكملتِ دورة كاملة ٣٦٠°. عدد الزوايا التي انطبق بها الشكل قبلها: '+AR(curRot.length)+'.';M.style.color='var(--ok)'}else{M.textContent='✗ أكملتِ دورة كاملة ٣٦٠°، ولم ينطبق الشكل على الأصل قبلها.';M.style.color='var(--bad)'}}
+   else if(aa===0){M.textContent='هذا الوضع الأصلي.';M.style.color='var(--ink)'}
    else{const m=near(aa,curRot);if(m!==undefined){M.textContent='✓ انطبق الشكل على الأصل بعد دوران '+AR(Math.round(a))+'°.';M.style.color='var(--ok)';found.add(Math.round(m))}
     else{M.textContent='✗ لا ينطبق على الأصل بعد دوران '+AR(Math.round(a))+'°.';M.style.color='var(--bad)'}}}
   count();unlock()}
  const curAx=()=>sel?selRot(w.dataset.cur):ax;
  if(sel){curRot=selRot(sel[0]);w.dataset.cur=sel[0];fig=sp.figOf(sel[0])}
  put();draw();count();
- R.addEventListener('input',()=>{a=+R.value;t=0;draw();if(mode==='ax')M.textContent='اطوي الشكل لتري هل ينطبق النصفان.'});
+ const snapT=x=>{for(const v of curRot)if(Math.abs(x-v)<=4)return v;if(x>=356)return 360;if(x<=4)return 0;return x};
+ R.addEventListener('input',()=>{if(busy)return;a=+R.value;t=0;if(mode==='rot'){a=snapT(a);draw();judge();return}draw();if(mode==='ax')M.textContent='اطوي الشكل لتري هل ينطبق النصفان.'});
  R.addEventListener('change',()=>{if(mode==='rot')judge()});
  w.addEventListener('click',e=>{
   const ch=e.target.closest('button[data-ch]');if(ch){w.querySelectorAll('button[data-ch]').forEach(b=>b.setAttribute('aria-pressed',b===ch));w.dataset.cur=ch.dataset.ch;curRot=selRot(ch.dataset.ch);fig=sp.figOf(ch.dataset.ch);found.clear();a=0;t=0;put();draw();count();M.textContent='دوّري الحرف وانظري هل ينطبق على الأصل.';M.style.color='var(--ink)';return}
+  if(e.target.closest('[data-go]')&&!busy){if(Math.round(a)>=360)a=0;const from=a,to=curRot.slice().sort((x,y)=>x-y).find(v=>v>from+0.5)??360;busy=true;
+   M.textContent='يدور الشكل…';M.style.color='var(--ink)';ANIM(from,to,Math.max(600,(to-from)*14),v=>{a=v},()=>{a=to;busy=false;draw();judge()},draw);return}
   const pb=e.target.closest('[data-a]');if(pb&&!busy){const to=+pb.dataset.a;t=0;
    if(mode==='ax'){a=to;draw();M.textContent='اطوي الشكل لتري هل ينطبق النصفان.';M.style.color='var(--ink)'}
    else{busy=true;ANIM(a,to,Math.max(400,Math.abs(to-a)*7),v=>{a=v},()=>{a=to;busy=false;draw();judge()},draw)}return}
