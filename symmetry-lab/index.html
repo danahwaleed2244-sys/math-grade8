@@ -626,7 +626,7 @@ function mkRotLab(p,o){
  btn.addEventListener('click',()=>{if(S.busy)return;
   if(Math.round(S.ang)>=360){S.ang=0;clearFound()}
   const from=S.ang,to=S.M.find(v=>v>from+0.5)??360;S.busy=true;
-  ANIM(from,to,Math.max(700,(to-from)*12),v=>S.ang=v,()=>{S.ang=to;S.busy=false;mark();draw()},draw)});
+  ANIM(from,to,Math.max(700,(to-from)*12),v=>S.ang=Math.max(from,Math.min(to,v)),()=>{S.ang=to;S.busy=false;mark();draw()},draw)});
  $('reset-'+p).addEventListener('click',()=>{if(!S.busy)setShape(S.k)});
  const sp=e=>{const q=svg.createSVGPoint();q.x=e.clientX;q.y=e.clientY;const r=q.matrixTransform(svg.getScreenCTM().inverse());return[r.x,r.y]};
  svg.addEventListener('pointerdown',e=>{const t=e.target.dataset&&e.target.dataset.drag;if(!t||S.busy)return;S.drag=t;S.last=sp(e);try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
@@ -851,7 +851,7 @@ function tryLab(card,sp){
  w.addEventListener('click',e=>{
   const ch=e.target.closest('button[data-ch]');if(ch){w.querySelectorAll('button[data-ch]').forEach(b=>b.setAttribute('aria-pressed',b===ch));w.dataset.cur=ch.dataset.ch;curRot=selRot(ch.dataset.ch);fig=sp.figOf(ch.dataset.ch);found.clear();a=0;t=0;put();draw();count();M.textContent='دوّري الحرف وانظري هل ينطبق على الأصل.';M.style.color='var(--ink)';return}
   if(e.target.closest('[data-go]')&&!busy){if(Math.round(a)>=360)a=0;const from=a,to=curRot.slice().sort((x,y)=>x-y).find(v=>v>from+0.5)??360;busy=true;
-   M.textContent='يدور الشكل…';M.style.color='var(--ink)';ANIM(from,to,Math.max(600,(to-from)*14),v=>{a=v},()=>{a=to;busy=false;draw();judge()},draw);return}
+   M.textContent='يدور الشكل…';M.style.color='var(--ink)';ANIM(from,to,Math.max(600,(to-from)*14),v=>{a=Math.max(from,Math.min(to,v))},()=>{a=to;busy=false;draw();judge()},draw);return}
   const pb=e.target.closest('[data-a]');if(pb&&!busy){const to=+pb.dataset.a;t=0;
    if(mode==='ax'){a=to;draw();M.textContent='اطوي الشكل لتري هل ينطبق النصفان.';M.style.color='var(--ink)'}
    else{busy=true;ANIM(a,to,Math.max(400,Math.abs(to-a)*7),v=>{a=v},()=>{a=to;busy=false;draw();judge()},draw)}return}
