@@ -361,29 +361,151 @@ S.getItem=function(k){return g.call(this,P+k)};S.setItem=function(k,v){return s.
 <p class="who">التحويلات الهندسية · رياضيات الصف الثاني المتوسط</p>
 </div></header>
 <main id="xlab">
-<section class="band"><div class="wrap">
-<h2>المختبر: انسحاب الشكل خطوة بخطوة</h2>
-<div class="box" id="trLab">
-<div class="rctl"><span class="lbl">اختاري المثال:</span><select id="trSel" aria-label="اختيار المثال"></select></div>
-<div class="rctl" id="trSteps"><button type="button" data-stg="1">١ الشكل</button><button type="button" data-stg="2">٢ الانسحاب</button><button type="button" data-stg="3">٣ النقاط الجديدة</button><button type="button" data-stg="4">٤ ارسمي الصورة</button></div>
-<div id="trBody"></div>
+<!-- lt-trlab1:start -->
+<section class="band" id="tl1Sec"><div class="wrap">
+<h2>مختبر الانسحاب: جرّبي واكتبي النقاط</h2>
+<style>
+#tl1{--tA:#1D4E89;--tB:#D9731A;--tV:#7C3AED}
+#tl1 .tl1Top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+#tl1 .tl1Top b{color:var(--line,#6D28D9)}
+#tl1 select{min-height:44px;font:700 16px 'Tajawal',Tahoma,sans-serif;border-radius:12px;border:2px solid #D9CFF5;padding:4px 10px;background:#fff;max-width:100%}
+#tl1 .tl1Q{background:#FFF8E6;border-right:5px solid #E0A526;border-radius:12px;padding:10px 14px;margin:0 0 10px;font-size:17px;line-height:2;color:#2b3445}
+#tl1 .tl1R{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;background:#F4F1FD;border-radius:14px;padding:8px 12px;margin:0 0 10px;font:800 19px 'Cairo',sans-serif;color:var(--tV)}
+#tl1 .tl1R small{font:700 15px 'Tajawal',sans-serif;color:#5A6780}
+#tl1 .tl1How{margin:0 0 10px;padding:0 22px 0 0;color:#3d4a63;line-height:1.9;font-size:16px}
+#tl1 .tl1Wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:760px){#tl1 .tl1Wrap{grid-template-columns:1fr}}
+#tl1 .tl1Fig svg{width:100%;max-width:440px;height:auto;display:block;margin:auto;background:#fff;border-radius:12px;border:2px solid #E6E0F7;touch-action:manipulation;cursor:crosshair}
+#tl1 table{width:100%;border-collapse:collapse;font-size:17px}
+#tl1 th,#tl1 td{padding:6px 3px;text-align:center;border-bottom:1px solid #EEE8FB}
+#tl1 th{color:var(--line,#6D28D9);font-weight:800;font-size:15px}
+#tl1 tr.cur{background:#F4F1FD}
+#tl1 .pr2{direction:rtl;unicode-bidi:isolate;white-space:nowrap}
+#tl1 .cellW{display:inline-flex;align-items:center;gap:4px;direction:rtl;font:800 20px 'Cairo',sans-serif;white-space:nowrap}
+#tl1 button.c{min-width:54px;min-height:46px;padding:0 6px;font:800 20px 'Cairo',sans-serif;border:2px solid #D9CFF5;border-radius:10px;background:#fff;color:#1E2B45;direction:rtl}
+#tl1 button.c.on{border-color:var(--tV);box-shadow:0 0 0 3px #EDE9FE}
+#tl1 button.c.ok{border-color:#1E7A5A;background:#E4F5EC;color:#1E7A5A}
+#tl1 button.c.bad{border-color:#B5392E;background:#FDECEA;color:#B5392E}
+#tl1 .mk{font-size:20px;min-width:24px;display:inline-block}
+#tl1 .kp{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0 4px;max-width:420px}
+#tl1 .kp button{min-height:46px;font:800 20px 'Cairo',sans-serif;padding:0;border-radius:10px}
+#tl1 .kp .wd{grid-column:span 2}
+#tl1 .tl1Btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#tl1 .tl1Msg{margin-top:10px}
+#tl1 .tl1Hint{margin-top:8px;background:#F4F1FD;color:#4B2A8F;border-radius:12px;padding:8px 12px;font-weight:700;line-height:1.9}
+</style>
+<div class="box" id="tl1">
+<div class="tl1Top"><b>اختاري السؤال:</b><select id="tl1Sel" aria-label="اختيار السؤال"></select></div>
+<p class="tl1Q" id="tl1Q"></p>
+<div class="tl1R" id="tl1R"></div>
+<ol class="tl1How">
+<li>اختاري رأسًا من الجدول (أو اضغطي على مربعه).</li>
+<li>عدّي على الشبكة واضغطي مكان صورته، أو اكتبي إحداثياتها بالأزرار.</li>
+<li>اضغطي «تحقّقي»، وإذا احتجتِ مساعدة اضغطي «تلميح».</li>
+</ol>
+<div class="tl1Wrap">
+<div class="tl1Fig" id="tl1Fig"></div>
+<div>
+<table><thead><tr><th>الرأس</th><th>الأصل</th><th>الصورة (س ، ص)</th><th></th></tr></thead><tbody id="tl1Tb"></tbody></table>
+<div class="kp" id="tl1Kp" aria-label="لوحة الأرقام"></div>
+<div class="tl1Btns"><button type="button" class="main" id="tl1Chk">تحقّقي</button><button type="button" id="tl1Hn">تلميح</button><button type="button" id="tl1Go" disabled>شاهدي الانسحاب</button><button type="button" id="tl1Rs">من جديد</button></div>
+<div class="tl1Hint" id="tl1HnT" hidden></div>
+<p class="note tl1Msg" id="tl1Msg" hidden></p>
 </div>
 </div>
-</section>
-<section class="band"><div class="wrap">
-<h2>قاعدة السهم: اكتبي القاعدة وشاهدي الحركة</h2>
-<p class="idea">اختاري شكلًا من الكتاب، واكتبي قاعدة الانسحاب بالزوج المرتب، ثم اضغطي «حرّكي الشكل». يتحرك الشكل أفقيًا أولًا ثم رأسيًا، ويظهر بجانب كل رأس زوجه المرتب الجديد.</p>
-<div class="box" id="arLab">
-<div class="arCtl"><span class="lbl">الشكل:</span><select id="arSel" aria-label="اختيار الشكل"></select></div>
-<div class="arRule" aria-label="قاعدة الانسحاب"><span>(</span><span class="pt" data-pt="x"><span class="vr">س</span><button type="button" class="sgn" id="arSx" aria-label="إشارة الحركة الأفقية">+</button><input type="text" id="arAx" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="مقدار الحركة الأفقية"></span><span>،</span><span class="pt" data-pt="y"><span class="vr">ص</span><button type="button" class="sgn" id="arSy" aria-label="إشارة الحركة الرأسية">+</button><input type="text" id="arAy" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="مقدار الحركة الرأسية"></span><span>)</span></div>
-<p class="idea" style="text-align:center;margin:0 auto 6px">اضغطي على الإشارة لتغييرها: <b>+</b> يمين أو أعلى، <b>−</b> يسار أو أسفل.</p>
-<div class="row" style="justify-content:center"><button type="button" class="main" id="arGo">حرّكي الشكل</button><button type="button" id="arBook">قاعدة الكتاب</button><button type="button" id="arReset">إعادة</button></div>
-<p class="note" id="arMsg" hidden></p>
-<p class="arPh" id="arPh" aria-live="polite"></p>
-<div id="arFig"></div>
-<div id="arTab"></div>
 </div>
 </div></section>
+<script>
+(function(){
+var root=document.getElementById('tl1');if(!root)return;
+var AR=function(n){return String(n).replace(/-/g,'−').replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
+var PH=function(x,y){return '<span class="pr2">('+AR(x)+' ، '+AR(y)+')</span>'};
+var PR=(typeof pr==='function')?pr:function(n){return n+'َ'};
+var unitT=function(n){return n===1?'وحدة واحدة':n===2?'وحدتين':AR(n)+' وحدات'};
+var term=function(v,a){return a===0?v:v+(a>0?' + ':' − ')+AR(Math.abs(a))};
+var TRI=[[4,-3],[0,2],[5,1]];
+var Q=[
+ {h:'مثال ٢ · صفحة ٢١٠',N:['ع','ك','ل'],O:[[-3,4],[1,3],[-4,1]],r:[2,-5],w:'وحدتين إلى اليمين و٥ وحدات إلى أسفل'},
+ {h:'مثال ٣ · صفحة ٢١٠',N:['س','ص','ع'],O:[[1,1],[2,4],[4,2]],r:[-2,-3],w:'وحدتين إلى اليسار و٣ وحدات إلى أسفل'},
+ {h:'تحقّق من فهمك (ب) · صفحة ٢١٠',N:['أ','ب','جـ'],O:TRI,r:[0,-2],w:'وحدتين إلى أسفل'},
+ {h:'تحقّق من فهمك (جـ) · صفحة ٢١٠',N:['أ','ب','جـ'],O:TRI,r:[-4,3],w:'٤ وحدات إلى اليسار و٣ وحدات إلى أعلى'}];
+var G=7,U=24,P=26,S=2*G*U+2*P,X=function(x){return P+(x+G)*U},Y=function(y){return P+(G-y)*U};
+var $=function(id){return document.getElementById(id)};
+var sel=$('tl1Sel'),fig=$('tl1Fig'),tb=$('tl1Tb'),kp=$('tl1Kp'),msg=$('tl1Msg'),hnT=$('tl1HnT'),goB=$('tl1Go');
+Q.forEach(function(q,i){var o=document.createElement('option');o.value=i;o.textContent=q.h.split(' · ')[0];sel.appendChild(o)});
+var q,V,cur,fld,st,hintOn,anim=null,solved=false;
+function want(i){return [q.O[i][0]+q.r[0],q.O[i][1]+q.r[1]]}
+function num(s){return s===''||s==='-'?null:+s}
+function pt(i){var x=num(V[i].x),y=num(V[i].y);return x===null||y===null?null:[x,y]}
+function say(t,k){msg.hidden=!t;msg.className='note tl1Msg'+(k?' '+k:'');msg.innerHTML=t||''}
+function svg(){var a=anim,h='<svg viewBox="0 0 '+S+' '+S+'" role="img" aria-label="الشبكة: اضغطي مكان صورة الرأس"><defs><marker id="tl1Hd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker></defs><rect width="'+S+'" height="'+S+'" fill="#fff"/>';
+ for(var k=-G;k<=G;k++){h+='<line x1="'+X(k)+'" y1="'+Y(-G)+'" x2="'+X(k)+'" y2="'+Y(G)+'" stroke="#ECE7FA"/><line x1="'+X(-G)+'" y1="'+Y(k)+'" x2="'+X(G)+'" y2="'+Y(k)+'" stroke="#ECE7FA"/>'}
+ h+='<line x1="'+X(0)+'" y1="'+Y(-G)+'" x2="'+X(0)+'" y2="'+Y(G)+'" stroke="#444" stroke-width="1.6"/><line x1="'+X(-G)+'" y1="'+Y(0)+'" x2="'+X(G)+'" y2="'+Y(0)+'" stroke="#444" stroke-width="1.6"/>';
+ var FF='font-family="Cairo,Tajawal,sans-serif"';
+ h+='<text x="'+(X(G)+13)+'" y="'+(Y(0)+5)+'" font-size="14" font-weight="800" fill="#444" text-anchor="middle" '+FF+'>س</text><text x="'+X(0)+'" y="'+(Y(G)-9)+'" font-size="14" font-weight="800" fill="#444" text-anchor="middle" '+FF+'>ص</text>';
+ var tk=function(v){return v<0?AR(-v)+'−':AR(v)};
+ for(k=-G;k<=G;k++)if(k){h+='<text x="'+X(k)+'" y="'+(Y(0)+14)+'" font-size="10" fill="#8A8FA0" text-anchor="middle" direction="ltr" unicode-bidi="bidi-override" '+FF+'>'+tk(k)+'</text><text x="'+(X(0)-11)+'" y="'+(Y(k)+4)+'" font-size="10" fill="#8A8FA0" text-anchor="middle" direction="ltr" unicode-bidi="bidi-override" '+FF+'>'+tk(k)+'</text>'}
+ var poly=function(A,col,fill,dash){return '<polygon points="'+A.map(function(p){return X(p[0])+','+Y(p[1])}).join(' ')+'" fill="'+fill+'" stroke="'+col+'" stroke-width="2.5" stroke-linejoin="round"'+(dash?' stroke-dasharray="6 4"':'')+'/>'};
+ var lab=function(p,t,col,dy){return '<text x="'+X(p[0])+'" y="'+(Y(p[1])+(dy||-9))+'" font-size="14" font-weight="800" fill="'+col+'" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" '+FF+'>'+t+'</text>'};
+ h+=poly(q.O,'#1D4E89','#1D4E8920',solved);
+ q.O.forEach(function(p,i){h+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="4.5" fill="#1D4E89"/>'+lab(p,q.N[i],'#1D4E89')});
+ if(a){var M=q.O.map(function(p){return [p[0]+a[0],p[1]+a[1]]});h+=poly(M,'#7C3AED','#7C3AED22',false)}
+ if(hintOn&&!a){var o=q.O[cur],m=[o[0]+q.r[0],o[1]],e=want(cur);
+  h+='<polyline points="'+X(o[0])+','+Y(o[1])+' '+X(m[0])+','+Y(m[1])+' '+X(e[0])+','+Y(e[1])+'" fill="none" stroke="#7C3AED" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#tl1Hd)"/>';}
+ if(solved&&!a)h+=poly(q.O.map(function(_,i){return want(i)}),'#D9731A','#D9731A26',false);
+ q.O.forEach(function(_,i){var p=pt(i);if(!p||Math.abs(p[0])>G||Math.abs(p[1])>G)return;var c=st[i]==='bad'?'#B5392E':'#D9731A';
+  h+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="5.5" fill="'+c+'"'+(i===cur?' stroke="#7C3AED" stroke-width="3"':'')+'/>'+lab(p,PR(q.N[i]),c,17)});
+ fig.innerHTML=h+'</svg>'}
+function cell(i,f){var v=V[i][f],t=v===''?'&nbsp;':v==='-'?'−':AR(v),c='c'+(i===cur&&f===fld?' on':'')+(st[i]==='ok'?' ok':st[i]==='bad'&&V[i][f]!==''&&+V[i][f]!==want(i)[f==='x'?0:1]?' bad':'');
+ return '<button type="button" class="'+c+'" data-i="'+i+'" data-f="'+f+'" aria-label="'+(f==='x'?'الإحداثي السيني':'الإحداثي الصادي')+' للرأس '+PR(q.N[i])+'">'+t+'</button>'}
+function table(){tb.innerHTML=q.N.map(function(n,i){return '<tr'+(i===cur?' class="cur"':'')+'><td><b>'+n+'</b></td><td>'+PH(q.O[i][0],q.O[i][1])+'</td><td><span class="cellW"><b>'+PR(n)+'</b>('+cell(i,'x')+'،'+cell(i,'y')+')</span></td><td><span class="mk">'+(st[i]==='ok'?'✓':st[i]==='bad'?'✗':'')+'</span></td></tr>'}).join('')}
+function draw(){table();svg()}
+function load(){q=Q[+sel.value];V=q.N.map(function(){return {x:'',y:''}});st=q.N.map(function(){return ''});cur=0;fld='x';hintOn=false;solved=false;stopAnim();goB.disabled=true;hnT.hidden=true;say('');
+ var rr='(' +term('س',q.r[0])+' ، '+term('ص',q.r[1])+')';
+ $('tl1Q').innerHTML='<b>'+q.h+':</b> ارسمي △ '+q.N.join(' ')+' الذي إحداثيات رؤوسه '+q.N.map(function(n,i){return n+' '+PH(q.O[i][0],q.O[i][1])}).join('، ')+'، ثم أوجدي إحداثيات رؤوس صورته بالانسحاب '+q.w+'.';
+ $('tl1R').innerHTML='<span>قاعدة الانسحاب:</span><span class="pr2">'+rr+'</span><small>'+(q.r[0]?(q.r[0]>0?'نضيف ':'نطرح ')+AR(Math.abs(q.r[0]))+(q.r[0]>0?' إلى س':' من س'):'س كما هي')+'، و'+(q.r[1]?(q.r[1]>0?'نضيف ':'نطرح ')+AR(Math.abs(q.r[1]))+(q.r[1]>0?' إلى ص':' من ص'):'ص كما هي')+'</small>';
+ draw()}
+function pick(i,f){cur=i;fld=f||'x';if(hintOn)showHint();draw()}
+function edit(i,f,v){V[i][f]=v;st[i]='';solved=false;goB.disabled=true;say('');draw()}
+function key(k){var v=V[cur][fld];
+ if(k==='B'){if(v.replace('-','').length)v=v.slice(0,-1);else v='';if(v==='-'&&V[cur][fld]==='-')v=''}
+ else if(k==='-'){v=v.charAt(0)==='-'?v.slice(1):'-'+v}
+ else{var d=v.replace('-','');if(d==='0')d='';if(d.length>=2)return;v=(v.charAt(0)==='-'?'-':'')+d+k}
+ edit(cur,fld,v)}
+kp.innerHTML=['1','2','3','4','5','6','7','8','9','0'].map(function(d){return '<button type="button" data-k="'+d+'">'+AR(d)+'</button>'}).join('')+'<button type="button" data-k="-" class="wd" aria-label="إشارة سالب">سالب −</button><button type="button" data-k="N" class="wd">التالي ←</button><button type="button" data-k="B" class="wd" aria-label="مسح">⌫ مسح</button>';
+function next(){if(fld==='x')fld='y';else{fld='x';cur=(cur+1)%q.N.length}if(hintOn)showHint();draw()}
+kp.addEventListener('click',function(e){var b=e.target.closest('button[data-k]');if(!b)return;if(b.dataset.k==='N')next();else key(b.dataset.k)});
+tb.addEventListener('click',function(e){var b=e.target.closest('button.c');if(b){pick(+b.dataset.i,b.dataset.f);return}var r=e.target.closest('tr');if(r)pick([].indexOf.call(tb.children,r),'x')});
+root.addEventListener('keydown',function(e){if(!e.target.closest('#tl1Tb,#tl1Kp'))return;var k=e.key.replace(/[٠-٩]/,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)});
+ if(/^\d$/.test(k)){key(k);e.preventDefault()}else if(/^[-−]$/.test(k)){key('-');e.preventDefault()}else if(k==='Backspace'){key('B');e.preventDefault()}else if(k==='Enter'){check();e.preventDefault()}});
+fig.addEventListener('pointerdown',function(e){var s=fig.querySelector('svg');if(!s||anim)return;var r=s.getBoundingClientRect(),sx=(e.clientX-r.left)/r.width*S,sy=(e.clientY-r.top)/r.height*S;
+ var gx=Math.round((sx-P)/U)-G,gy=G-Math.round((sy-P)/U);if(Math.abs(gx)>G||Math.abs(gy)>G)return;e.preventDefault();
+ V[cur]={x:String(gx),y:String(gy)};st[cur]='';solved=false;goB.disabled=true;say('');
+ var nx=-1;for(var j=1;j<=q.N.length;j++){var c=(cur+j)%q.N.length;if(!pt(c)){nx=c;break}}if(nx>=0){cur=nx;fld='x'}
+ if(hintOn)showHint();draw()});
+function why(i){var p=pt(i),w=want(i),t=[];if(p[0]!==w[0])t.push('س');if(p[1]!==w[1])t.push('ص');return t}
+function check(){stopAnim();var miss=[],bad=[];q.N.forEach(function(n,i){var p=pt(i);if(!p){miss.push(PR(n));st[i]='';return}var w=want(i);st[i]=p[0]===w[0]&&p[1]===w[1]?'ok':'bad';if(st[i]==='bad')bad.push(i)});
+ if(miss.length){draw();say('بقي عليكِ: '+miss.join('، ')+'. اكتبي إحداثيات كل رأس أولًا.','');return}
+ if(!bad.length){solved=true;goB.disabled=false;hintOn=false;hnT.hidden=true;draw();
+  say('أحسنتِ! كل رؤوس الصورة صحيحة: '+q.N.map(function(n,i){return PR(n)+' '+PH(want(i)[0],want(i)[1])}).join('، ')+'. الشكل انسحب ولم يدر ولم يتغير قياسه. اضغطي «شاهدي الانسحاب».','ok');return}
+ cur=bad[0];fld=why(bad[0])[0]==='س'?'x':'y';draw();
+ say('راجعي '+bad.map(function(i){return 'الرأس '+PR(q.N[i])+' ('+why(i).map(function(c){return c==='س'?'الإحداثي السيني':'الإحداثي الصادي'}).join(' و')+')'}).join('، ')+'. تذكّري القاعدة: '+'<span class="pr2">('+term('س',q.r[0])+' ، '+term('ص',q.r[1])+')</span>'+'. ويمكنكِ الضغط على «تلميح».','bad')}
+function showHint(){var o=q.O[cur],n=q.N[cur],a=q.r[0],b=q.r[1];hintOn=true;hnT.hidden=false;
+ var mv=[];if(a)mv.push(unitT(Math.abs(a))+' '+(a>0?'إلى اليمين':'إلى اليسار'));if(b)mv.push(unitT(Math.abs(b))+' '+(b>0?'إلى أعلى':'إلى أسفل'));
+ var ex=function(v,d){return d===0?AR(v):AR(v)+(d>0?' + ':' − ')+AR(Math.abs(d))};
+ hnT.innerHTML='تلميح للرأس '+n+' '+PH(o[0],o[1])+': ابدئي من '+n+' وتحرّكي '+mv.join(' ثم ')+' (السهم على الشبكة).<br>الإحداثي السيني: <span class="pr2">'+ex(o[0],a)+'</span>، والإحداثي الصادي: <span class="pr2">'+ex(o[1],b)+'</span>. احسبيهما واكتبي الناتج في المربعين.'}
+$('tl1Hn').addEventListener('click',function(){if(hintOn&&!hnT.hidden){hintOn=false;hnT.hidden=true}else showHint();draw()});
+$('tl1Chk').addEventListener('click',check);
+$('tl1Rs').addEventListener('click',load);
+sel.addEventListener('change',load);
+var raf=0;function stopAnim(){cancelAnimationFrame(raf);anim=null}
+goB.addEventListener('click',function(){if(!solved)return;stopAnim();var a=q.r[0],b=q.r[1],t0=performance.now(),d1=a?Math.min(2200,300*Math.abs(a)+300):0,d2=b?Math.min(2200,300*Math.abs(b)+300):0,ez=function(k){return k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2};
+ var fr=function(now){var t=now-t0,k1=d1?Math.min(1,t/d1):1,k2=d2?Math.max(0,Math.min(1,(t-d1-250)/d2)):1;anim=[a*ez(k1),b*ez(k2)];svg();
+  if(t<d1+250+d2)raf=requestAnimationFrame(fr);else{anim=null;svg()}};raf=requestAnimationFrame(fr)});
+load();
+})();
+</script>
+<!-- lt-trlab1:end -->
 </main>
 <div id="xRest" hidden><header class="band" style="padding-bottom:6px"><div class="wrap">
 <h1>الانسحاب</h1>
@@ -867,31 +989,6 @@ makeHW('1',HW1,'هي تأكّد (الفقرة ٣) وتدرّب ٨. ارسمي ا
 makeHW('2',HW2,'هو تدرّب ٩. ارسمي الصورة بالنقر على الشبكة، ثم اكتبي إحداثيات رؤوسها،');
 initPads();
 
-/* ===== مختبر الانسحاب: خطوة بخطوة (الشكل ← الانسحاب ← النقاط الجديدة ← الرسم) ===== */
-{const sel=$('trSel'),body=$('trBody'),steps=$('trSteps');
- const PRS=[
-  {label:'مثال ٢ : △ ع ك ل',names:['ع','ك','ل'],pts:EX2.pts,img:EX2.img},
-  {label:'مثال ٣ : △ س ص ع',names:['س','ص','ع'],pts:EX3.pts,img:EX3.img},
-  {label:'تحقّق ب : △ أ ب جـ',names:['أ','ب','جـ'],pts:[[4,-3],[0,2],[5,1]],img:[[4,-5],[0,0],[5,-1]]},
-  {label:'تحقّق جـ : △ أ ب جـ',names:['أ','ب','جـ'],pts:[[4,-3],[0,2],[5,1]],img:[[0,0],[-4,5],[1,4]]}];
- PRS.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=p.label;sel.appendChild(o)});
- const sg=v=>(v<0?'−'+AR(-v):'+'+AR(v));
- const vtxt=(dx,dy)=>{const t=[];if(dx)t.push(AR(Math.abs(dx))+' وحدات إلى '+(dx>0?'اليمين':'اليسار'));if(dy)t.push(AR(Math.abs(dy))+' وحدات إلى '+(dy>0?'أعلى':'أسفل'));return t.join(' و')};
- let stage=1;
- function render(){const p=PRS[+sel.value],O=p.pts,I=p.img,N=p.names,dx=I[0][0]-O[0][0],dy=I[0][1]-O[0][1];
-  steps.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.stg===stage));
-  const fig=st=>gridFig({x0:-7,x1:7,y0:-7,y1:7,U:18,axes:true,names:N,pts:O,img:I,st});
-  const Q='<p class="idea"><b>المثال:</b> ارسمي △ '+N.join(' ')+' الذي إحداثيات رؤوسه '+N.map((n,i)=>n+' '+PH(O[i][0],O[i][1])).join('، ')+'، ثم اكتبي إحداثيات رؤوس صورته بعد انسحاب '+PH(dx,dy)+'.</p>';
-  if(stage===1){body.innerHTML=Q+'<p class="idea">هذا هو الشكل الأصلي. سنحرّكه بالانسحاب.</p>'+fig({origPoly:true})}
-  else if(stage===2){body.innerHTML=Q+`<p class="idea">الانسحاب: كل نقطة تنتقل ${vtxt(dx,dy)}.</p>`+fig({origPoly:true,arrows:N.length})}
-  else if(stage===3){const rows=N.map((n,i)=>`<tr><td style="padding:4px;text-align:center"><b>${n}</b></td><td style="padding:4px;text-align:center">${PH(O[i][0],O[i][1])}</td><td style="padding:4px;text-align:center">${PH(dx,dy)}</td><td style="padding:4px;text-align:center">${pr(n)} ${PH(I[i][0],I[i][1])}</td></tr>`).join('');
-   body.innerHTML=Q+'<table style="width:100%;border-collapse:collapse;font-size:16px;margin-bottom:8px"><tr><th style="padding:4px;text-align:center">الرأس</th><th style="padding:4px;text-align:center">الأصل</th><th style="padding:4px;text-align:center">الانسحاب</th><th style="padding:4px;text-align:center">الصورة</th></tr>'+rows+'</table><p class="note ok">القاعدة: (س '+sg(dx)+' ، ص '+sg(dy)+'). نضيف مقدار الانسحاب إلى إحداثيات كل رأس.</p>'+fig({origPoly:true,imgDots:N.length})}
-  else{body.innerHTML=Q+'<p class="idea">ارسمي الصورة: اضغطي على المكان الصحيح لكل رأس من رؤوس الصورة، ثم اكتبي إحداثياتها.</p><div class="dpad" data-n="'+N.join(',')+'" data-w=\''+JSON.stringify(I)+'\' data-o=\''+JSON.stringify(O)+'\'></div>';initPads()}}
- sel.addEventListener('change',()=>{stage=1;render()});
- steps.addEventListener('click',e=>{const b=e.target.closest('button[data-stg]');if(!b)return;stage=+b.dataset.stg;render()});
- render();
-}
-
 /* ===== قاعدة السهم ومين الصح: أدوات مشتركة ===== */
 const unitT=n=>n===1?'وحدة واحدة':n===2?'وحدتين':AR(n)+' وحدات';
 const dirX=a=>a>0?'إلى اليمين':'إلى اليسار',dirY=b=>b>0?'إلى أعلى':'إلى أسفل';
@@ -934,49 +1031,6 @@ function axSvg(c){const U=c.U||22,P=30,W=(c.x1-c.x0)*U+2*P,H=(c.y1-c.y0)*U+2*P,X
   else if(c.lbls==='mid'){const t=pairT(p[0],p[1]);h+=tag(J,p,t,'#7C3AED',t.length*7+12,true)}
   else if(c.lbls==='name')h+=tag(J,p,pr(N[i]),'#B65A10',18,false)});
  return h+'</svg>'}
-
-/* ===== قاعدة السهم ===== */
-{const G=8,ARP=[
-  {l:'مثال ٢ · صفحة ٢١٠: △ ع ك ل',N:['ع','ك','ل'],O:EX2.pts,r:[2,-5]},
-  {l:'مثال ٣ · صفحة ٢١٠: △ س ص ع',N:['س','ص','ع'],O:EX3.pts,r:[-2,-3]},
-  {l:'تحقّق من فهمك (ب) · صفحة ٢١٠: △ أ ب جـ',N:['أ','ب','جـ'],O:[[4,-3],[0,2],[5,1]],r:[0,-2]},
-  {l:'تحقّق من فهمك (جـ) · صفحة ٢١٠: △ أ ب جـ',N:['أ','ب','جـ'],O:[[4,-3],[0,2],[5,1]],r:[-4,3]}];
- const sel=$('arSel'),fig=$('arFig'),ph=$('arPh'),tab=$('arTab'),msg=$('arMsg');
- ARP.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=p.l;sel.appendChild(o)});
- let tok=0,raf=0,tmo=0;
- const cur=()=>ARP[+sel.value];
- const draw=o=>{fig.innerHTML=axSvg(Object.assign({x0:-G,x1:G,y0:-G,y1:G,U:22,O:cur().O,N:cur().N,aria:'شبكة قاعدة السهم'},o))};
- const hl=k=>document.querySelectorAll('#arLab .arRule .pt').forEach(e=>e.classList.toggle('on',e.dataset.pt===k));
- const stop=()=>{tok++;cancelAnimationFrame(raf);clearTimeout(tmo);hl('')};
- const sgnB=id=>{const b=$(id);b.addEventListener('click',()=>{b.textContent=b.textContent==='+'?'−':'+'})};sgnB('arSx');sgnB('arSy');
- const setR=(a,b)=>{$('arSx').textContent=a<0?'−':'+';$('arSy').textContent=b<0?'−':'+';$('arAx').value=AR(Math.abs(a));$('arAy').value=AR(Math.abs(b))};
- const readV=(inp,sb)=>{const v=EN($(inp).value);if(v==='')return 0;if(!/^-?\d{1,2}$/.test(v))return null;let n=+v;if(n<0){$(sb).textContent=$(sb).textContent==='+'?'−':'+';n=-n;$(inp).value=AR(n)}return ($(sb).textContent==='−'?-1:1)*n};
- const say=(t,k)=>{msg.hidden=!t;msg.className='note'+(k?' '+k:'');msg.textContent=t||''};
- const reset=()=>{stop();ph.textContent='';tab.innerHTML='';say('');draw({})};
- sel.addEventListener('change',()=>{setR(0,0);$('arAx').value='';$('arAy').value='';reset()});
- $('arReset').addEventListener('click',()=>{setR(0,0);$('arAx').value='';$('arAy').value='';reset()});
- $('arBook').addEventListener('click',()=>{const r=cur().r;setR(r[0],r[1]);reset();say('هذه قاعدة الانسحاب في الكتاب. اضغطي «حرّكي الشكل».')});
- const tween=(dur,f,done,t)=>{const t0=performance.now();const fr=now=>{if(t!==tok)return;let k=Math.min(1,(now-t0)/dur);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;f(k);if(k<1)raf=requestAnimationFrame(fr);else done()};raf=requestAnimationFrame(fr)};
- const wait=(ms,f,t)=>{tmo=setTimeout(()=>{if(t===tok)f()},ms)};
- $('arGo').addEventListener('click',()=>{stop();const a=readV('arAx','arSx'),b=readV('arAy','arSy');tab.innerHTML='';
-  if(a===null||b===null){say('اكتبي في كل مربع عددًا صحيحًا مثل ٣.','bad');return}
-  if($('arAx').value===''&&$('arAy').value===''){say('اكتبي مقدار الانسحاب أولًا، أو اضغطي «قاعدة الكتاب».','bad');return}
-  if(!a&&!b){say('القاعدة (س + ٠ ، ص + ٠) لا تحرّك الشكل. غيّري أحد العددين.','bad');return}
-  const p=cur();if(p.O.some(q=>Math.abs(q[0]+a)>G||Math.abs(q[1]+b)>G)){say('الصورة تخرج من الشبكة. جرّبي عددًا أصغر.','bad');draw({});return}
-  say('');const t=tok,dx=Math.max(.25,Math.abs(a)),dy=Math.max(.25,Math.abs(b));
-  const amX=a?(a>0?'+':'−')+AR(Math.abs(a)):'',amY=b?(b>0?'+':'−')+AR(Math.abs(b)):'';
-  draw({});
-  const fin=()=>{hl('');draw({tx:a,ty:b,arrows:true,amtX:amX,amtY:amY,lbls:'fin'});
-   ph.textContent='الصورة بالانسحاب '+ruleT(a,b);
-   tab.innerHTML='<table class="arTab"><tr><th>الرأس</th><th>الأصل</th><th>بالقاعدة <span class="prh">'+ruleT(a,b)+'</span></th><th>الصورة</th></tr>'+p.N.map((n,i)=>{const q=p.O[i];return `<tr><td><b>${n}</b></td><td>${PH(q[0],q[1])}</td><td><span class="prh">(${subT(q[0],a)} ، ${subT(q[1],b)})</span></td><td><b>${pr(n)}</b> ${PH(q[0]+a,q[1]+b)}</td></tr>`}).join('')+'</table>'
-    +'<p class="note ok" style="margin-top:8px">كل رأس تحرّك بالمقدار نفسه: '+(a?unitT(Math.abs(a))+' '+dirX(a):'بلا حركة أفقية')+'، و'+(b?unitT(Math.abs(b))+' '+dirY(b):'بلا حركة رأسية')+'. الشكل لم يدر ولم يتغيّر قياسه.</p>'};
-  const vert=()=>{if(!b){fin();return}hl('y');ph.textContent='٢) الحركة الرأسية: '+unitT(Math.abs(b))+' '+dirY(b)+'، فنغيّر الإحداثي الصادي ص';
-   tween(Math.min(2600,320*Math.abs(b)+300),k=>draw({tx:a,ty:b*k,arrows:true,amtX:amX,lbls:''}),()=>wait(350,fin,t),t)};
-  const horz=()=>{if(!a){ph.textContent='١) لا توجد حركة أفقية: س كما هي';wait(900,vert,t);return}
-   hl('x');ph.textContent='١) الحركة الأفقية: '+unitT(Math.abs(a))+' '+dirX(a)+'، فنغيّر الإحداثي السيني س';
-   tween(Math.min(2600,320*Math.abs(a)+300),k=>draw({tx:a*k,arrows:true,lbls:''}),()=>{draw({tx:a,arrows:true,amtX:amX,lbls:b?'mid':'fin'});if(b)wait(1400,vert,t);else wait(350,fin,t)},t)};
-  ph.textContent='الشكل الأصلي';wait(500,horz,t)});
- draw({})}
 
 /* ===== مين الصح؟ ===== */
 {const NM=['مها','سلمى'],TRI=[[4,-3],[0,2],[5,1]],TN=['أ','ب','جـ'];
@@ -1399,14 +1453,7 @@ $('jLeave').addEventListener('click',()=>{jShow(1);$('jPin').value=AR(SJ.pin);se
  try{const p=JSON.parse(localStorage.getItem(KP)||'null');if(p&&p[0]){[W.style.left,W.style.top,W.style.width,W.style.height]=p;W.classList.add('free')}}catch(e){}
  W.querySelector('[data-a="side"]').addEventListener('click',e=>{if(W.classList.contains('free')){e.currentTarget.dataset.wasFree=1;W.classList.remove('free');W.style.left=W.style.top=W.style.width=W.style.height='';try{localStorage.removeItem(KP)}catch(e){}}},true)}
 
-/* نص السؤال في قاعدة السهم، يتغير مع الشكل */
-(function(){var sel=document.getElementById('arSel'),C=document.querySelector('#arLab .arCtl');if(!sel||!C)return;
-var q=document.createElement('p');q.className='xq';q.id='xQ';C.parentNode.insertBefore(q,C.nextSibling);
-var ARP=[{h:'مثال ٢',N:['ع','ك','ل'],O:EX2.pts,r:[2,-5]},{h:'مثال ٣',N:['س','ص','ع'],O:EX3.pts,r:[-2,-3]},
- {h:'تحقّق من فهمك (ب)',N:['أ','ب','جـ'],O:[[4,-3],[0,2],[5,1]],r:[0,-2]},{h:'تحقّق من فهمك (جـ)',N:['أ','ب','جـ'],O:[[4,-3],[0,2],[5,1]],r:[-4,3]}];
-function upd(){var p=ARP[+sel.value]||ARP[0];
- q.innerHTML='<b>'+p.h+':</b> ارسمي △ '+p.N.join(' ')+' الذي إحداثيات رؤوسه '+p.N.map(function(n,i){return n+' '+PH(p.O[i][0],p.O[i][1])}).join('، ')+'، ثم اكتبي إحداثيات رؤوس صورته بعد انسحاب '+PH(p.r[0],p.r[1])+'.'}
-sel.addEventListener('change',upd);upd();})();
+
 
 }
 
